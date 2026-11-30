@@ -1,0 +1,37 @@
+# CarMax Automotores · Catálogo del sitio (30/11/2026)
+
+Proyecto Lovable "Car Max Automotores" `a5694234-c8a0-491a-ae4a-3123372a2949` (dominio carmaxcordoba.com). Los cambios están en el preview. **No se publicó.**
+
+## Qué se hizo
+- Se sacaron los 6 autos de ejemplo (SW4, Stepway, Silverado, Amarok Highline, Toro, Tracker) y sus fotos.
+- `Product` ahora tiene `images: string[]`. La primera foto es la portada de la tarjeta y la primera del detalle. El detalle tiene galería con miniaturas, flechas y deslizamiento.
+- Se sacó el bloque "Aplicaciones" (era texto inventado). Las pestañas solo muestran categorías con autos (hoy: Todos, SUVs, Pickups).
+- Datos de cada ficha: solo los de la planilla "STOCK GONCHO" (año, km, color, combustible). Sin precio, sin financiación, sin afirmaciones de estado.
+
+## Autos cargados (en este orden)
+| # | Auto | Fotos | Portada (frente) |
+|---|---|---|---|
+| 1 | Citroën C4 Cactus THP 2019 | 6 | 01 |
+| 2 | VW Nivus Highline 2020 | 9 | 01 |
+| 3 | VW Amarok Cabina Simple 2016 | 10 | 01 |
+| 4 | Fiat Strada Working D-C 2013 | 10 | 01 |
+| 5 | VW Saveiro Cabina Extendida 2013 | 10 | 01 |
+| 6 | VW Amarok Highline 4x4 2015 | 7 | 01 |
+| 7 | Toyota Hilux SRV 3.0 4x4 2010 | 10 | 01 |
+| 8 | Chevrolet Trailblazer Premier 2.8 2022 | 7 | 01 |
+
+Fotos de origen: Drive `Website ` (`1RRETdKXc3K_z5f5XeT_kzfJPooMy0NwU`) y `Catálogo ` (`1O8DAH-BkCtxsefJdlrsP264S9vXOWhXo`). Se pasaron a JPEG de 1000 px de ancho y se sacaron las repetidas. Ninguna foto es de frente puro en todos los autos: se eligió la más frontal y cercana.
+
+## Dudas a confirmar con Nahuel / CarMax
+1. **Hilux:** la carpeta "Toyota Hilux 3.0 4x4" tiene 4 fotos de una Hilux de generación nueva con caja manual. La planilla dice SRV 3.0 4x4 MT 2010 (generación vieja). Se cargó la de generación vieja (fotos IMG_3548 a 3557). Las 4 fotos de la nueva no se usaron, porque no coincide con ninguna fila de la planilla (la SRV 2.8 AT 2018 es automática).
+2. **Amarok Highline dorada** (IMG_3541 a 3547): no estaba en ninguna carpeta de auto. Se asignó a la fila "Amarok Highline 4x4 MT 2015 dorado" por color, caja manual y cuero.
+3. **Nivus:** la planilla dice "115,OOO" (letras O). Se cargó 115.000 km.
+4. **Hilux SRV 2.8 AT:** la planilla dice año "2918". No se cargó; falta confirmar 2018.
+5. Autos de consigna cargados (hay que confirmar que se pueden publicar): Cactus, Nivus, Trailblazer.
+6. Precio: la propuesta prometía precio en la ficha. Falta que CarMax lo confirme.
+
+## Sin fotos todavía (de la planilla)
+Chevrolet Spin, Chevrolet High Country, Fiat Cronos, Ford Ranger Safety, Ford Ranger Black 2026, Peugeot 208 Allure, Toyota Corolla XEi, Toyota Hilux SRV 2.8 AT, VW Up Move.
+
+## Para publicar
+Falta el sí de Nahuel y revisar el preview: `https://id-preview--a5694234-c8a0-491a-ae4a-3123372a2949.lovable.app`
