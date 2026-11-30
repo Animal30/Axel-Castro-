@@ -35,3 +35,8 @@ Chevrolet Spin, Chevrolet High Country, Fiat Cronos, Ford Ranger Safety, Ford Ra
 
 ## Para publicar
 Falta el sí de Nahuel y revisar el preview: `https://id-preview--a5694234-c8a0-491a-ae4a-3123372a2949.lovable.app`
+
+## Ajuste del catálogo (30/11/2026, más tarde)
+- El catálogo muestra 6 autos al entrar. "Ver más" suma de a 6 y desaparece cuando no quedan. Cada pestaña (Todos, SUVs, Pickups) arranca de nuevo en 6. Hoy: Todos 8, SUVs 3, Pickups 5.
+- La portada de la tarjeta llena todo el cuadro (proporción 3:4, `object-cover`, `object-position: center 65%`), sin franjas negras. La galería del detalle no se tocó.
+- Sigue sin publicar.
