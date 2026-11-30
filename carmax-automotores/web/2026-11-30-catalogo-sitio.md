@@ -40,3 +40,10 @@ Falta el sí de Nahuel y revisar el preview: `https://id-preview--a5694234-c8a0-
 - El catálogo muestra 6 autos al entrar. "Ver más" suma de a 6 y desaparece cuando no quedan. Cada pestaña (Todos, SUVs, Pickups) arranca de nuevo en 6. Hoy: Todos 8, SUVs 3, Pickups 5.
 - La portada de la tarjeta llena todo el cuadro (proporción 3:4, `object-cover`, `object-position: center 65%`), sin franjas negras. La galería del detalle no se tocó.
 - Sigue sin publicar.
+
+## Hero con video (30/11/2026)
+- Fondo del hero: `hero-escritorio.mp4` (1920x1080, 25 s) en pantallas horizontales y `hero-celular.mp4` (720x1280, 23 s) en pantallas verticales. Se elige con `matchMedia("(min-aspect-ratio: 1/1)")`, se carga un solo video y cambia al girar el celular. Sin audio, en loop, `object-cover`.
+- Portada de cada video: su primer cuadro. Con "reducir movimiento" se muestra solo esa imagen.
+- Capas: oscurecido suave `bg-carbon/35` más viñeteado. Ya no se usan en el hero el velo naranja, la grilla, el ruido ni el polvo. El asset `cm-hero.jpg` quedó en el proyecto sin uso.
+- Los videos pesan 7,6 MB (escritorio) y 3,4 MB (celular), y se usaron tal cual.
+- Probado en preview con Playwright a 1280x800 y 390x844. Sin probar en iPhone ni Android reales. Sigue sin publicar.
