@@ -47,3 +47,14 @@ Falta el sí de Nahuel y revisar el preview: `https://id-preview--a5694234-c8a0-
 - Capas: oscurecido suave `bg-carbon/35` más viñeteado. Ya no se usan en el hero el velo naranja, la grilla, el ruido ni el polvo. El asset `cm-hero.jpg` quedó en el proyecto sin uso.
 - Los videos pesan 7,6 MB (escritorio) y 3,4 MB (celular), y se usaron tal cual.
 - Probado en preview con Playwright a 1280x800 y 390x844. Sin probar en iPhone ni Android reales. Sigue sin publicar.
+
+## WhatsApp y publicación (30/11/2026)
+- Número de WhatsApp del vendedor: 351 533-8576 (wa.me/5493515338576). Ya estaba en `src/data/site.ts`, y todos los botones y enlaces salen de ahí: "Contactanos" del header, hero, WhatsApp flotante, tarjeta de contacto, formulario y botón de cada auto. El nombre del vendedor no se muestra en el sitio.
+- Se corrigió el formulario de contacto, que decía "351 206-0775" (número equivocado): ahora usa la constante `PHONE`.
+- Se borró el testimonio que nombraba al vendedor.
+- **Publicado** el 30/11/2026: https://carmaxcordoba.com (también https://carmaxautomotores.lovable.app). Verificado en vivo: catálogo nuevo con 6 autos y "Ver más", sin los autos viejos, sin "Gonzalo", sin el número equivocado.
+
+## Pendiente de revisar con Nahuel (contenido que ya estaba en el sitio, sin respaldo)
+- Testimonios con nombre y apellido (Marcelo Duarte, Gustavo Sandoval, Ana Belén Ríos): parecen de ejemplo. Si no son de clientes reales, hay que sacarlos.
+- Números del sitio: "+15 años en el rubro", "+900 vehículos entregados", "100% unidades revisadas", "+6 marcas".
+- Frases: "historial verificado", "kilometraje real", "revisión mecánica", "precios claros". Hay que confirmarlas con CarMax.
