@@ -58,3 +58,9 @@ Falta el sí de Nahuel y revisar el preview: `https://id-preview--a5694234-c8a0-
 - Testimonios con nombre y apellido (Marcelo Duarte, Gustavo Sandoval, Ana Belén Ríos): parecen de ejemplo. Si no son de clientes reales, hay que sacarlos.
 - Números del sitio: "+15 años en el rubro", "+900 vehículos entregados", "100% unidades revisadas", "+6 marcas".
 - Frases: "historial verificado", "kilometraje real", "revisión mecánica", "precios claros". Hay que confirmarlas con CarMax.
+
+## Autos vendidos (30/11/2026, noche)
+- Strada Working D-C y Hilux SRV 3.0 4x4 (2010) marcadas como vendidas: ficha verde "VENDIDO", foto atenuada, y pasan al final de la lista (detrás de "Ver más"). En el detalle, el botón dice "Consultar por unidades similares" con mensaje precargado propio.
+- Para marcar otro auto como vendido: `sold: true` en `src/data/site.ts`. Los vendidos se ordenan solos al final.
+- El Ford EcoSport nunca estuvo cargado en el catálogo (solo hay un video suyo en el Drive), así que no hubo nada que tocar.
+- Publicado y verificado en vivo: a primera vista quedan Cactus, Nivus, Amarok cabina simple, Saveiro, Amarok Highline y Trailblazer.
