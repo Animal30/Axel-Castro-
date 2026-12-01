@@ -62,7 +62,7 @@ def spaced(d, xy_center_y, text, font, fill, tracking, alpha=255, stroke=0):
 def text_layer(t, st, total):
     lay = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
     # opening title
-    if t < st[1] + 0.2:
+    if False:   # Nahuel 2026-12-01: no opening title, the cover already shows it
         p = ease((t - 0.25) / 0.7); q = 1 - ease((t - (st[1] - 0.25)) / 0.35)
         if p * q > 0.01:
             tl, bot = title_layer(W, H, 'RENAULT', 'SANDERO', y=300 + int((1 - p) * 20), alpha=p * q)
@@ -136,7 +136,7 @@ def cover():
     img = Image.fromarray(b).convert('RGBA')
     tl, bot = title_layer(W, H, 'RENAULT', 'SANDERO', y=480, size=190)
     img.alpha_composite(tl); d = ImageDraw.Draw(img)
-    f2 = BF('SemiBold', 58); sub = 'VERSIÓN TOPE DE GAMA · 2023 · 51.000 km'; tw = d.textlength(sub, font=f2); y0 = bot + 26
+    f2 = BF('SemiBold', 58); sub = '2023 · 51.000 km'; tw = d.textlength(sub, font=f2); y0 = bot + 26
     d.rounded_rectangle((W / 2 - tw / 2 - 34, y0, W / 2 + tw / 2 + 34, y0 + 78), 22, fill=(12, 12, 12, 215), outline=GOLD + (255,), width=3)
     d.text((W / 2 - tw / 2, y0 + 4), sub, font=f2, fill=WHITE + (255,))
     img.convert('RGB').save('cover2.png')

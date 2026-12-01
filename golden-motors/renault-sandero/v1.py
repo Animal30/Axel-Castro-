@@ -22,8 +22,8 @@ def U(clip, a, b, pieces):
     return dict(aud=(f'{AUDSRC}{clip}', a, b), cap=clip, vid=pieces)
 UNITS = [
     U('d', 3.15, 4.5, [sp('d', 3.15, 4.5)]),                                   # hook: "pará, déjalo ahí"
-    U('d', 5.8, 7.6, [sp('d', 5.8, 7.6)]),                                     # hook: "vamos a mostrárselo un poco a la gente"
-    U('d', 9.95, 20.6, [sp('d', 9.95, 14.3), br('c', 0.0, 6.3)]),
+    U('d', 5.8, 8.75, [sp('d', 5.8, 8.75)]),                                     # hook: "vamos a mostrárselo un poco a la gente"
+    U('d', 8.95, 20.6, [sp('d', 8.95, 14.3), br('c', 0.0, 6.3)]),
     U('d', 20.6, 23.0, [sp('d', 20.6, 23.0)]),
     U('d', 23.0, 32.2, [br('a', 0.5, 1.9), br('d', 30.8, 3.2), br('a', 14.2, 1.4), br('a', 15.6, 2.7)]),
     U('d', 32.2, 40.4, [br('a', 2.0, 4.2), br('c', 6.3, 2.5), br('b', 0.1, 1.5)]),
@@ -163,21 +163,11 @@ def render(only=None):
 
 from PIL import ImageFilter
 from title_style import title_layer
-COVER = ('g', 0.0)
+COVER = ('e', 0.8)
 def cover(src=None, name='cover'):
-    c, t = src or COVER
-    raw = subprocess.check_output(['ffmpeg', '-loglevel', 'error', '-ss', str(t), '-i', f'{RAW}/c{c}.mov', '-frames:v', '1',
-                                   '-vf', f'scale={W}:{H}:flags=lanczos,{GRADE}', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'])
-    a = np.frombuffer(raw, np.uint8).reshape(H, W, 3).copy()
-    SH = 110; b = np.zeros_like(a); b[:H - SH] = a[SH:]            # lift the car into the feed safe zone, extend the pavement below
-    b[H - SH:] = np.array(Image.fromarray(np.ascontiguousarray(a[H - SH:][::-1])).filter(ImageFilter.GaussianBlur(3)))
-    img = Image.fromarray(b).convert('RGBA')
-    tl, bot = title_layer(W, H, 'RENAULT', 'SANDERO', y=480, size=190)
-    img.alpha_composite(tl); d = ImageDraw.Draw(img)
-    f2 = ImageFont.truetype(os.path.join(HERE, 'fonts', 'BarlowCondensed-SemiBold.ttf'), 58); sub = '2023 · 51.000 km'; tw = d.textlength(sub, font=f2); y0 = bot + 26
-    d.rounded_rectangle((W / 2 - tw / 2 - 34, y0, W / 2 + tw / 2 + 34, y0 + 78), 22, fill=(12, 12, 12, 215), outline=GOLD + (255,), width=3)
-    d.text((W / 2 - tw / 2, y0 + 4), sub, font=f2, fill=WHITE + (255,))
-    img.convert('RGB').save(f'{name}.png')
+    """Same cover as the showcase (Nahuel 2026-12-01): build it with sc/v2.py cover, then reuse cover2.png here."""
+    import shutil
+    shutil.copy(os.path.join(HERE, 'sc', 'cover2.png'), f'{name}.png')
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-loop', '1', '-i', f'{name}.png', '-f', 'lavfi', '-i', 'anullsrc=r=48000:cl=stereo',
                     '-t', '0.5', '-r', str(FPS), '-c:v', 'libx264', '-crf', '14', '-pix_fmt', 'yuv420p', '-c:a', 'aac', f'{name}.mp4'], check=True)
 
