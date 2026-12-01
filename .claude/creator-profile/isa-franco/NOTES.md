@@ -1,0 +1,21 @@
+# Isa Franco Motos
+
+Concesionario de motos en Córdoba (Importadora Franco S.A.). Nahuel lo llamó "Franco Motos". Cliente desde 2026-12-01. La agencia le armó el sitio isafrancomotos.com, edita los videos (presentación y venta de motos) y le corre anuncios.
+
+## Marca (web + IG, 2026-12-01)
+- IG @isafrancooficial (21,2 mil seguidores). Bio: "Concesionaria de Motovehículos 0Km / Usadas seleccionadas / De Lunes a Sábados. Consultanos!". Destacadas: Nuestras 0km, Usadas seleccionadas, Keller Motos, USTEDES.
+- Av. Sagrada Familia 300, Córdoba. Lun a Vie 9 a 19, Sáb 9 a 13. WhatsApp +54 9 351 510-9239.
+- Marcas en el local y la web: Keller (la principal en el cartel), Voge ("ahora en su casa propia"), Benelli, Yamaha. También servicio técnico ("Tu moto, siempre lista").
+- Logo de IG (assets/logo-ig.png): "IsaFranco" rojo con alas azules, "IMPORTADORA FRANCO S.A." azul, fondo blanco. El cartel del local es igual.
+- Web (assets/logo-web-header.png): fondo oscuro con foto del local, rojo #D61D22 → #970004, ícono engranaje rojo "IF", títulos en Oswald condensado ("IsaFranco / MOTOS"), texto en Barlow. Secciones: Baja cilindrada, Alta cilindrada, Cómo comprar, Nosotros, Contacto.
+- En los reels aparece un señor mayor de pelo blanco (probablemente el dueño) presentando motos y saludando.
+
+## Estilo de trabajo (base, hasta que Nahuel diga otra cosa)
+- Como Golden Motors y CarMax: cortes (sacar silencios), subtítulos sin comas ni puntos, pocas animaciones, portada del mejor momento con la moto entera.
+- Showcases de motos lentos y cinemáticos (tomas largas, cámara lenta, cortes duros solo en los drops), sin cortes rápidos repetitivos.
+- Anuncios: sacar muletillas y frases sin terminar; cerrar con una frase completa y una sola CTA.
+- Captions de feed: tono casual, sin lista de "ficha técnica", una sola CTA.
+
+## Reglas de la casa
+- Sin marca de agua ni nombre de Nahuel o la agencia. Corregir ortografía en pantalla sin preguntar.
+- Entregas en /mnt/project-files/isa-franco/. El almacenamiento del proyecto está casi lleno: revisar espacio antes de guardar renders y entregar a crf ~20.

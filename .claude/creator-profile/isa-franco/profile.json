@@ -1,11 +1,11 @@
 {
- "brand_note": "PENDIENTE: colores y logo de Franco Motos (pedidos a Nahuel 2026-12-01)",
- "accent": "#FFFFFF",
- "accent_name": "PENDIENTE",
- "bg": "#0B0B0C",
- "creator_name": "Franco Motos",
- "brand_name": "Franco Motos",
- "font_main_name": "Inter",
+ "brand_note": "Rojo IsaFranco sobre fondo oscuro (web: rojo #D61D22, rojo profundo #970004, gris acero #241D1D; botón WhatsApp verde). Logo de IG: \"IsaFranco\" rojo con alas azules + \"IMPORTADORA FRANCO S.A.\" azul sobre blanco. Ícono web: engranaje rojo con \"IF\".",
+ "accent": "#D61D22",
+ "accent_name": "red",
+ "bg": "#141010",
+ "creator_name": "Isa Franco",
+ "brand_name": "Isa Franco Motos",
+ "font_main_name": "Barlow",
  "font_main_bold": {
   "file": "Inter-Bold.otf"
  },
@@ -17,7 +17,7 @@
   "file": "PlayfairDisplay-Italic.ttf"
  },
  "transcriber": "elevenlabs",
- "output_rule": "/mnt/project-files/franco-motos/",
+ "output_rule": "/mnt/project-files/isa-franco/",
  "proof_dir": "none yet",
  "sfx_dir": "/home/user/Axel-Castro-/.claude/creator-profile/nahuel/assets/sfx",
  "music_rule": "ask",
@@ -63,12 +63,16 @@
   }
  },
  "language": "es (Argentina)",
- "status": "pending-brand-info",
- "instagram": "PENDIENTE",
- "website": "PENDIENTE (lo armó la agencia)",
- "address": "PENDIENTE",
- "tagline": "",
- "offer": "Concesionario de motos: presentación y venta de motos, anuncios",
- "hours": "PENDIENTE",
- "whatsapp": "PENDIENTE"
+ "status": "brand-from-web-and-ig",
+ "instagram": "@isafrancooficial",
+ "website": "isafrancomotos.com",
+ "address": "Av. Sagrada Familia 300, Córdoba",
+ "tagline": "0KM y usadas seleccionadas · Córdoba",
+ "offer": "Concesionaria de motovehículos 0km (todas las marcas; Keller, Voge, Benelli, Yamaha) y usadas seleccionadas; asesoramiento personalizado, envíos a todo el país; servicio técnico",
+ "hours": "Lun a Vie 9 a 19 hs; Sáb 9 a 13 hs",
+ "whatsapp": "+54 9 351 510-9239 (wa.me/5493515109239)",
+ "accent_deep": "#970004",
+ "logo_blue": "#1E4FA0",
+ "font_title_name": "Oswald (títulos condensados, como la web)",
+ "cta": "PENDIENTE confirmar (probable: escribinos por WhatsApp)"
 }
