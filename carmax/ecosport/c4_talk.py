@@ -25,6 +25,8 @@ def starts():
     t, out = 0, []
     for u in UNITS: out.append(t); t += udur(u)
     return out, t
+# limpieza del paso del colectivo en los primeros segundos (solo k12, CLEAN=1): corte grave y denoise con ventana suave
+K12CLEAN = "highpass=f=125:enable='between(t,0.9,2.3)',afftdn=nr=16:nf=-42:enable='between(t,0.9,2.3)',"
 def make_cut():
     os.makedirs('pieces', exist_ok=True); vl, al = [], []
     for ui, u in enumerate(UNITS):
@@ -34,7 +36,7 @@ def make_cut():
         for si, (c, a, b) in enumerate(u['aud']):
             o = f'pieces/a{ui:02d}_{si}.wav'; parts.append(o); n = b - a
             subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', f'{RAW}/{c}.mp4', '-map', '0:a:0', '-af',
-                            f'atrim={a}:{b},asetpts=PTS-STARTPTS,highpass=f=80,' + ('afftdn=nr=10:nf=-40,loudnorm=I=-17:TP=-2:LRA=7,' if c == 'km3' else '') + f'afade=t=in:d=0.02,afade=t=out:st={n - 0.04:.3f}:d=0.04',
+                            f'atrim={a}:{b},asetpts=PTS-STARTPTS,highpass=f=80,' + ('afftdn=nr=10:nf=-40,loudnorm=I=-17:TP=-2:LRA=7,' if c == 'km3' else '') + (K12CLEAN if (c == 'k12' and os.environ.get('CLEAN') == '1') else '') + f'afade=t=in:d=0.02,afade=t=out:st={n - 0.04:.3f}:d=0.04',
                             '-ar', '48000', '-ac', '2', '-c:a', 'pcm_s24le', o], check=True)
         open(f'pieces/a{ui:02d}.txt', 'w').write(''.join(f"file '{os.path.abspath(p)}'\n" for p in parts))
         o = f'pieces/a{ui:02d}.wav'
