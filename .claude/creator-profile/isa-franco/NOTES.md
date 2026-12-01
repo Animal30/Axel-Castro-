@@ -19,3 +19,7 @@ Concesionario de motos en Córdoba (Importadora Franco S.A.). Nahuel lo llamó "
 ## Reglas de la casa
 - Sin marca de agua ni nombre de Nahuel o la agencia. Corregir ortografía en pantalla sin preguntar.
 - Entregas en /mnt/project-files/isa-franco/. El almacenamiento del proyecto está casi lleno: revisar espacio antes de guardar renders y entregar a crf ~20.
+
+## Local nuevo (2026-12-01)
+- Se mudaron de vereda, misma esquina: ahora Av. Sagrada Familia 282, compartiendo local con Brescia Automotores (Alfa Romeo). El IG/web decían 300 (local viejo).
+- Habla José (señor mayor, polo rosa, dueño/socio) y Axel (polo blanco, de la agencia, también sale a cámara). Video de presentación: isa-franco/presentacion-local/build.py (ElevenLabs words, cortes por pausas, B-roll de fachada e interior, subs Barlow en mayúsculas con palabra activa roja, portada 0.5 s con placa roja Oswald).
