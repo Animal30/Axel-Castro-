@@ -69,15 +69,31 @@ def build(name,segs,brolls,cover,title,title_y,outdir):
     total=off
     # cover still
     ck,ct=cover; sh(f'ffmpeg -v error -y -ss {ct} -i {src(ck)} -vf "scale=1080:1920:flags=lanczos" -frames:v 1 {tmp}/cover_raw.png')
-    im=Image.open(f'{tmp}/cover_raw.png').convert('RGB'); d=ImageDraw.Draw(im,'RGBA')
-    l1,l2=title; fp=os.path.expanduser('~/.fonts/oswald-Bold.ttf'); s1=138
-    while ImageFont.truetype(fp,s1).getlength(l1)>900: s1-=4
-    s2=70
-    while ImageFont.truetype(fp,s2).getlength(l2)>900: s2-=2
-    f1=ImageFont.truetype(fp,s1); f2=ImageFont.truetype(fp,s2); w1=f1.getlength(l1); w2=f2.getlength(l2)
-    pw=max(w1,w2)+80; x0=(1080-pw)/2
-    d.rectangle([x0,title_y,x0+pw,title_y+s1+s2+90],fill=(214,29,34,245))
-    d.text((540,title_y+25),l1,font=f1,fill='white',anchor='mt'); d.text((540,title_y+25+s1+15),l2,font=f2,fill='white',anchor='mt')
+    from PIL import ImageFilter
+    im=Image.open(f'{tmp}/cover_raw.png').convert('RGBA'); small,big=title; FD=os.path.expanduser('~/.fonts/')
+    s1=205
+    while ImageFont.truetype(FD+'barlow-condensed-Black.ttf',s1).getlength(big)>820: s1-=4
+    fb=ImageFont.truetype(FD+'barlow-condensed-Black.ttf',s1)
+    cy=title_y
+    # texto grande: mascara + degradado rojo + sombra + contorno fino
+    mask=Image.new('L',im.size,0); md=ImageDraw.Draw(mask); md.text((540,cy),big,font=fb,fill=255,anchor='mm')
+    bb=mask.getbbox(); H=bb[3]-bb[1]
+    grad=Image.new('RGBA',im.size); gd=ImageDraw.Draw(grad)
+    top=(255,96,78);bot=(190,18,26)
+    for y in range(bb[1],bb[3]+1):
+        t=(y-bb[1])/max(H,1); gd.line([(0,y),(1080,y)],fill=tuple(int(top[i]+(bot[i]-top[i])*t) for i in range(3))+(255,))
+    shadow=Image.new('RGBA',im.size,(0,0,0,0)); sm=mask.filter(ImageFilter.GaussianBlur(10)).point(lambda v:int(v*0.65))
+    shadow.paste((0,0,0,255),(0,18),sm); im=Image.alpha_composite(im,shadow)
+    edge=mask.filter(ImageFilter.MaxFilter(5)); ol=Image.new('RGBA',im.size,(70,6,10,200)); im=Image.composite(ol,im,edge)
+    im.paste(grad,(0,0),mask)
+    d=ImageDraw.Draw(im)
+    if small:
+        fs=ImageFont.truetype(FD+'barlow-condensed-SemiBold.ttf',74); sp=14
+        tw=sum(fs.getlength(c)+sp for c in small)-sp; x=540-tw/2; y=bb[1]-70
+        for c in small: d.text((x,y),c,font=fs,fill='white',anchor='ls'); x+=fs.getlength(c)+sp
+        ly=y-27
+        d.line([(540-tw/2-190,ly),(540-tw/2-40,ly)],fill=(255,255,255,235),width=3); d.line([(540+tw/2+40,ly),(540+tw/2+190,ly)],fill=(255,255,255,235),width=3)
+    im=im.convert('RGB')
     im.save(f'{tmp}/cover.png'); im.save(f'{outdir}/portada-{name}.png')
     sh(f'ffmpeg -v error -y -loop 1 -framerate 30 -t {COVER} -i {tmp}/cover.png -f lavfi -i anullsrc=r=48000:cl=mono -t {COVER} -c:v libx264 -crf 12 -pix_fmt yuv420p -c:a aac {tmp}/cover.mp4')
     lst=f'{tmp}/list.txt'; open(lst,'w').write(''.join(f"file '{p}'\n" for p in [f'{tmp}/cover.mp4']+parts))
@@ -131,10 +147,10 @@ Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
 if __name__=='__main__':
     which=sys.argv[1]; od=sys.argv[2]
     if which=='axel':
-        build('axel-presentando-el-local',[('06',0.0,6.7,1.08),('05',0.1,6.9,1.08),('03',0.4,5.8,1.08)],
+        build('axel-presentando-el-local',[('06',0.6,6.7,1.08),('05',0.1,6.9,1.08),('03',0.4,5.8,1.08)],
           [('13',0.4,2.4,0,1.7),('02',3.0,1.6,1,3.5),('08',8.0,1.8,1,5.1),('14',3.3,2.0,2,3.0)],
-          ('07',2.0),('NOS MUDAMOS','NUEVO LOCAL ISAFRANCO'),330,od)
+          ('07',2.0),(None,'NOS MUDAMOS'),470,od)
     else:
-        build('jose-presentando-el-local',[('12',20.8,29.4,1.08),('12',48.2,57.5,1.08),('12',88.3,101.4,1.08)],
-          [('13',0.3,2.2,1,54.9),('08',12.0,2.1,2,92.4),('02',6.0,2.1,2,94.4)],
-          ('12',80),('MISMO TECHO','AUTOS Y MOTOS'),1270,od)
+        build('jose-presentando-el-local',[('12',15.0,18.9,1.08),('12',77.8,87.9,1.08),('12',88.3,101.4,1.08),('12',101.8,109.3,1.08)],
+          [('13',0.4,2.3,0,16.7),('01',4.0,2.2,1,84.3),('08',12.0,2.0,2,92.4),('02',6.0,2.0,2,94.5),('09',0.5,1.9,3,105.8),('08',17.7,1.6,3,107.3)],
+          ('12',60),('ISAFRANCO MOTOS','NUEVO LOCAL'),1545,od)
