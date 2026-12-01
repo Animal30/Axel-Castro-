@@ -9,13 +9,14 @@ from kit import chunk, draw_caption, GOLD, WHITE
 KIN = os.environ.get('KIN') == '1'
 if KIN: draw_caption = kinetic.draw_caption
 from common import *
+SONG = os.environ.get('SONGF', SONG); DROP = float(os.environ.get('DROPT', DROP))
 HERE = os.path.dirname(os.path.abspath(__file__))
 # unit: aud = [(clip, a, b)...] concatenadas; vid = [(clip, ss, dur_out, speed, push)] (el video no tiene por qué ser continuo con el audio)
 def U(aud, vid): return dict(aud=aud, vid=vid)
 UNITS = [
   U([('k12', 0.20, 5.30)], [('k12', 0.20, 1.90, 1.0, 0.03), ('k12', 2.10, 1.60, 1.0, 0.03), ('k12', 3.70, 1.60, 1.0, 0.03)]),   # Mira lo que tengo para mostrarte. Citroen Cactus 2019 Shine automatico
   U([('k10', 0.55, 2.35), ('k10', 2.70, 4.00), ('k10', 5.90, 9.00), ('k10', 10.50, 11.70), ('k10', 12.70, 14.00), ('k10', 16.50, 17.60)],
-    [('k10', 0.55, 1.80, 1.0, 0.02), ('k10', 2.70, 1.30, 1.0, 0.02), ('k10', 5.90, 3.10, 1.0, 0.02), ('k10', 10.50, 1.20, 1.0, 0.02), ('k10', 12.70, 1.30, 1.0, 0.02), ('k10', 16.50, 1.10, 1.0, 0.02)]),   # interior: cuero, transmision automatica 6 velocidades, pantalla digital, controles al volante, un espectaculo (video sincronizado con la voz)
+    [('k10', 0.55, 1.80, 1.0, 0.02), ('k10', 2.70, 1.30, 1.0, 0.02), ('k10', 5.90, 3.10, 1.0, 0.02), ('k10', 10.50, 1.20, 1.0, 0.02), ('k10', 12.70, 1.30, 1.0, 0.02), ('k14F', 7.30, 1.10, 1.0, 0.02)]),   # interior: cuero, transmision automatica 6 velocidades, pantalla digital, controles al volante, un espectaculo (video sincronizado con la voz)
   U([('k09', 0.30, 5.70)], [('k09', 0.30, 2.00, 1.0, 0.03), ('k09', 2.30, 1.60, 1.0, 0.03), ('k09', 3.90, 1.80, 1.0, 0.03)]),   # CTA: consultanos, CarMax Octavio Pinto 2585
 ]
 FIX = {'Mira': 'Mirá'}; SKIP = {'000', '900'}
@@ -28,7 +29,7 @@ def make_cut():
     os.makedirs('pieces', exist_ok=True); vl, al = [], []
     for ui, u in enumerate(UNITS):
         for pi, (c, ss, d, sp, pu) in enumerate(u['vid']):
-            o = f'pieces/v{ui:02d}_{pi}.mp4'; vl.append(o); piece(o, c, ss, d, sp, pu)
+            o = f'pieces/v{ui:02d}_{pi}.mp4'; vl.append(o); (piece_full(o, c[:-1], ss, d, sp, pu) if c.endswith('F') else piece(o, c, ss, d, sp, pu))
         dur = udur(u); parts = []
         for si, (c, a, b) in enumerate(u['aud']):
             o = f'pieces/a{ui:02d}_{si}.wav'; parts.append(o); n = b - a
@@ -44,6 +45,14 @@ def make_cut():
     open('pieces/a.txt', 'w').write(''.join(f"file '{os.path.abspath(p)}'\n" for p in al))
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', 'pieces/v.txt', '-f', 'concat', '-safe', '0',
                     '-i', 'pieces/a.txt', '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'pcm_s16le', 'cut.mov'], check=True)
+
+def piece_full(out, clip, ss, d, speed=1.0, push=0.03):
+    """toma del auto entero: sin recorte (la fuente ya es 9:16), solo empuje suave y el mismo grade"""
+    nf = round(d * FPS); D = nf / FPS
+    vf = (f"trim={ss}:{ss + d * speed + 0.3},setpts=(PTS-STARTPTS)/{speed},fps={FPS},scale=1080:1920:flags=lanczos,"
+          f"scale=w='trunc(1080*(1+{push}*min(t/{D},1))/2)*2':h=-2:eval=frame:flags=bicubic,crop={W}:{H},{GRADE},format=yuv420p")
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', f'{RAW}/{clip}.mp4', '-map', '0:v:0', '-vf', vf, '-an', '-frames:v', str(nf),
+                    '-c:v', 'libx264', '-crf', '12', '-preset', 'fast', '-r', str(FPS), out], check=True)
 def caption_words():
     st, _ = starts(); words = []
     for u, t0 in zip(UNITS, st):
