@@ -18,7 +18,7 @@ SHOTS = [
     ('c', 0.0, 1.0, None),
     ('c', 4.4, 1.0, None),
     ('c', 9.0, 0.9, None),
-    ('i', 10.5, 0.8, None),
+    ('j', 0.5, 0.9, None),
     ('c', 7.5, 0.9, (['KIT JOHN', 'COOPER WORKS'], None)),
     ('i', 19.5, 0.85, (['2.0 TURBO', '192 CV'], None)),
     ('f', 20.3, 0.9, None),
@@ -163,7 +163,7 @@ def withcover(body, out):
 def mixaudio():
     import soundfile as sf
     g, sr = sf.read('../mus/grave.wav'); g = g if g.ndim > 1 else np.stack([g, g], 1)
-    n = int(round((S0 + len(g) / sr) * sr)); out = np.zeros((n, 2)); out[int(S0 * sr):int(S0 * sr) + len(g)] = g * 0.9
+    n = int(round((S0 + len(g) / sr) * sr)); out = np.zeros((n, 2)); rise = np.clip(np.arange(len(g)) / (4.4 * sr), 0, 1) ** 2.2; out[int(S0 * sr):int(S0 * sr) + len(g)] = g * 0.9 * rise[:, None]
     def lay(clip, a, b, at, gain, fi=0.05, fo=0.4):
         y, r = sf.read(f'../aud/clean_{clip}.wav'); y = y if y.ndim > 1 else np.stack([y, y], 1)
         seg = y[int(a * r):int(b * r)].copy(); m = len(seg)
