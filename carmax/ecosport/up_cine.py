@@ -8,17 +8,17 @@ import cine_long as L
 import cine_show as C
 
 C4 = [('u01', 8.9, 9.7),     # portada: frente entero bajo el cartel
-      ('u02', 0.0, 2.13),    # logo VW trasero
-      ('u03', 0.0, 1.8),     # insignia up!
-      ('u12', 0.0, 2.0),     # rueda sola
-      ('u09', 2.0, 6.5),     # costado: espejo, puertas
-      ('u04', 0.3, 3.8),     # asientos traseros
-      ('u06', 0.0, 4.5),     # consola, radio y volante
-      ('u07', 0.0, 2.0),     # volante
-      ('u11', 2.0, 4.6),     # trasera y patente
-      ('u13', 1.4, 5.6)]     # cierre: del logo VW al auto entero con el cartel
+      ('u02', 0.2, 1.8),     # logo VW trasero
+      ('u03', 0.2, 1.6),     # insignia up!
+      ('u12', 0.0, 1.5),     # rueda sola
+      ('u09', 3.5, 5.2),     # costado: puertas y espejo
+      ('u04', 0.2, 1.9),     # asientos traseros
+      ('u06', 1.0, 2.6),     # consola y radio
+      ('u07', 0.2, 1.8),     # volante
+      ('u11', 2.4, 4.0),     # trasera y patente
+      ('u13', 3.0, 5.6)]     # cierre: el auto entero con el cartel
 C4_FULL = {'u01', 'u13', 'u02', 'u03', 'u11'}   # sin recorte ni estabilizador (auto entero e insignias)
-C.CARS['c4'] = dict(song=None, t=('VOLKSWAGEN', 'UP!'), cy=440, end=0, cuts=[], shots=[])
+C.CARS['c4'] = dict(song=None, t=('VOLKSWAGEN', 'UP'), cy=440, end=0, cuts=[], shots=[])
 L.SHOTS['c4'] = C4; L.FULL['c4'] = C4_FULL
 L.NOZOOM.update({'u02', 'u03'})
 

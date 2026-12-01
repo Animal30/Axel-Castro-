@@ -14,10 +14,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 # unit: aud = [(clip, a, b)...] concatenadas; vid = [(clip, ss, dur_out, speed, push)] (el video no tiene por qué ser continuo con el audio)
 def U(aud, vid): return dict(aud=aud, vid=vid)
 UNITS = [
-  U([('u16', 0.06, 3.84), ('u16', 4.20, 6.55)], [('u16F', 0.06, 3.78, 1.0, 0.02), ('u16F', 4.20, 2.35, 1.0, 0.03)]),   # Mira, nuevo ingreso. Te presento aca en CarMax este Volkswagen Up, modelo 2017 (sin el "Vol--")
+  U([('u16', 0.62, 3.84), ('u16', 4.20, 6.55)], [('u16F', 0.62, 3.22, 1.0, 0.02), ('u16F', 4.20, 2.35, 1.0, 0.03)]),   # Mira, nuevo ingreso. Te presento aca en CarMax este Volkswagen Up, modelo 2017 (sin el "Vol--")
   U([('u16', 10.50, 14.10)], [('u10F', 1.0, 1.2, 1.0, 0.02), ('u09', 3.5, 1.2, 1.0, 0.02), ('u12', 0.0, 1.2, 1.0, 0.02)]),   # Te cuento, la cualidad mas grande es su economia
-  U([('u16', 14.36, 14.74), ('u16', 15.78, 20.00)], [('u06', 0.0, 1.5, 1.0, 0.02), ('u04', 0.3, 1.6, 1.0, 0.02), ('u13F', 2.0, 1.5, 1.0, 0.02)]),   # Motor 1.0 supereconomico, con todas las medidas de seguridad
-  U([('u15', 0.34, 2.96), ('u15', 4.28, 11.72)], [('u15F', 0.34, 2.62, 1.0, 0.02), ('u15F', 4.28, 2.00, 1.0, 0.03), ('u06', 3.0, 1.8, 1.0, 0.02), ('u07', 0.0, 1.8, 1.0, 0.02), ('u05', 0.5, 1.84, 1.0, 0.02)]),   # interior: sencillo pero completisimo, levanta cristales, aire, direccion, computadora
+  U([('u16', 14.36, 14.74), ('u16', 15.78, 20.00)], [('u06', 0.0, 1.5, 1.0, 0.02), ('u04', 2.2, 1.6, 1.0, 0.02), ('u13F', 2.0, 1.5, 1.0, 0.02)]),   # Motor 1.0 supereconomico, con todas las medidas de seguridad
+  U([('u15', 0.34, 2.96), ('u15', 4.28, 11.72)], [('u15F', 0.34, 2.62, 1.0, 0.02), ('u15F', 4.28, 2.00, 1.0, 0.03), ('u04', 0.0, 1.8, 1.0, 0.02), ('u06', 1.3, 1.3, 1.0, 0.02), ('u05', 3.4, 1.1, 1.0, 0.02), ('u07', 0.7, 1.24, 1.0, 0.02)]),   # interior: sencillo pero completisimo, levanta cristales, aire, direccion, computadora
   U([('u14', 1.55, 3.75)], [('u14F', 1.55, 2.20, 1.0, 0.03)]),   # Mi nombre es Marcos, estoy para asesorarte
   U([('u16', 26.10, 30.90)], [('u10F', 2.5, 2.40, 1.0, 0.02), ('u01F', 8.2, 2.40, 1.0, 0.02)]),   # CTA: comunicate con nosotros, respondemos todos los mensajes, recibimos usados y financiamos (sobre el Up entero)
 ]
@@ -67,6 +67,7 @@ def caption_words():
                 if w['start'] < a - 0.03 or w['end'] > b + 0.05: continue
                 words.append([t0 + off + w['start'] - a, t0 + off + min(w['end'], b) - a, FIX.get(w['text'], w['text'])])
             off += b - a
+    for w in words: w[2] = w[2].replace('!', '')
     for i in range(len(words) - 1):
         if words[i][2].lower() == 'uno' and words[i + 1][2].lower().startswith('cero'):
             words[i:i + 2] = [[words[i][0], words[i + 1][1], '1.0']]; break
@@ -98,7 +99,7 @@ def cover():
         raw = subprocess.check_output(['ffmpeg', '-loglevel', 'error', '-ss', ct, '-i', f'{RAW}/{cl}.mp4', '-vf', f'scale=1080:1920:flags=lanczos,{GRADE}', '-frames:v', '1', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'])
     else: raw = subprocess.check_output(['ffmpeg', '-loglevel', 'error', '-i', 'cut.mov', '-map', '0:v:0', '-vf', 'select=eq(n\\,' + os.environ.get('CF', '485') + ')', '-frames:v', '1', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'])
     img = Image.frombytes('RGB', (W, H), raw).convert('RGBA'); img.convert('RGB').save('cover_clean.png'); d = ImageDraw.Draw(img)
-    import car_show; car_show.refined_title(img, 'VOLKSWAGEN', 'UP!', int(os.environ.get('CY', 330)))
+    import car_show; car_show.refined_title(img, 'VOLKSWAGEN', 'UP', int(os.environ.get('CY', 330)))
     img.convert('RGB').save('cover.png')
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-loop', '1', '-i', 'cover.png', '-f', 'lavfi', '-i', 'anullsrc=r=48000:cl=stereo',
                     '-t', '0.5', '-r', str(FPS), '-c:v', 'libx264', '-crf', '14', '-pix_fmt', 'yuv420p', '-c:a', 'aac', 'cover.mp4'], check=True)
