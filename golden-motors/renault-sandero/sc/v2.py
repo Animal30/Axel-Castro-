@@ -16,12 +16,12 @@ SHOTS = [
     ('c', 0.0, 6, 0.9, None),
     ('g', 0.3, 2, 0.7, None),
     ('b', 0.1, 2, 0.7, None),
-    ('a', 0.3, 2, 0.7, (['CLIMATIZADOR', 'COMPUTADOR A BORDO'], None)),
+    ('a', 0.3, 2, 0.7, (['CLIMATIZADOR', 'COMPUTADORA A BORDO'], None)),
     ('a', 5.0, 2, 0.7, (['CONTROL', 'CRUCERO'], None)),
     ('d', 30.6, 2, 0.7, (['BUTACAS', 'DE CUERINA'], None)),
     ('a', 14.4, 2, 0.7, None),
     ('d', 24.0, 2, 0.7, None),
-    ('a', 16.3, 2, 0.7, (['VERSIÓN', 'TOP DE GAMA'], None)),
+    ('a', 16.3, 2, 0.7, (['VERSIÓN', 'TOPE DE GAMA'], None)),
     ('f', 0.3, 2, 0.7, None),
     ('e', 0.0, 6, 0.9, None),
 ]
@@ -67,7 +67,7 @@ def text_layer(t, st, total):
         if p * q > 0.01:
             tl, bot = title_layer(W, H, 'RENAULT', 'SANDERO', y=300 + int((1 - p) * 20), alpha=p * q)
             lay.alpha_composite(tl)
-            spaced(d, bot + 28, 'VERSIÓN TOP DE GAMA · 2023', F_T2, GOLD, 9, int(255 * p * q), 2)
+            spaced(d, bot + 28, 'VERSIÓN TOPE DE GAMA · 2023', F_T2, GOLD, 9, int(255 * p * q), 2)
     # spec labels
     for i, s in enumerate(SHOTS):
         if not s[4]: continue
@@ -136,7 +136,7 @@ def cover():
     img = Image.fromarray(b).convert('RGBA')
     tl, bot = title_layer(W, H, 'RENAULT', 'SANDERO', y=480, size=190)
     img.alpha_composite(tl); d = ImageDraw.Draw(img)
-    f2 = BF('SemiBold', 58); sub = 'VERSIÓN TOP DE GAMA · 2023 · 51.000 km'; tw = d.textlength(sub, font=f2); y0 = bot + 26
+    f2 = BF('SemiBold', 58); sub = 'VERSIÓN TOPE DE GAMA · 2023 · 51.000 km'; tw = d.textlength(sub, font=f2); y0 = bot + 26
     d.rounded_rectangle((W / 2 - tw / 2 - 34, y0, W / 2 + tw / 2 + 34, y0 + 78), 22, fill=(12, 12, 12, 215), outline=GOLD + (255,), width=3)
     d.text((W / 2 - tw / 2, y0 + 4), sub, font=f2, fill=WHITE + (255,))
     img.convert('RGB').save('cover2.png')

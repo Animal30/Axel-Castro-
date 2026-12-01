@@ -21,10 +21,12 @@ def U(clip, a, b, pieces):
     assert abs(sum(p[2] for p in pieces) - (b - a)) < 0.02, (clip, a, b, sum(p[2] for p in pieces))
     return dict(aud=(f'{AUDSRC}{clip}', a, b), cap=clip, vid=pieces)
 UNITS = [
+    U('d', 3.15, 4.5, [sp('d', 3.15, 4.5)]),                                   # hook: "pará, déjalo ahí"
+    U('d', 5.8, 7.6, [sp('d', 5.8, 7.6)]),                                     # hook: "vamos a mostrárselo un poco a la gente"
     U('d', 9.95, 20.6, [sp('d', 9.95, 14.3), br('c', 0.0, 6.3)]),
     U('d', 20.6, 23.0, [sp('d', 20.6, 23.0)]),
-    U('d', 23.0, 32.2, [br('a', 0.5, 1.9), br('d', 30.8, 3.2), br('a', 11.0, 4.1)]),
-    U('d', 32.2, 40.4, [br('a', 2.0, 4.2), br('g', 0.0, 4.0)]),
+    U('d', 23.0, 32.2, [br('a', 0.5, 1.9), br('d', 30.8, 3.2), br('a', 14.2, 1.4), br('a', 15.6, 2.7)]),
+    U('d', 32.2, 40.4, [br('a', 2.0, 4.2), br('c', 6.3, 2.5), br('b', 0.1, 1.5)]),
     U('d', 40.4, 44.6, [sp('d', 40.4, 44.6)]),
 ]
 UNITS.append(dict(aud=('cleand', 44.6, 45.0), cap='d', vid=[br('e', 0.4, 2.4)]))
@@ -68,7 +70,7 @@ def make_cut():
                     '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'pcm_s16le', 'cut.mov'], check=True)
 
 # STT heard "City": the car is a Honda Civic EXS
-FIX = {'cuaerina': 'cuerina', 'gamusa.': 'gamuza', 'gamusa': 'gamuza'}
+FIX = {'cuaerina': 'cuerina', 'gamusa.': 'gamuza', 'gamusa': 'gamuza', 'top': 'tope', 'computador': 'computadora'}
 def unit_starts():
     t, out = 0, []
     for u in UNITS:
@@ -88,6 +90,7 @@ def caption_words():
             if txt.lower().startswith('barna') and words and words[-1][2] == 'Uno': words[-1][2] = 'Husqvarna'; words[-1][1] = t0 + w['end'] - a; continue
             if txt.lower().startswith('-road') and words and words[-1][2] == 'off': words[-1][2] = 'off road'; words[-1][1] = t0 + w['end'] - a; continue
             if txt[:1] in '.,' and txt[1:2].isdigit() and words and words[-1][2].isdigit(): words[-1][2] += txt[1:].rstrip('.,'); words[-1][1] = t0 + w['end'] - a; continue
+            if txt.lower().strip('.,') == 'nahuel': continue          # name stays in the audio only
             if txt.startswith('versión') and words and words[-1][2].lower() == 'el': words[-1][2] = 'la'
             if txt.startswith('.3') and words and words[-1][2] == '50': words[-1][2] = '50.311'; words[-1][1] = t0 + w['end'] - a; continue
             if txt.startswith('Line'): words[-1][1] = t0 + w['end'] - a; continue      # Comfort + Line -> Comfortline
@@ -131,13 +134,13 @@ def render(only=None):
     st, total = unit_starts()
     def at(word, after=0): return next(w for w in words if w[2].startswith(word) and w[0] >= after)
     cards = [
-        ('Renault Sandero', '2023 · 51.000 km', icon_car, 0.1, at('Míralo')[0] - 0.1),
-        ('Versión top de gama', 'Con control crucero', icon_check, at('versión')[0] - 0.25, at('butaca')[0] - 0.1),
+        ('Renault Sandero', '2023 · 51.000 km', icon_car, at('Sandero')[0] - 0.1, at('Míralo')[0] - 0.1),
+        ('Versión tope de gama', 'Con control crucero', icon_check, at('versión')[0] - 0.25, at('butaca')[0] - 0.1),
         ('Butacas de cuerina', 'Con gamuza', icon_check, at('butaca')[0] - 0.15, at('Muy', at('butaca')[0])[0] - 0.1),
-        ('Climatizador', 'Computador a bordo', icon_check, at('Climatizador')[0] - 0.2, at('bordo')[1] + 0.4),
+        ('Climatizador', 'Computadora a bordo', icon_check, at('Climatizador')[0] - 0.2, at('bordo')[1] + 0.4),
         ('Estado excelente', 'Impecable', icon_check, at('estado')[0] - 0.2, at('excelente', at('estado')[0])[1] + 0.15),
-        ('50.311 km', 'Kilometraje', icon_check, at('Ahí')[0] - 0.1, st[5] - 0.05),
-        ('Octavio Pinto 3181', 'Golden Motors · Córdoba', icon_pin, st[5] + 0.15, total - 0.05),
+        ('50.311 km', 'Kilometraje', icon_check, at('Ahí')[0] - 0.1, st[7] - 0.05),
+        ('Octavio Pinto 3181', 'Golden Motors · Córdoba', icon_pin, st[7] + 0.15, total - 0.05),
     ]
     print([(c[0], round(c[3], 2), round(c[4], 2)) for c in cards], round(total, 2))
     n = int(round(total * FPS))
