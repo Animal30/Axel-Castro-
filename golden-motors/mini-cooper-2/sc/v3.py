@@ -8,12 +8,16 @@ from title_style import title_layer
 HERE = os.path.dirname(os.path.abspath(__file__)); RAW = os.path.join(HERE, 'raw'); AUD = os.path.join(HERE, 'aud')
 OUTRO = '/mnt/project-files/golden-motors/outro-logo/golden-motors-outro-girando-con-sonido.mp4'
 W, H, FPS = 1080, 1920, 30
-CUTS = [0, 4.46, 5.22, 7.48, 9.72, 11.72, 12.98, 13.48, 13.98, 14.48, 14.98, 15.48, 15.98, 16.48, 16.98, 17.48, 17.98, 18.48, 19.9]
+OLD = [0, 4.46, 5.22, 7.48, 9.72, 11.72, 12.98, 13.48, 13.98, 14.48, 14.98, 15.48, 15.98, 16.48, 16.98, 17.48, 17.98, 18.48, 19.9]
+S0 = 8.6   # Nahuel: the grave music enters only when the exhaust revving ends
+CUTS = [0, 4.4, S0] + [round(x + S0, 2) for x in OLD[1:]]
 GOLD = (242, 184, 36); WHITE = (255, 255, 255)
 GRADE = 'eq=contrast=1.07:saturation=1.10:gamma=1.06:brightness=0.0,colorbalance=rs=0.02:bs=-0.02:rh=0.02:bh=-0.03,vignette=PI/8'
 # clip, src start, speed, label
 SHOTS = [
     ('c', 0.0, 1.0, None),
+    ('c', 4.4, 1.0, None),
+    ('c', 9.0, 0.9, None),
     ('i', 10.5, 0.8, None),
     ('c', 7.5, 0.9, (['KIT JOHN', 'COOPER WORKS'], None)),
     ('i', 19.5, 0.85, (['2.0 TURBO', '192 CV'], None)),
@@ -159,7 +163,7 @@ def withcover(body, out):
 def mixaudio():
     import soundfile as sf
     g, sr = sf.read('../mus/grave.wav'); g = g if g.ndim > 1 else np.stack([g, g], 1)
-    n = len(g); out = g * 0.9
+    n = int(round((S0 + len(g) / sr) * sr)); out = np.zeros((n, 2)); out[int(S0 * sr):int(S0 * sr) + len(g)] = g * 0.9
     def lay(clip, a, b, at, gain, fi=0.05, fo=0.4):
         y, r = sf.read(f'../aud/clean_{clip}.wav'); y = y if y.ndim > 1 else np.stack([y, y], 1)
         seg = y[int(a * r):int(b * r)].copy(); m = len(seg)
@@ -167,7 +171,7 @@ def mixaudio():
         env[:fi_n] = np.linspace(0, 1, fi_n); env[-fo_n:] = np.linspace(1, 0, fo_n)
         i0 = int(at * sr); seg = seg[:n - i0] * env[:n - i0, None] * gain
         out[i0:i0 + len(seg)] += seg
-    lay('c', 0.0, 4.46, 0.0, 0.55); lay('c', 10.0, 12.2, 9.72, 0.5, 0.2, 0.3)
+    lay('c', 0.0, 8.5, 0.0, 0.8, 0.05, 0.25); lay('c', 10.0, 12.2, 9.72 + S0, 0.5, 0.2, 0.3)
     out = out / max(1.0, np.abs(out).max() / 0.95)
     f = int(sr * 1.2); out[-f:] *= np.linspace(1, 0, f)[:, None]
     sf.write('mix3.wav', out, sr)
