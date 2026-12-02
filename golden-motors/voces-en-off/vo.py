@@ -41,10 +41,10 @@ def fix_words(name, ws):
     return res
 
 VIDEOS = {
- 'v1': dict(name='bienvenida', segs=['f', 'e'], title=('GOLDEN MOTORS', 'BIENVENIDOS'), music=('new/mus/m2.wav', 0.0), cover=('facade', 'c4391', 0.3),
-            durs=[5.0, 2.0, 2.4, 2.4, 2.4, 2.4, 2.3, 2.3, 2.3, None],
-            shots=[('facade', 'c4391', 0.0), ('facade', 'c4392', 0.4), ('mini', '4573', 0.5), ('amarok', '4462', 0.0), ('alfa', '4605', 0.0), ('maverick', '4493', 0.2),
-                   ('sandero', 'c', 0.0), ('civic', '4518', 0.0), ('yaris', '4575', 0.0), ('ka', '0043', 0.0)]),
+ 'v1': dict(name='bienvenida', segs=['f', 'e'], title=('GOLDEN MOTORS', 'BIENVENIDOS'), music=('new/mus/m2.wav', 0.0), cover=('sandero', 'e', 0.4),
+            durs=[4.9, 3.0, 3.0, 3.0, 3.0, 3.0, 3.0, None],
+            shots=[('sandero', 'e', 0.0), ('mini', '4573', 0.5), ('amarok', '4462', 0.0), ('alfa', '4605', 0.0), ('maverick', '4493', 0.2),
+                   ('civic', '4518', 0.0), ('yaris', '4575', 0.0), ('ka', '0043', 0.0)]),
  'v2': dict(name='consignaciones', segs=['c', 'a'], title=('VENDÉ TU AUTO', 'CONSIGNÁ'), music=('new/mus/m4.wav', 80.0), cover=('ka', '0042', 0.5),
             shots=[('amarok', '4477', 1.6), ('civic', '4520', 0.6), ('amarok', '4464', 0.1), ('alfa', '4607', 0.3), ('civic', '4526', 0.2), ('maverick', '4499', 0.2),
                    ('ka', '0042', 0.2), ('yaris', '4577', 0.3), ('amarok', '4466', 0.2), ('civic', '4522', 0.3), ('maverick', '4501', 1.2), ('ka', '0038', 0.5),
@@ -62,7 +62,8 @@ def vf_for(car, clip, s0, d, speed):
         return (f"[0:v]trim={s0}:{s0 + d * speed + 0.4},setpts=(PTS-STARTPTS)/{speed},fps={FPS},split[a][b];"
                 f"[a]scale=-2:{H}:flags=lanczos,crop={W}:{H},boxblur=40:6,eq=brightness=-0.12[bg];"
                 f"[b]scale={W}:-2:flags=lanczos[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2,{GRADE},format=yuv420p")
-    return f'trim={s0}:{s0 + d * speed + 0.4},setpts=(PTS-STARTPTS)/{speed},fps={FPS},scale={W}:{H}:flags=lanczos,{GRADE},format=yuv420p'
+    fp = f'minterpolate=fps={FPS}:mi_mode=mci' if speed < 0.72 and (car, clip) == ('sandero', 'e') else f'fps={FPS}'
+    return f'trim={s0}:{s0 + d * speed + 0.4},setpts=(PTS-STARTPTS)/{speed},{fp},scale={W}:{H}:flags=lanczos,{GRADE},format=yuv420p'
 
 def FP(car, clip):
     return f'{G}/hero/{clip}.mov' if car == 'facade' else P(car, clip)
@@ -93,7 +94,7 @@ def cut():
         d = D[i] if D else (SHOT if i < n - 1 else total - SHOT * (n - 1))
         out = f'{HERE}/{sys.argv[1]}/p/{i:02d}.mp4'; files.append(out)
         cmd = ['ffmpeg', '-y', '-loglevel', 'error', '-i', FP(car, clip), '-an']
-        cmd += (['-filter_complex', vf_for(car, clip, s0, d, 0.9 if car == 'facade' else SPEED)] if car == 'facade' else ['-vf', vf_for(car, clip, s0, d, SPEED)])
+        cmd += (['-filter_complex', vf_for(car, clip, s0, d, 0.9 if car == 'facade' else SPEED)] if car == 'facade' else ['-vf', vf_for(car, clip, s0, d, 0.7 if (car, clip) == ('sandero', 'e') else SPEED)])
         subprocess.run(cmd + ['-frames:v', str(int(round(d * FPS))), '-c:v', 'libx264', '-crf', '13', '-preset', 'fast', out], check=True)
     open(f'{HERE}/{sys.argv[1]}/list.txt', 'w').write(''.join(f"file '{f}'\n" for f in files))
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', f'{HERE}/{sys.argv[1]}/list.txt', '-c', 'copy', f'{HERE}/{sys.argv[1]}/cut.mp4'], check=True)
@@ -103,7 +104,7 @@ def cards_for(words, total, ve):
         return next((w for w in words if w[2].strip('.,').lower().startswith(txt) and w[0] >= after), None)
     k = sys.argv[1]; cards = []
     if k == 'v1':
-        w = find('9'); h = find('horas', w[0]); cards.append(('Horario de atención', '9 a 18 hs', icon_clock, w[0] - 0.2, h[1] + 0.9))
+        w = find('9'); h = find('horas', w[0]); cards.append(('Horario de atención', '9 a 18 hs', icon_clock, w[0] - 0.2, min(h[1] + 0.9, 4.8), 720))
     if k == 'v2':
         w = find('sitio'); w2 = find('goldenmotorscba'); cards.append(('goldenmotorscba.com', 'Stock completo online', icon_globe, w[0] - 0.1, ve - 0.1))
     cards.append(('Octavio Pinto 3181', 'Golden Motors · Córdoba', icon_pin, ve + 0.1, total - 0.05))
@@ -133,7 +134,7 @@ def render():
         if k > 0 and i % 2 == 1: img = img * (1 - 0.35 * k) + 255 * 0.35 * k
         if t < 0.3: img *= t / 0.3
         pil = Image.fromarray(np.clip(img, 0, 255).astype(np.uint8)).convert('RGBA')
-        for title, sub, ic, t0, t1 in cards: glass_card(pil, W / 2, 330, title, sub, ic, t, t0, t1, accent_title=True)
+        for c in cards: glass_card(pil, W / 2, c[5] if len(c) > 5 else 330, c[0], c[1], c[2], t, c[3], c[4], accent_title=True)
         draw_caption(pil, groups, t)
         enc.stdin.write(pil.convert('RGB').tobytes())
     enc.stdin.close(); enc.wait(); dec.stdout.close(); dec.kill(); dec.wait()
@@ -164,7 +165,7 @@ def cover():
     else:
         raw = subprocess.check_output(['ffmpeg', '-loglevel', 'error', '-ss', str(ts), '-i', P(car, clip), '-frames:v', '1', '-vf', f'scale={W}:{H}:flags=lanczos,{GRADE}', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'])
     img = Image.fromarray(np.frombuffer(raw, np.uint8).reshape(H, W, 3)).convert('RGBA')
-    tl, bot = title_layer(W, H, V['title'][0], V['title'][1], y=(340 if car == 'facade' else 480), size=190)
+    tl, bot = title_layer(W, H, V['title'][0], V['title'][1], y=(640 if (car, clip) == ('sandero', 'e') else 480), size=190)
     img.alpha_composite(tl); img.convert('RGB').save(f'{HERE}/{sys.argv[1]}/cover.png')
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-loop', '1', '-i', f'{HERE}/{sys.argv[1]}/cover.png', '-f', 'lavfi', '-i', 'anullsrc=r=48000:cl=stereo', '-t', '0.5', '-r', str(FPS), '-c:v', 'libx264', '-crf', '14', '-pix_fmt', 'yuv420p', '-c:a', 'aac', f'{HERE}/{sys.argv[1]}/cover.mp4'], check=True)
 
