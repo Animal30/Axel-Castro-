@@ -28,6 +28,16 @@ ADS = [
                "With my online coaching you get a training plan and a nutrition plan built around your schedule, my guidance along the way, and access to the Iron Bird app to track your progress.",
                "You do the training. I make sure it's the right training and that you keep showing up, so one busy week doesn't turn into quitting."],
          cta="Tap 'Apply Now' below, fill out the short form, and someone from my team will reach out."),
+    dict(title="Train With Sam Online · Accountability", angle="Talking Head + B-roll · Accountability angle (works for Fresno + Clovis and West Coast + USA)",
+         fmt="Talking Head + B-roll", length="35-45 sec",
+         hook="Quick question: who checks in on you when your week falls apart and the workouts stop?",
+         alts=["A workout plan is easy to find. Someone who notices when you stop showing up is not.",
+               "If you're over 30 and starting over again every Monday, I want to show you a different way to do this."],
+         core=["Most people don't need another plan. What gets lost is the person who keeps you on track when work, kids and life take over.",
+               "I'm Sam, owner of Iron Bird Fitness in Fresno, California. I've been coaching for over 10 years, and now I coach people online.",
+               "With my online coaching you get a training plan and a nutrition plan built around your schedule, my guidance along the way, and access to the Iron Bird app. And you get a coach in your corner who notices when you go quiet.",
+               "You show up and do the work. I make sure you're never figuring it out alone."],
+         cta="Tap 'Apply Now' below, fill out the short form, and someone from my team will reach out."),
 ]
 
 e = lambda s: html.escape(s, quote=False)
