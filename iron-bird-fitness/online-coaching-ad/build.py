@@ -8,15 +8,25 @@ FONTS = pathlib.Path(sys.argv[1]).read_text() if len(sys.argv) > 1 else ""
 OUT = "IronBird_OnlineCoaching_AdScript.pdf"
 
 ADS = [
-    dict(title="Train With Sam Online", angle="Talking Head + B-roll · Accountability angle",
+    dict(title="Train With Sam Online · Fresno + Clovis", angle="Talking Head + B-roll · Local angle",
          fmt="Talking Head + B-roll", length="35-45 sec",
-         hook="If you're over 30 and you want to get in better shape without going to a gym, this is for you.",
+         hook="If you live in Fresno or Clovis, you're over 30, and you want a coach in your corner to get in better shape, this is for you.",
+         alts=["Hey Fresno and Clovis, there's one reason most people over 30 stop working out, and it has nothing to do with motivation.",
+               "Hey Fresno and Clovis, how many gym memberships have you paid for and stopped using? There's a better way to get in shape after 30."],
+         core=["Most people over 30 already know what to do. What's missing is someone checking in when work, kids and life get in the way.",
+               "I'm Sam, owner of Iron Bird Fitness here in Fresno. I've been coaching for over 10 years, and now I coach people online.",
+               "With my online coaching you get a training plan and a nutrition plan built around your schedule, my guidance along the way, and access to the Iron Bird app to track your progress.",
+               "You do the training. I make sure it's the right training and that you keep showing up, so one busy week doesn't turn into quitting."],
+         cta="Tap 'Apply Now' below, fill out the short form, and someone from my team will reach out."),
+    dict(title="Train With Sam Online · West Coast + USA", angle="Talking Head + B-roll · Pacific time angle",
+         fmt="Talking Head + B-roll", length="35-45 sec",
+         hook="If you're over 30 and you want a coach in your corner to get in better shape, this is for you.",
          alts=["There's one reason most people over 30 stop working out, and it has nothing to do with motivation.",
                "How many gym memberships have you paid for and stopped using? There's a better way to get in shape after 30."],
          core=["Most people over 30 already know what to do. What's missing is someone checking in when work, kids and life get in the way.",
-               "I'm Sam, owner of Iron Bird Fitness. I've been coaching for over 10 years, and now I coach people online.",
-               "You get a training and nutrition plan built around your schedule. You do the workouts wherever you are, and you track your progress in the Iron Bird app.",
-               "And you have a coach keeping you accountable, so one busy week doesn't turn into quitting."],
+               "I'm Sam, owner of Iron Bird Fitness in Fresno, California. I've been coaching for over 10 years, and now I coach people online.",
+               "With my online coaching you get a training plan and a nutrition plan built around your schedule, my guidance along the way, and access to the Iron Bird app to track your progress.",
+               "You do the training. I make sure it's the right training and that you keep showing up, so one busy week doesn't turn into quitting."],
          cta="Tap 'Apply Now' below, fill out the short form, and someone from my team will reach out."),
 ]
 
