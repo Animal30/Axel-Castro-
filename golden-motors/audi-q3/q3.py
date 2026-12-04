@@ -19,7 +19,7 @@ SHOTS = [
     ('d', 0.0, 3.68, 3.20, (['CAJA', 'AUTOMÁTICA'], None)),        # dash, screen, shifter
     ('g', 0.0, 4.28, 4.00, (['QUATTRO', 'TRACCIÓN INTEGRAL'], None)),
     ('e', 0.0, 4.35, 4.00, None),                                  # rear seats
-    ('i', 0.0, 6.12, 8.16, None),                                  # exterior orbit, finale with the end card
+    ('i', 2.9, 3.22, 4.0, None),                                   # exterior orbit from the door on (skips the reflection streaks), finale with the end card
 ]
 FLASH_AT = {3, 4, 5, 6}
 def starts():
