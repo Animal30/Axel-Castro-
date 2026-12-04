@@ -112,12 +112,11 @@ def mix(total):
     fade = np.clip(t / 1.2, 0, 1) * np.clip((total - t) / 2.5, 0, 1); lift = 1 + 0.9 * np.clip((t - (total - 4.5)) / 1.5, 0, 1)
     y = vv + mm * (g * duck * fade * lift)[:, None]
     y *= min(1, 0.95 / np.abs(y).max()); sf.write('mix.wav', y, sr, subtype='PCM_16'); print('mix peak ok', g)
-MUS = '/root/reel-work/golden/c8/mus/devil.wav'; MUS0 = float(os.environ.get('MUS0', 0)); MUSG = float(os.environ.get('MUSG', 0.30))
-COVER_SRC = ('0034', 0.1); COVER_Y = 330
+MUS = '/root/reel-work/golden/c8/mus/devil.wav'; MUS0 = float(os.environ.get('MUS0', 0)); MUSG = float(os.environ.get('MUSG', 0.285))
+COVER_SRC = ('0034', 0.1); COVER_Y = 215
 def cover():
-    c, t = COVER_SRC
-    raw = subprocess.check_output(['ffmpeg', '-loglevel', 'error', '-ss', str(t), '-i', f'{RAWD}/c{c}.mov', '-frames:v', '1',
-                                   '-vf', f'scale={W}:{H}:flags=lanczos,{GRADE2}', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'])
+    t = 45.45
+    raw = subprocess.check_output(['ffmpeg', '-loglevel', 'error', '-ss', str(t), '-i', 'cut.mp4', '-frames:v', '1', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'])
     img = Image.frombytes('RGB', (W, H), raw).convert('RGBA'); tl_, bot = title_layer(W, H, 'FORD', 'KA', y=COVER_Y)
     img.alpha_composite(tl_); d = ImageDraw.Draw(img); f2 = BF('SemiBold', 58); sub = '1.5 SEL · 2018 · 90.000 km'; tw = d.textlength(sub, font=f2); y0 = bot + 26
     d.rounded_rectangle((W / 2 - tw / 2 - 34, y0, W / 2 + tw / 2 + 34, y0 + 78), 22, fill=(12, 12, 12, 215), outline=GOLD + (255,), width=3)
