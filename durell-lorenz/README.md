@@ -9,7 +9,9 @@
 - En vivo: https://durell-lorenz-zumba.lovable.app
 - Editor: https://lovable.dev/projects/a010d1c7-3c75-4c5b-9e4e-e266e3ba17f1
 - Remix de la web de Nate, con paleta neón (rosa #ff2e88, turquesa #19e3d6, amarillo #ffd23f), preloader "5, 6, 7, 8".
-- Todos los botones abren DM de Instagram (https://ig.me/m/perfectpersonaa).
+- Botones de reserva: WhatsApp de Durell (+1 845-699-6532, cargado por Nahuel en Lovable). Instagram: https://www.instagram.com/perfectpersonaa/
+- Hero: escritorio/tablet con imagen de clase y texto compacto abajo (arriba limpio, se ven las caras); celular con el video real de Durell bailando y el texto debajo de su cara.
+- Fotos reales: About = escalera (traje azul); Contacto = silla. Video original recortado antes de la placa final (44,4 s), sin audio.
 
 ### Servicios (basados en la competencia de Tampa, dic 2026)
 
@@ -26,13 +28,13 @@ Referencia de mercado (no publicar): clase suelta 10-20 USD, pack 10 clases 100-
 
 ## Pendiente de Durell
 
-- [ ] Fotos y videos reales dando clase (hoy el sitio usa imágenes generadas, sin él)
+- [x] Video real dando clase (hero celular) y 2 fotos de sesión (About, Contacto)
+- [ ] Más fotos reales dando clase para tarjetas y galería (hoy son generadas)
 - [ ] Días y horarios de clase
 - [ ] Dirección del gimnasio o estudio
 - [ ] Precios (clase suelta, paquetes, mensual) — no publicar hasta que Nahuel confirme
 - [ ] ¿Tiene licencias Zumba Gold / Toning / STRONG? Si sí, usar los nombres oficiales
 - [ ] Oferta para la primera clase
-- [ ] Teléfono/WhatsApp si quiere sumar otro canal
 - [ ] Testimonios reales de alumnos (no se inventaron)
 - [ ] Sacar el cartel "Edit with Lovable" (opción del proyecto en Lovable)
 
