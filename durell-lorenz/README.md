@@ -6,11 +6,13 @@
 
 ## Sitio web (Lovable)
 
-- En vivo: https://durell-lorenz-zumba.lovable.app
+- En vivo: https://durelllorenzzumba.com (dominio propio; durell-lorenz-zumba.lovable.app redirige ahí)
 - Editor: https://lovable.dev/projects/a010d1c7-3c75-4c5b-9e4e-e266e3ba17f1
 - Remix de la web de Nate, con paleta neón (rosa #ff2e88, turquesa #19e3d6, amarillo #ffd23f), preloader "5, 6, 7, 8".
 - Botones de reserva: WhatsApp de Durell (+1 845-699-6532, cargado por Nahuel en Lovable). Instagram: https://www.instagram.com/perfectpersonaa/
 - Hero: escritorio/tablet con imagen de clase y texto compacto abajo (arriba limpio, se ven las caras); celular con el video real de Durell bailando y el texto debajo de su cara.
+- Legales (para Meta Ads): https://durelllorenzzumba.com/privacy-policy y https://durelllorenzzumba.com/terms, con links en el footer. Textos fuente en `legal/`. Falta revisión de un abogado.
+- Vista previa al compartir (WhatsApp/Facebook): `og-image.jpg` 1200x630 con URLs absolutas; favicons .ico/png/svg.
 - Fotos reales: About = escalera (traje azul); Contacto = silla. Video original recortado antes de la placa final (44,4 s), sin audio.
 
 ### Servicios (basados en la competencia de Tampa, dic 2026)
