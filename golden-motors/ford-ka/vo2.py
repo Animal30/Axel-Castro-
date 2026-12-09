@@ -8,37 +8,45 @@ sys.path.insert(0, KA); sys.path.insert(0, HERE)
 src = open(f'{KA}/v1.py').read(); exec(compile(src[:src.index("if __name__")].replace("HERE = os.path.dirname(os.path.abspath(__file__))", f"HERE = '{KA}'"), 'v1', 'exec'))
 from title_style import title_layer
 RAWD = f'{KA}/raw'
-CUT0, CUT1 = 30.30, 31.36; SH = CUT1 - CUT0       # "aire acondicionado" removed from the voice
+SH = 1.06       # "aire acondicionado" removed from the voice
 GRADE2 = 'eq=contrast=1.08:saturation=1.06:gamma=1.05,colorbalance=rs=-0.01:bs=0.02:rh=0.02:bh=-0.02,vignette=PI/7'
 # (end in original voice time, clip, src start, speed, label lines)
 SH_ = [
  (3.3, '0034', 0.0, 0.60, None), (6.3, '0058', 0.0, 0.80, None), (9.3, '0041', 0.6, 0.60, None), (12.2, '0043', 0.3, 0.80, None),
  (13.3, '0050', 0.2, 0.60, None), (14.9, '0051', 0.0, 0.60, None), (18.9, '0053', 0.0, 0.65, ['1.5 SEL', '2018 · NAFTA · 90.000 KM']),
  (21.0, '0039', 0.2, 0.80, ['4 GOMAS', 'NUEVAS']), (22.5, '0042', 0.1, 0.70, ['FAROS', 'ANTINIEBLA']), (24.2, '0038', 1.5, 0.80, ['LLANTAS', 'DE ALEACIÓN']),
- (26.0, '0049', 0.1, 0.80, None), (27.3, '0045', 0.3, 0.70, None), (28.8, '0046', 0.2, 0.80, ['COMANDOS', 'AL VOLANTE']), (30.30 + 0.0 + 1.05 + SH - 1.05 + 0.0, '0044', 0.5, 0.70, ['ESPEJOS', 'ELÉCTRICOS']),
+ (26.0, '0049', 0.1, 0.80, None), (27.3, '0045', 0.3, 0.70, None), (28.8, '0046', 0.2, 0.80, ['COMANDOS', 'AL VOLANTE']), (30.30, '0044', 0.5, 0.70, ['ESPEJOS', 'ELÉCTRICOS']),
  (32.8, '0048', 0.3, 0.70, ['DIRECCIÓN', 'ASISTIDA']), (36.0, '0048', 4.0, 0.60, None), (38.6, '0047', 0.3, 0.70, ['COMPUTADORA', 'DE A BORDO']),
  (40.5, '0049', 3.0, 0.80, None), (43.0, '0040', 0.3, 0.80, None), (45.3, '0044', 1.8, 0.80, None), (48.5, '0043', 2.5, 0.80, None), (99.0, '0057', 3.5, 0.80, ['RECIBIMOS TU USADO', 'FINANCIAMOS HASTA 50%']),
 ]
 VOICE_T = 52.5667
-def shift(t): return t - SH if t > CUT1 else (min(t, CUT0))
+CUTS = [(30.30, 31.36), (37.55, 40.65)]; SH = sum(b - a for a, b in CUTS)
+def shift(t):
+    o = 0.0
+    for a, b in CUTS:
+        if t >= b: o += b - a
+        elif t > a: return a - o
+    return t - o
 def tl():
     out, prev = [], 0.0
     for end, c, s0, sp, lab in SH_:
-        e = shift(min(end, VOICE_T + 0.0)) if end < 90 else VOICE_T - SH
+        e = shift(min(end, VOICE_T)) if end < 90 else VOICE_T - SH
+        if e - prev < 0.3: continue
         out.append((prev, e, c, s0, sp, lab)); prev = e
     return out, prev
 TOTAL_VOICE = VOICE_T - SH
 TAIL = 1.8                                           # picture runs a little past the last word
 def voice():
     x, sr = sf.read('/tmp/voice_all.wav') if os.path.exists('/tmp/voice_all.wav') else sf.read(f'{KA}/voice_all.wav')
-    a, b = x[:int(CUT0 * sr)], x[int(CUT1 * sr):]; n = int(0.02 * sr); r = np.linspace(0, 1, n)[:, None]
-    a[-n:] *= (1 - r); b[:n] *= r
-    y = np.concatenate([a, b]); sf.write('voice.wav', y, sr, subtype='PCM_24'); print('voice', len(y) / sr)
+    n = int(0.02 * sr); r = np.linspace(0, 1, n)[:, None]; parts = []; p = 0.0
+    for a0, b0 in CUTS + [(len(x) / sr, len(x) / sr)]:
+        seg = x[int(p * sr):int(a0 * sr)].copy(); seg[:n] *= r; seg[-n:] *= (1 - r); parts.append(seg); p = b0
+    y = np.concatenate(parts); sf.write('voice.wav', y, sr, subtype='PCM_24'); print('voice', len(y) / sr)
 def words():
     ws = []
     for s, e, t in caption_words():
         if t.lower().strip('.,¿?') in ('bueno', 'aire', 'acondicionado'): continue
-        if s >= CUT0 and s < CUT1: continue
+        if any(a - 0.05 <= s < b for a, b in CUTS): continue
         ws.append([shift(s), shift(e), t])
     return ws
 def pieces():
@@ -109,7 +117,7 @@ def mix(total):
     vad = uniform_filter1d(vad, int(0.3 * sr))
     vr = np.sqrt((vv[np.abs(vv).mean(1) > 0.01] ** 2).mean()); mr = np.sqrt((mm ** 2).mean())
     g = MUSG * vr / mr; duck = 10 ** (-3 * vad / 20); t = np.arange(n) / sr
-    fade = np.clip(t / 1.2, 0, 1) * np.clip((total - t) / 2.5, 0, 1); lift = 1 + 0.9 * np.clip((t - (total - 4.5)) / 1.5, 0, 1)
+    fade = np.clip(t / 1.2, 0, 1) * np.clip((total - t) / 2.5, 0, 1); lift = 1.0
     y = vv + mm * (g * duck * fade * lift)[:, None]
     y *= min(1, 0.95 / np.abs(y).max()); sf.write('mix.wav', y, sr, subtype='PCM_16'); print('mix peak ok', g)
 MUS = '/root/reel-work/golden/c8/mus/devil.wav'; MUS0 = float(os.environ.get('MUS0', 0)); MUSG = float(os.environ.get('MUSG', 0.285))
