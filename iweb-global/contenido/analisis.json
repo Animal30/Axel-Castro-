@@ -1,0 +1,1431 @@
+{
+ "1": {
+  "hooks": [
+   {
+    "largo": 100.0,
+    "largo_detalle": "10 words, 47 chars, ~3.6s spoken (want 5-12 words)",
+    "concrecion": 100.0,
+    "texto": "¿Pensaste en pedir 500 o 1.000 unidades a China?",
+    "segunda_persona": true
+   },
+   {
+    "largo": 100.0,
+    "largo_detalle": "10 words, 55 chars, ~3.6s spoken (want 5-12 words)",
+    "concrecion": 15.0,
+    "texto": "Si comprás lo mismo cada mes por courier, escuchá esto.",
+    "segunda_persona": true
+   },
+   {
+    "largo": 100.0,
+    "largo_detalle": "8 words, 44 chars, ~2.9s spoken (want 5-12 words)",
+    "concrecion": 75,
+    "texto": "Somos dos, y traemos tu mercadería de China.",
+    "segunda_persona": true
+   }
+  ],
+  "tiempo": {
+   "total_s": 34.7,
+   "crudo": {
+    "wpm": 185.0,
+    "target": 35.0,
+    "total_seconds": 34.7,
+    "total_words": 107,
+    "beats": [
+     {
+      "n": 1,
+      "start": 0.0,
+      "dur": 3.24,
+      "words": 10,
+      "text": "Pensaste en pedir 500 o 1.000 unidades a China?",
+      "concrete": 3,
+      "label": "HOOK",
+      "flags": [
+       "hook runs 3.2s, past the 3s mark"
+      ]
+     },
+     {
+      "n": 2,
+      "start": 3.24,
+      "dur": 3.24,
+      "words": 10,
+      "text": "Y si compras lo mismo por courier cada mes, tambien.",
+      "concrete": 0,
+      "label": "",
+      "flags": []
+     },
+     {
+      "n": 3,
+      "start": 6.49,
+      "dur": 0.97,
+      "words": 3,
+      "text": "Yo soy Nahuel.",
+      "concrete": 1,
+      "label": "",
+      "flags": []
+     },
+     {
+      "n": 4,
+      "start": 7.46,
+      "dur": 2.59,
+      "words": 8,
+      "text": "Yo soy Axel, y esto es iWeb Global.",
+      "concrete": 2,
+      "label": "",
+      "flags": []
+     },
+     {
+      "n": 5,
+      "start": 10.05,
+      "dur": 3.89,
+      "words": 12,
+      "text": "Tenemos equipo propio en China. Buscan tu producto, comparan proveedores y negocian.",
+      "concrete": 2,
+      "label": "",
+      "flags": []
+     },
+     {
+      "n": 6,
+      "start": 13.95,
+      "dur": 1.95,
+      "words": 6,
+      "text": "Despues lo compramos y lo controlamos.",
+      "concrete": 0,
+      "label": "",
+      "flags": []
+     },
+     {
+      "n": 7,
+      "start": 15.89,
+      "dur": 2.59,
+      "words": 8,
+      "text": "Lo mandamos y nos ocupamos de la aduana.",
+      "concrete": 0,
+      "label": "MID",
+      "flags": []
+     },
+     {
+      "n": 8,
+      "start": 18.49,
+      "dur": 2.59,
+      "words": 8,
+      "text": "Vos nos pasas el producto y la cantidad.",
+      "concrete": 0,
+      "label": "",
+      "flags": []
+     },
+     {
+      "n": 9,
+      "start": 21.08,
+      "dur": 3.57,
+      "words": 11,
+      "text": "Te devolvemos una cotizacion con el costo puesto en tu deposito.",
+      "concrete": 0,
+      "label": "",
+      "flags": []
+     },
+     {
+      "n": 10,
+      "start": 24.65,
+      "dur": 1.95,
+      "words": 6,
+      "text": "La revisas antes de decidir nada.",
+      "concrete": 0,
+      "label": "",
+      "flags": []
+     },
+     {
+      "n": 11,
+      "start": 26.59,
+      "dur": 3.24,
+      "words": 10,
+      "text": "Si tu pedido es de 500 unidades o mas, escribinos.",
+      "concrete": 1,
+      "label": "",
+      "flags": []
+     },
+     {
+      "n": 12,
+      "start": 29.84,
+      "dur": 2.27,
+      "words": 7,
+      "text": "Comenta VOLUMEN y te mandamos un mensaje.",
+      "concrete": 0,
+      "label": "",
+      "flags": []
+     },
+     {
+      "n": 13,
+      "start": 32.11,
+      "dur": 2.59,
+      "words": 8,
+      "text": "Y deja de depender del courier para todo.",
+      "concrete": 0,
+      "label": "CTA",
+      "flags": []
+     }
+    ],
+    "notes": [
+     "Beat 1 takes 3.2s to say. Cut it to 9 words or fewer, or the hook lands after the decision has been made.",
+     "Beats 6-8 have nothing concrete in them. Put a number, a name or a price in one of them.",
+     "No loop. The last beat shares no word with the hook, so the video ends flat. Echoing one word from beat 1 is the cheapest replay you get.",
+     "Length is on target (34.7s against 35.0s)."
+    ]
+   }
+  },
+  "huella": {
+   "score": 100.0,
+   "detail": "0 invisible, 0 em dash, 0 curly quote, 0 ellipsis, 0 hard space"
+  }
+ },
+ "2": {
+  "hooks": [
+   {
+    "texto": "ELEGÍ QUÉ PARTE DELEGÁS",
+    "palabras": 4
+   },
+   {
+    "texto": "CÓMO TE AYUDAMOS A IMPORTAR",
+    "palabras": 5
+   },
+   {
+    "texto": "IMPORTAR NO ES TODO O NADA",
+    "palabras": 6
+   }
+  ]
+ },
+ "3": {
+  "hooks": [
+   {
+    "largo": 100.0,
+    "largo_detalle": "7 words, 43 chars, ~2.5s spoken (want 5-12 words)",
+    "concrecion": 75,
+    "texto": "Así elegimos proveedor para 1.000 unidades.",
+    "segunda_persona": false
+   },
+   {
+    "largo": 100.0,
+    "largo_detalle": "9 words, 50 chars, ~3.3s spoken (want 5-12 words)",
+    "concrecion": 75,
+    "texto": "Así elegimos un proveedor en China para tu pedido.",
+    "segunda_persona": true
+   },
+   {
+    "largo": 100.0,
+    "largo_detalle": "9 words, 54 chars, ~3.3s spoken (want 5-12 words)",
+    "concrecion": 75,
+    "texto": "Mirá qué revisamos antes de elegir proveedor en China.",
+    "segunda_persona": true
+   }
+  ],
+  "tiempo": {
+   "total_s": 23.35,
+   "crudo": {
+    "wpm": 185.0,
+    "target": 30.0,
+    "total_seconds": 23.35,
+    "total_words": 72,
+    "beats": [
+     {
+      "n": 1,
+      "start": 0.0,
+      "dur": 2.27,
+      "words": 7,
+      "text": "Asi elegimos proveedor para 1.000 unidades.",
+      "concrete": 1,
+      "label": "HOOK",
+      "flags": []
+     },
+     {
+      "n": 2,
+      "start": 2.27,
+      "dur": 1.95,
+      "words": 6,
+      "text": "Uno. Si es fabrica o intermediario.",
+      "concrete": 0,
+      "label": "",
+      "flags": []
+     },
+     {
+      "n": 3,
+      "start": 4.22,
+      "dur": 2.27,
+      "words": 7,
+      "text": "Cambia el precio y como se negocia.",
+      "concrete": 0,
+      "label": "",
+      "flags": []
+     },
+     {
+      "n": 4,
+      "start": 6.49,
+      "dur": 2.92,
+      "words": 9,
+      "text": "Dos. La muestra. Sin muestra aprobada no hay pedido.",
+      "concrete": 1,
+      "label": "",
+      "flags": []
+     },
+     {
+      "n": 5,
+      "start": 9.41,
+      "dur": 1.3,
+      "words": 4,
+      "text": "Tres. La cantidad minima.",
+      "concrete": 0,
+      "label": "",
+      "flags": []
+     },
+     {
+      "n": 6,
+      "start": 10.7,
+      "dur": 3.89,
+      "words": 12,
+      "text": "A veces el precio bueno exige mas unidades de las que necesitas.",
+      "concrete": 0,
+      "label": "MID",
+      "flags": []
+     },
+     {
+      "n": 7,
+      "start": 14.59,
+      "dur": 2.92,
+      "words": 9,
+      "text": "Cuatro. Cuanto tarda en producir, con fecha por escrito.",
+      "concrete": 1,
+      "label": "",
+      "flags": []
+     },
+     {
+      "n": 8,
+      "start": 17.51,
+      "dur": 3.57,
+      "words": 11,
+      "text": "Cinco. Como responde cuando le haces preguntas incomodas. Eso dice mucho.",
+      "concrete": 2,
+      "label": "",
+      "flags": []
+     },
+     {
+      "n": 9,
+      "start": 21.08,
+      "dur": 2.27,
+      "words": 7,
+      "text": "Con eso armamos la comparacion de ofertas.",
+      "concrete": 0,
+      "label": "CTA",
+      "flags": []
+     }
+    ],
+    "notes": [
+     "No loop. The last beat shares no word with the hook, so the video ends flat. Echoing one word from beat 1 is the cheapest replay you get.",
+     "6.6s under target. Either add 20 words or shoot it short. Short is usually right."
+    ]
+   }
+  },
+  "huella": {
+   "score": 100.0,
+   "detail": "0 invisible, 0 em dash, 0 curly quote, 0 ellipsis, 0 hard space"
+  }
+ },
+ "4": {
+  "hooks": [
+   {
+    "largo": 100.0,
+    "largo_detalle": "9 words, 45 chars, ~3.3s spoken (want 5-12 words)",
+    "concrecion": 75,
+    "texto": "A 500 unidades, el courier te deja de servir.",
+    "segunda_persona": true
+   },
+   {
+    "largo": 100.0,
+    "largo_detalle": "9 words, 59 chars, ~3.3s spoken (want 5-12 words)",
+    "concrecion": 100.0,
+    "texto": "¿Seguís comprando por courier? Con 500 unidades cambia todo.",
+    "segunda_persona": false
+   },
+   {
+    "largo": 100.0,
+    "largo_detalle": "9 words, 51 chars, ~3.3s spoken (want 5-12 words)",
+    "concrecion": 15.0,
+    "texto": "Nadie te cuenta cuándo el courier deja de convenir.",
+    "segunda_persona": true
+   }
+  ],
+  "tiempo": {
+   "total_s": 24.0,
+   "crudo": {
+    "wpm": 185.0,
+    "target": 30.0,
+    "total_seconds": 24.0,
+    "total_words": 74,
+    "beats": [
+     {
+      "n": 1,
+      "start": 0.0,
+      "dur": 2.92,
+      "words": 9,
+      "text": "A 500 unidades, el courier te deja de servir.",
+      "concrete": 1,
+      "label": "HOOK",
+      "flags": []
+     },
+     {
+      "n": 2,
+      "start": 2.92,
+      "dur": 3.24,
+      "words": 10,
+      "text": "El courier sirve para pocas unidades, rapido y sin vueltas.",
+      "concrete": 0,
+      "label": "",
+      "flags": []
+     },
+     {
+      "n": 3,
+      "start": 6.16,
+      "dur": 3.24,
+      "words": 10,
+      "text": "Pero cuando el pedido crece, la aduana lo mira distinto.",
+      "concrete": 0,
+      "label": "",
+      "flags": []
+     },
+     {
+      "n": 4,
+      "start": 9.41,
+      "dur": 3.57,
+      "words": 11,
+      "text": "Deja de ser un envio chico y pasa a ser comercial.",
+      "concrete": 0,
+      "label": "MID",
+      "flags": []
+     },
+     {
+      "n": 5,
+      "start": 12.97,
+      "dur": 2.92,
+      "words": 9,
+      "text": "Eso cambia como se carga y como se despacha.",
+      "concrete": 0,
+      "label": "",
+      "flags": []
+     },
+     {
+      "n": 6,
+      "start": 15.89,
+      "dur": 3.89,
+      "words": 12,
+      "text": "Los limites del courier se modifican, asi que confirmalos antes de comprar.",
+      "concrete": 0,
+      "label": "",
+      "flags": []
+     },
+     {
+      "n": 7,
+      "start": 19.78,
+      "dur": 2.59,
+      "words": 8,
+      "text": "Nosotros comparamos las dos vias para tu pedido.",
+      "concrete": 0,
+      "label": "",
+      "flags": []
+     },
+     {
+      "n": 8,
+      "start": 22.38,
+      "dur": 1.62,
+      "words": 5,
+      "text": "Y te decimos cual conviene.",
+      "concrete": 0,
+      "label": "CTA",
+      "flags": []
+     }
+    ],
+    "notes": [
+     "Beats 2-4 have nothing concrete in them. Put a number, a name or a price in one of them.",
+     "Loops: the last beat repeats \"te\" from the hook. Second watches are free reach.",
+     "6.0s under target. Either add 18 words or shoot it short. Short is usually right."
+    ]
+   }
+  },
+  "huella": {
+   "score": 100.0,
+   "detail": "0 invisible, 0 em dash, 0 curly quote, 0 ellipsis, 0 hard space"
+  }
+ },
+ "5": {
+  "hooks": [
+   {
+    "texto": "EL PRECIO DE FÁBRICA NO ALCANZA",
+    "palabras": 6
+   },
+   {
+    "texto": "CUÁNTO CUESTA REALMENTE IMPORTAR",
+    "palabras": 4
+   },
+   {
+    "texto": "TU COSTO NO ES EL PRECIO FOB",
+    "palabras": 7
+   }
+  ]
+ },
+ "6": {
+  "hooks": [
+   {
+    "largo": 100.0,
+    "largo_detalle": "9 words, 45 chars, ~3.3s spoken (want 5-12 words)",
+    "concrecion": 15.0,
+    "texto": "China frena en febrero. ¿Y tu pedido de marzo?",
+    "segunda_persona": true
+   },
+   {
+    "largo": 100.0,
+    "largo_detalle": "11 words, 55 chars, ~4.0s spoken (want 5-12 words)",
+    "concrecion": 75,
+    "texto": "Si vendés en marzo, tu pedido a China no puede esperar.",
+    "segunda_persona": true
+   },
+   {
+    "largo": 100.0,
+    "largo_detalle": "9 words, 44 chars, ~3.3s spoken (want 5-12 words)",
+    "concrecion": 100.0,
+    "texto": "El Año Nuevo Chino te puede dejar sin stock.",
+    "segunda_persona": true
+   }
+  ],
+  "tiempo": {
+   "total_s": 23.68,
+   "crudo": {
+    "wpm": 185.0,
+    "target": 30.0,
+    "total_seconds": 23.68,
+    "total_words": 73,
+    "beats": [
+     {
+      "n": 1,
+      "start": 0.0,
+      "dur": 2.92,
+      "words": 9,
+      "text": "China frena en febrero. Y tu pedido de marzo?",
+      "concrete": 0,
+      "label": "HOOK",
+      "flags": []
+     },
+     {
+      "n": 2,
+      "start": 2.92,
+      "dur": 2.92,
+      "words": 9,
+      "text": "El Ano Nuevo Chino cae a principios de febrero.",
+      "concrete": 3,
+      "label": "",
+      "flags": []
+     },
+     {
+      "n": 3,
+      "start": 5.84,
+      "dur": 3.89,
+      "words": 12,
+      "text": "Las fabricas bajan el ritmo semanas antes y tardan en recuperarlo despues.",
+      "concrete": 0,
+      "label": "",
+      "flags": []
+     },
+     {
+      "n": 4,
+      "start": 9.73,
+      "dur": 2.92,
+      "words": 9,
+      "text": "Lo habitual es cerrar los pedidos grandes en diciembre.",
+      "concrete": 0,
+      "label": "MID",
+      "flags": []
+     },
+     {
+      "n": 5,
+      "start": 12.65,
+      "dur": 3.57,
+      "words": 11,
+      "text": "Si todavia no definiste el tuyo, no lo dejes para enero.",
+      "concrete": 0,
+      "label": "",
+      "flags": []
+     },
+     {
+      "n": 6,
+      "start": 16.22,
+      "dur": 2.27,
+      "words": 7,
+      "text": "Cada producto tiene su tiempo de produccion.",
+      "concrete": 0,
+      "label": "",
+      "flags": []
+     },
+     {
+      "n": 7,
+      "start": 18.49,
+      "dur": 2.27,
+      "words": 7,
+      "text": "Hay que ponerlo en el calendario hoy.",
+      "concrete": 0,
+      "label": "",
+      "flags": []
+     },
+     {
+      "n": 8,
+      "start": 20.76,
+      "dur": 2.92,
+      "words": 9,
+      "text": "Si vendes en marzo, esto te toca de cerca.",
+      "concrete": 0,
+      "label": "CTA",
+      "flags": []
+     }
+    ],
+    "notes": [
+     "Beat 1 has no number and no name in it. Hooks without something checkable are the ones that get scrolled.",
+     "Beats 3-5 have nothing concrete in them. Put a number, a name or a price in one of them.",
+     "Loops: the last beat repeats \"de, en, marzo\" from the hook. Second watches are free reach.",
+     "6.3s under target. Either add 19 words or shoot it short. Short is usually right."
+    ]
+   }
+  },
+  "huella": {
+   "score": 100.0,
+   "detail": "0 invisible, 0 em dash, 0 curly quote, 0 ellipsis, 0 hard space"
+  }
+ },
+ "7": {
+  "hooks": [
+   {
+    "texto": "¿ES PARA VOS?",
+    "palabras": 3
+   },
+   {
+    "texto": "¿PARA QUIÉN ES IWEB GLOBAL?",
+    "palabras": 5
+   },
+   {
+    "texto": "¿QUIÉN PUEDE IMPORTAR CON NOSOTROS?",
+    "palabras": 5
+   }
+  ]
+ },
+ "8": {
+  "hooks": [
+   {
+    "largo": 100.0,
+    "largo_detalle": "9 words, 46 chars, ~3.3s spoken (want 5-12 words)",
+    "concrecion": 100.0,
+    "texto": "Antes de pagar 1.000 unidades, revisá 5 cosas.",
+    "segunda_persona": true
+   },
+   {
+    "largo": 100.0,
+    "largo_detalle": "10 words, 54 chars, ~3.6s spoken (want 5-12 words)",
+    "concrecion": 75,
+    "texto": "Antes de pagar un pedido grande, revisá estas 5 cosas.",
+    "segunda_persona": true
+   },
+   {
+    "largo": 100.0,
+    "largo_detalle": "10 words, 55 chars, ~3.6s spoken (want 5-12 words)",
+    "concrecion": 15.0,
+    "texto": "Casi nadie revisa esto antes de pagarle a un proveedor.",
+    "segunda_persona": true
+   }
+  ],
+  "tiempo": {
+   "total_s": 26.59,
+   "crudo": {
+    "wpm": 185.0,
+    "target": 30.0,
+    "total_seconds": 26.59,
+    "total_words": 82,
+    "beats": [
+     {
+      "n": 1,
+      "start": 0.0,
+      "dur": 2.92,
+      "words": 9,
+      "text": "Antes de pagar 1.000 unidades, revisa 5 cosas.",
+      "concrete": 2,
+      "label": "HOOK",
+      "flags": []
+     },
+     {
+      "n": 2,
+      "start": 2.92,
+      "dur": 2.59,
+      "words": 8,
+      "text": "La cuarta es la que casi nadie mira.",
+      "concrete": 0,
+      "label": "",
+      "flags": []
+     },
+     {
+      "n": 3,
+      "start": 5.51,
+      "dur": 2.27,
+      "words": 7,
+      "text": "Una. Una muestra aprobada, no una foto.",
+      "concrete": 1,
+      "label": "",
+      "flags": []
+     },
+     {
+      "n": 4,
+      "start": 7.78,
+      "dur": 2.92,
+      "words": 9,
+      "text": "Dos. Las especificaciones por escrito: medidas, materiales y colores.",
+      "concrete": 1,
+      "label": "",
+      "flags": []
+     },
+     {
+      "n": 5,
+      "start": 10.7,
+      "dur": 1.95,
+      "words": 6,
+      "text": "Tres. Como viene empacado y etiquetado.",
+      "concrete": 1,
+      "label": "",
+      "flags": []
+     },
+     {
+      "n": 6,
+      "start": 12.65,
+      "dur": 1.95,
+      "words": 6,
+      "text": "Cuatro. Los requisitos de tu producto.",
+      "concrete": 1,
+      "label": "MID",
+      "flags": []
+     },
+     {
+      "n": 7,
+      "start": 14.59,
+      "dur": 3.24,
+      "words": 10,
+      "text": "Si necesita algun requisito o certificacion para entrar a Argentina.",
+      "concrete": 1,
+      "label": "",
+      "flags": []
+     },
+     {
+      "n": 8,
+      "start": 17.84,
+      "dur": 2.92,
+      "words": 9,
+      "text": "Cinco. Plazos y forma de pago, tambien por escrito.",
+      "concrete": 1,
+      "label": "",
+      "flags": []
+     },
+     {
+      "n": 9,
+      "start": 20.76,
+      "dur": 3.89,
+      "words": 12,
+      "text": "La cuarta es la que puede frenarte la mercaderia en la aduana.",
+      "concrete": 0,
+      "label": "",
+      "flags": []
+     },
+     {
+      "n": 10,
+      "start": 24.65,
+      "dur": 1.95,
+      "words": 6,
+      "text": "Revisala antes de pagar, no despues.",
+      "concrete": 0,
+      "label": "CTA",
+      "flags": []
+     }
+    ],
+    "notes": [
+     "Loops: the last beat repeats \"antes, de, pagar\" from the hook. Second watches are free reach.",
+     "3.4s under target. Either add 10 words or shoot it short. Short is usually right."
+    ]
+   }
+  },
+  "huella": {
+   "score": 100.0,
+   "detail": "0 invisible, 0 em dash, 0 curly quote, 0 ellipsis, 0 hard space"
+  }
+ },
+ "9": {
+  "hooks": [
+   {
+    "largo": 100.0,
+    "largo_detalle": "8 words, 47 chars, ~2.9s spoken (want 5-12 words)",
+    "concrecion": 75,
+    "texto": "¿Importar es solo para grandes? Mirá qué cambia.",
+    "segunda_persona": true
+   },
+   {
+    "largo": 100.0,
+    "largo_detalle": "9 words, 56 chars, ~3.3s spoken (want 5-12 words)",
+    "concrecion": 75,
+    "texto": "¿Importar en volumen es solo para empresas grandes? Mirá.",
+    "segunda_persona": false
+   },
+   {
+    "largo": 88.0,
+    "largo_detalle": "12 words, 62 chars, ~4.4s spoken (want 5-12 words)",
+    "concrecion": 100.0,
+    "texto": "Una pyme puede importar 1.000 unidades. Esto es lo que cambia.",
+    "segunda_persona": false
+   }
+  ],
+  "tiempo": {
+   "total_s": 25.62,
+   "crudo": {
+    "wpm": 185.0,
+    "target": 30.0,
+    "total_seconds": 25.62,
+    "total_words": 79,
+    "beats": [
+     {
+      "n": 1,
+      "start": 0.0,
+      "dur": 2.59,
+      "words": 8,
+      "text": "Importar es solo para grandes? Mira que cambia.",
+      "concrete": 1,
+      "label": "HOOK",
+      "flags": []
+     },
+     {
+      "n": 2,
+      "start": 2.59,
+      "dur": 3.89,
+      "words": 12,
+      "text": "Con mas unidades, el flete por unidad suele bajar. Eso es verdad.",
+      "concrete": 1,
+      "label": "",
+      "flags": []
+     },
+     {
+      "n": 3,
+      "start": 6.49,
+      "dur": 3.89,
+      "words": 12,
+      "text": "Pero sube la plata que pones junta, y el costo de equivocarte.",
+      "concrete": 0,
+      "label": "",
+      "flags": []
+     },
+     {
+      "n": 4,
+      "start": 10.38,
+      "dur": 2.92,
+      "words": 9,
+      "text": "Por eso a una pyme no le conviene improvisar.",
+      "concrete": 0,
+      "label": "MID",
+      "flags": []
+     },
+     {
+      "n": 5,
+      "start": 13.3,
+      "dur": 3.89,
+      "words": 12,
+      "text": "Conviene planificar el pedido, la caja y el control antes de pagar.",
+      "concrete": 0,
+      "label": "",
+      "flags": []
+     },
+     {
+      "n": 6,
+      "start": 17.19,
+      "dur": 2.92,
+      "words": 9,
+      "text": "Con ese orden, un pedido de 500 o 1.",
+      "concrete": 2,
+      "label": "",
+      "flags": []
+     },
+     {
+      "n": 7,
+      "start": 20.11,
+      "dur": 3.24,
+      "words": 10,
+      "text": "000 unidades se puede manejar sin ser una empresa grande.",
+      "concrete": 1,
+      "label": "",
+      "flags": []
+     },
+     {
+      "n": 8,
+      "start": 23.35,
+      "dur": 2.27,
+      "words": 7,
+      "text": "Nosotros te ayudamos a armar ese orden.",
+      "concrete": 0,
+      "label": "CTA",
+      "flags": []
+     }
+    ],
+    "notes": [
+     "Beats 3-5 have nothing concrete in them. Put a number, a name or a price in one of them.",
+     "No loop. The last beat shares no word with the hook, so the video ends flat. Echoing one word from beat 1 is the cheapest replay you get.",
+     "4.4s under target. Either add 13 words or shoot it short. Short is usually right."
+    ]
+   }
+  },
+  "huella": {
+   "score": 100.0,
+   "detail": "0 invisible, 0 em dash, 0 curly quote, 0 ellipsis, 0 hard space"
+  }
+ },
+ "10": {
+  "hooks": [
+   {
+    "texto": "PEDIDO A CHINA, MES POR MES",
+    "palabras": 6
+   },
+   {
+    "texto": "TU PEDIDO Y EL AÑO NUEVO CHINO",
+    "palabras": 7
+   },
+   {
+    "texto": "DICIEMBRE A MARZO: QUÉ PASA CON TU PEDIDO",
+    "palabras": 8
+   }
+  ]
+ },
+ "11": {
+  "hooks": [
+   {
+    "largo": 100.0,
+    "largo_detalle": "9 words, 47 chars, ~3.3s spoken (want 5-12 words)",
+    "concrecion": 75,
+    "texto": "Así llega tu pedido de China hasta tu depósito.",
+    "segunda_persona": true
+   },
+   {
+    "largo": 100.0,
+    "largo_detalle": "8 words, 49 chars, ~2.9s spoken (want 5-12 words)",
+    "concrecion": 15.0,
+    "texto": "Del primer mensaje a tu depósito: así trabajamos.",
+    "segunda_persona": true
+   },
+   {
+    "largo": 100.0,
+    "largo_detalle": "8 words, 43 chars, ~2.9s spoken (want 5-12 words)",
+    "concrecion": 15.0,
+    "texto": "Esto pasa desde que nos mandás tu producto.",
+    "segunda_persona": true
+   }
+  ],
+  "tiempo": {
+   "total_s": 22.7,
+   "crudo": {
+    "wpm": 185.0,
+    "target": 32.0,
+    "total_seconds": 22.7,
+    "total_words": 70,
+    "beats": [
+     {
+      "n": 1,
+      "start": 0.0,
+      "dur": 2.92,
+      "words": 9,
+      "text": "Asi llega tu pedido de China hasta tu deposito.",
+      "concrete": 1,
+      "label": "HOOK",
+      "flags": []
+     },
+     {
+      "n": 2,
+      "start": 2.92,
+      "dur": 2.92,
+      "words": 9,
+      "text": "Paso uno. Nos mandas el producto y la cantidad.",
+      "concrete": 1,
+      "label": "",
+      "flags": []
+     },
+     {
+      "n": 3,
+      "start": 5.84,
+      "dur": 1.62,
+      "words": 5,
+      "text": "Te cotizamos el costo completo.",
+      "concrete": 0,
+      "label": "",
+      "flags": []
+     },
+     {
+      "n": 4,
+      "start": 7.46,
+      "dur": 3.24,
+      "words": 10,
+      "text": "Paso dos. Nuestro equipo en China busca proveedores y negocia.",
+      "concrete": 2,
+      "label": "",
+      "flags": []
+     },
+     {
+      "n": 5,
+      "start": 10.7,
+      "dur": 3.24,
+      "words": 10,
+      "text": "Paso tres. Compramos y controlamos la mercaderia antes del envio.",
+      "concrete": 1,
+      "label": "MID",
+      "flags": []
+     },
+     {
+      "n": 6,
+      "start": 13.95,
+      "dur": 2.59,
+      "words": 8,
+      "text": "Paso cuatro. Transporte, aduana y entrega en Argentina.",
+      "concrete": 2,
+      "label": "",
+      "flags": []
+     },
+     {
+      "n": 7,
+      "start": 16.54,
+      "dur": 2.27,
+      "words": 7,
+      "text": "Vos decidis en que paso nos metemos.",
+      "concrete": 0,
+      "label": "",
+      "flags": []
+     },
+     {
+      "n": 8,
+      "start": 18.81,
+      "dur": 2.92,
+      "words": 9,
+      "text": "Entra a iwebglobal.com.ar, link en la bio.",
+      "concrete": 0,
+      "label": "",
+      "flags": []
+     },
+     {
+      "n": 9,
+      "start": 21.73,
+      "dur": 0.97,
+      "words": 3,
+      "text": "Pedi tu cotizacion.",
+      "concrete": 0,
+      "label": "CTA",
+      "flags": []
+     }
+    ],
+    "notes": [
+     "Beats 7-9 have nothing concrete in them. Put a number, a name or a price in one of them.",
+     "Loops: the last beat repeats \"tu\" from the hook. Second watches are free reach.",
+     "9.3s under target. Either add 28 words or shoot it short. Short is usually right."
+    ]
+   }
+  },
+  "huella": {
+   "score": 100.0,
+   "detail": "0 invisible, 0 em dash, 0 curly quote, 0 ellipsis, 0 hard space"
+  }
+ },
+ "12": {
+  "hooks": [
+   {
+    "largo": 100.0,
+    "largo_detalle": "9 words, 48 chars, ~3.3s spoken (want 5-12 words)",
+    "concrecion": 15.0,
+    "texto": "Si tu proveedor hace esto, frená antes de pagar.",
+    "segunda_persona": true
+   },
+   {
+    "largo": 100.0,
+    "largo_detalle": "10 words, 54 chars, ~3.6s spoken (want 5-12 words)",
+    "concrecion": 75,
+    "texto": "5 señales para frenar a un proveedor antes de pagarle.",
+    "segunda_persona": false
+   },
+   {
+    "largo": 88.0,
+    "largo_detalle": "11 words, 65 chars, ~4.0s spoken (want 5-12 words)",
+    "concrecion": 15.0,
+    "texto": "Estás eligiendo mal al proveedor, y probablemente no es tu culpa.",
+    "segunda_persona": true
+   }
+  ],
+  "tiempo": {
+   "total_s": 24.32,
+   "crudo": {
+    "wpm": 185.0,
+    "target": 30.0,
+    "total_seconds": 24.32,
+    "total_words": 75,
+    "beats": [
+     {
+      "n": 1,
+      "start": 0.0,
+      "dur": 2.92,
+      "words": 9,
+      "text": "Si tu proveedor hace esto, frena antes de pagar.",
+      "concrete": 0,
+      "label": "HOOK",
+      "flags": []
+     },
+     {
+      "n": 2,
+      "start": 2.92,
+      "dur": 3.57,
+      "words": 11,
+      "text": "Una. No te manda muestra, o se enoja cuando la pedis.",
+      "concrete": 0,
+      "label": "",
+      "flags": []
+     },
+     {
+      "n": 3,
+      "start": 6.49,
+      "dur": 3.24,
+      "words": 10,
+      "text": "Dos. Un precio muy por debajo del resto, sin explicacion.",
+      "concrete": 0,
+      "label": "",
+      "flags": []
+     },
+     {
+      "n": 4,
+      "start": 9.73,
+      "dur": 2.92,
+      "words": 9,
+      "text": "Tres. No quiere dar datos claros de su empresa.",
+      "concrete": 0,
+      "label": "MID",
+      "flags": []
+     },
+     {
+      "n": 5,
+      "start": 12.65,
+      "dur": 3.89,
+      "words": 12,
+      "text": "Cuatro. Te pide el pago completo por adelantado, sin condiciones por escrito.",
+      "concrete": 0,
+      "label": "",
+      "flags": []
+     },
+     {
+      "n": 6,
+      "start": 16.54,
+      "dur": 2.92,
+      "words": 9,
+      "text": "Cinco. Las especificaciones cambian de un mensaje al otro.",
+      "concrete": 1,
+      "label": "",
+      "flags": []
+     },
+     {
+      "n": 7,
+      "start": 19.46,
+      "dur": 2.27,
+      "words": 7,
+      "text": "Ninguna prueba sola que haya un problema.",
+      "concrete": 0,
+      "label": "",
+      "flags": []
+     },
+     {
+      "n": 8,
+      "start": 21.73,
+      "dur": 2.59,
+      "words": 8,
+      "text": "Pero si ves varias juntas, frena y revisa.",
+      "concrete": 0,
+      "label": "CTA",
+      "flags": []
+     }
+    ],
+    "notes": [
+     "Beat 1 has no number and no name in it. Hooks without something checkable are the ones that get scrolled.",
+     "Beats 1-3 have nothing concrete in them. Put a number, a name or a price in one of them.",
+     "Loops: the last beat repeats \"frena, si\" from the hook. Second watches are free reach.",
+     "5.7s under target. Either add 17 words or shoot it short. Short is usually right."
+    ]
+   }
+  },
+  "huella": {
+   "score": 100.0,
+   "detail": "0 invisible, 0 em dash, 0 curly quote, 0 ellipsis, 0 hard space"
+  }
+ },
+ "13": {
+  "hooks": [
+   {
+    "texto": "INSPECCIÓN ANTES DEL ENVÍO",
+    "palabras": 4
+   },
+   {
+    "texto": "CALIDAD EN LOTES GRANDES",
+    "palabras": 4
+   },
+   {
+    "texto": "QUÉ SE REVISA ANTES DE CARGAR",
+    "palabras": 6
+   }
+  ]
+ },
+ "14": {
+  "hooks": [
+   {
+    "largo": 100.0,
+    "largo_detalle": "9 words, 43 chars, ~3.3s spoken (want 5-12 words)",
+    "concrecion": 75,
+    "texto": "De una muestra a 1.000 unidades: el camino.",
+    "segunda_persona": false
+   },
+   {
+    "largo": 100.0,
+    "largo_detalle": "11 words, 47 chars, ~4.0s spoken (want 5-12 words)",
+    "concrecion": 75,
+    "texto": "Así se pasa de pedir una muestra a pedir 1.000.",
+    "segunda_persona": false
+   },
+   {
+    "largo": 100.0,
+    "largo_detalle": "11 words, 57 chars, ~4.0s spoken (want 5-12 words)",
+    "concrecion": 75,
+    "texto": "Una muestra aprobada es el paso uno. Estos son los otros.",
+    "segunda_persona": false
+   }
+  ],
+  "tiempo": {
+   "total_s": 19.78,
+   "crudo": {
+    "wpm": 185.0,
+    "target": 28.0,
+    "total_seconds": 19.78,
+    "total_words": 61,
+    "beats": [
+     {
+      "n": 1,
+      "start": 0.0,
+      "dur": 2.92,
+      "words": 9,
+      "text": "De una muestra a 1.000 unidades: el camino.",
+      "concrete": 1,
+      "label": "HOOK",
+      "flags": []
+     },
+     {
+      "n": 2,
+      "start": 2.92,
+      "dur": 3.24,
+      "words": 10,
+      "text": "Primero se pide una muestra y se prueba en serio.",
+      "concrete": 0,
+      "label": "",
+      "flags": []
+     },
+     {
+      "n": 3,
+      "start": 6.16,
+      "dur": 2.27,
+      "words": 7,
+      "text": "Despues se ajustan las especificaciones por escrito.",
+      "concrete": 0,
+      "label": "",
+      "flags": []
+     },
+     {
+      "n": 4,
+      "start": 8.43,
+      "dur": 2.27,
+      "words": 7,
+      "text": "Recien ahi se hace el pedido grande.",
+      "concrete": 0,
+      "label": "MID",
+      "flags": []
+     },
+     {
+      "n": 5,
+      "start": 10.7,
+      "dur": 2.27,
+      "words": 7,
+      "text": "Durante la produccion se controla el avance.",
+      "concrete": 0,
+      "label": "",
+      "flags": []
+     },
+     {
+      "n": 6,
+      "start": 12.97,
+      "dur": 2.27,
+      "words": 7,
+      "text": "Antes de cargar se revisa el lote.",
+      "concrete": 0,
+      "label": "",
+      "flags": []
+     },
+     {
+      "n": 7,
+      "start": 15.24,
+      "dur": 1.62,
+      "words": 5,
+      "text": "Cuando todo cierra, se despacha.",
+      "concrete": 0,
+      "label": "",
+      "flags": []
+     },
+     {
+      "n": 8,
+      "start": 16.86,
+      "dur": 2.92,
+      "words": 9,
+      "text": "Ese orden evita sorpresas con 1.000 unidades encima.",
+      "concrete": 1,
+      "label": "CTA",
+      "flags": []
+     }
+    ],
+    "notes": [
+     "Beats 2-4 have nothing concrete in them. Put a number, a name or a price in one of them.",
+     "Loops: the last beat repeats \"000, 1, unidades\" from the hook. Second watches are free reach.",
+     "8.2s under target. Either add 25 words or shoot it short. Short is usually right."
+    ]
+   }
+  },
+  "huella": {
+   "score": 100.0,
+   "detail": "0 invisible, 0 em dash, 0 curly quote, 0 ellipsis, 0 hard space"
+  }
+ },
+ "15": {
+  "hooks": [
+   {
+    "largo": 100.0,
+    "largo_detalle": "9 words, 48 chars, ~3.3s spoken (want 5-12 words)",
+    "concrecion": 75,
+    "texto": "¿Cuánta plata te queda parada con 1.000 unidades?",
+    "segunda_persona": true
+   },
+   {
+    "largo": 100.0,
+    "largo_detalle": "10 words, 55 chars, ~3.6s spoken (want 5-12 words)",
+    "concrecion": 15.0,
+    "texto": "Antes de importar en volumen, hacé esta cuenta de caja.",
+    "segunda_persona": true
+   },
+   {
+    "largo": 100.0,
+    "largo_detalle": "11 words, 57 chars, ~4.0s spoken (want 5-12 words)",
+    "concrecion": 75,
+    "texto": "Lo difícil de importar 1.000 unidades es la plata parada.",
+    "segunda_persona": false
+   }
+  ],
+  "tiempo": {
+   "total_s": 18.16,
+   "crudo": {
+    "wpm": 185.0,
+    "target": 30.0,
+    "total_seconds": 18.16,
+    "total_words": 56,
+    "beats": [
+     {
+      "n": 1,
+      "start": 0.0,
+      "dur": 2.92,
+      "words": 9,
+      "text": "Cuanta plata te queda parada con 1.000 unidades?",
+      "concrete": 1,
+      "label": "HOOK",
+      "flags": []
+     },
+     {
+      "n": 2,
+      "start": 2.92,
+      "dur": 1.95,
+      "words": 6,
+      "text": "Antes de pedir, hace esta cuenta.",
+      "concrete": 0,
+      "label": "",
+      "flags": []
+     },
+     {
+      "n": 3,
+      "start": 4.86,
+      "dur": 1.95,
+      "words": 6,
+      "text": "Cuanto vas a pagar y cuando.",
+      "concrete": 0,
+      "label": "",
+      "flags": []
+     },
+     {
+      "n": 4,
+      "start": 6.81,
+      "dur": 1.95,
+      "words": 6,
+      "text": "Cuanto tarda en llegar el pedido.",
+      "concrete": 0,
+      "label": "",
+      "flags": []
+     },
+     {
+      "n": 5,
+      "start": 8.76,
+      "dur": 3.89,
+      "words": 12,
+      "text": "Y cuanto tardas en vender y cobrar para que esa plata vuelva.",
+      "concrete": 0,
+      "label": "MID",
+      "flags": []
+     },
+     {
+      "n": 6,
+      "start": 12.65,
+      "dur": 3.89,
+      "words": 12,
+      "text": "Si no tenes esa cuenta clara, todavia no estas listo para pagar.",
+      "concrete": 0,
+      "label": "",
+      "flags": []
+     },
+     {
+      "n": 7,
+      "start": 16.54,
+      "dur": 1.62,
+      "words": 5,
+      "text": "Nosotros te ayudamos a armarla.",
+      "concrete": 0,
+      "label": "CTA",
+      "flags": []
+     }
+    ],
+    "notes": [
+     "Beats 2-4 have nothing concrete in them. Put a number, a name or a price in one of them.",
+     "Loops: the last beat repeats \"te\" from the hook. Second watches are free reach.",
+     "11.8s under target. Either add 36 words or shoot it short. Short is usually right."
+    ]
+   }
+  },
+  "huella": {
+   "score": 100.0,
+   "detail": "0 invisible, 0 em dash, 0 curly quote, 0 ellipsis, 0 hard space"
+  }
+ },
+ "16": {
+  "hooks": [
+   {
+    "texto": "ASÍ SE PIDE UNA COTIZACIÓN",
+    "palabras": 5
+   },
+   {
+    "texto": "MANDANOS ESTO Y COTIZAMOS",
+    "palabras": 4
+   },
+   {
+    "texto": "LOS DATOS PARA COTIZAR",
+    "palabras": 4
+   }
+  ]
+ }
+}
