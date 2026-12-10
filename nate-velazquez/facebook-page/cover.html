@@ -1,24 +1,25 @@
 <!doctype html><html><head><meta charset="utf-8"><style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{width:1640px;height:924px;background:#050505;font-family:Inter,sans-serif;color:#fff;overflow:hidden;position:relative}
-.glow{position:absolute;right:-120px;top:50%;width:1000px;height:1000px;transform:translateY(-50%);background:radial-gradient(circle,rgba(255,122,26,.28) 0%,rgba(255,122,26,.08) 35%,transparent 65%)}
-.grain{position:absolute;inset:0;background:linear-gradient(180deg,#050505 0%,transparent 18%,transparent 82%,#050505 100%)}
+.glow{position:absolute;left:-200px;top:-260px;width:900px;height:900px;background:radial-gradient(circle,rgba(255,122,26,.22) 0%,rgba(255,122,26,.06) 40%,transparent 65%)}
+.glow2{position:absolute;right:-300px;bottom:-400px;width:1100px;height:1100px;background:radial-gradient(circle,rgba(255,122,26,.12) 0%,transparent 60%)}
 .line{position:absolute;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,122,26,.35),transparent)}
-.emb{position:absolute;right:120px;top:50%;transform:translateY(-58%);width:560px;mix-blend-mode:screen}
-.words{position:absolute;right:150px;top:50%;transform:translateY(205%);width:500px;mix-blend-mode:screen}
-.txt{position:absolute;left:110px;top:50%;transform:translateY(-50%);width:860px}
-.eye{font-size:21px;font-weight:700;letter-spacing:.22em;color:#FF7A1A;margin-bottom:22px}
-h1{font-size:84px;line-height:.98;font-weight:800;letter-spacing:-.02em}
+.brand{position:absolute;left:70px;top:200px;display:flex;align-items:center;gap:22px}
+.brand .emb{width:300px;mix-blend-mode:screen;margin:-40px -50px -40px -40px}
+.brand .words{width:420px;mix-blend-mode:screen}
+.txt{position:absolute;left:870px;right:70px;top:50%;transform:translateY(-50%)}
+.eye{font-size:20px;font-weight:700;letter-spacing:.22em;color:#FF7A1A;margin-bottom:18px}
+h1{font-size:76px;line-height:1;font-weight:800;letter-spacing:-.02em}
 h1 em{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:400;color:#FF7A1A;letter-spacing:0}
-.sub{font-size:27px;color:#bdbdbd;margin-top:24px;font-weight:500}
-.pills{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
-.pills span{font-size:19px;font-weight:600;padding:11px 18px;border:1.5px solid rgba(255,122,26,.55);border-radius:40px;color:#f2f2f2;background:rgba(255,122,26,.07)}
-.cta{margin-top:30px;font-size:22px;font-weight:700;color:#fff;display:flex;align-items:center;gap:14px}
-.cta b{background:#FF7A1A;color:#050505;padding:10px 18px;border-radius:8px;letter-spacing:.06em}
+.sub{font-size:25px;color:#c4c4c4;margin-top:20px;font-weight:500;line-height:1.35}
+.pills{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap}
+.pills span{font-size:18px;font-weight:600;padding:9px 16px;border:1.5px solid rgba(255,122,26,.55);border-radius:40px;color:#f2f2f2;background:rgba(255,122,26,.07)}
+.cta{margin-top:26px;font-size:22px;font-weight:700;display:flex;align-items:center;gap:14px}
+.cta b{background:#FF7A1A;color:#050505;padding:12px 20px;border-radius:8px;letter-spacing:.06em}
 </style></head><body>
-<div class="glow"></div><div class="grain"></div>
+<div class="glow"></div><div class="glow2"></div>
 <div class="line" style="top:150px"></div><div class="line" style="bottom:150px"></div>
-<img class="emb" src="emblem.png"><img class="words" src="words.png">
+<div class="brand"><img class="emb" src="emblem.png"><img class="words" src="words.png"></div>
 <div class="txt">
  <div class="eye">1:1 ONLINE NUTRITION COACHING</div>
  <h1>Stop starting over<br><em>every Monday.</em></h1>
