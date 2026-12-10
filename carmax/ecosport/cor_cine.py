@@ -17,7 +17,7 @@ C4 = [('k16r', 0.0, 1.5),    # portada: auto entero bajo el cartel, empuje hacia
       ('k11', 3.0, 4.5),     # interior: tablero y pantalla
       ('k15', 5.2, 7.3)]     # cierre: costado completo bajo el cartel
 C4_FULL = {'k16r', 'k06', 'k05', 'k15'}   # sin recorte ni estabilizador (auto entero e insignias)
-C.CARS['c4'] = dict(song=None, t=('TOYOTA', 'COROLLA'), cy=470, end=0, cuts=[], shots=[])
+C.CARS['c4'] = dict(song=None, t=('TOYOTA', 'COROLLA'), cy=400, end=0, cuts=[], shots=[])
 L.SHOTS['c4'] = C4; L.FULL['c4'] = C4_FULL
 L.NOZOOM.update({'k06'})
 
@@ -28,6 +28,7 @@ if __name__ == '__main__':
              types=['T', 'drop', 'drop', 'T', 'T', 'drop', 'T', 'B', 'drop'], shots=C4)
     if os.environ.get('AUTO') == '1': P = L.auto_plan(wav, C4, off, end)
     if os.environ.get('MAN') == '1': P = dict(wav=wav, offset=off, end=end, cuts=[1.63, 3.63, 5.23, 6.83, 8.33, 9.93, 11.63, 13.23], types=['B', 'T', 'T', 'T', 'B', 'T', 'T', 'T'], shots=C4)
+    if os.environ.get('VENTO') == '1': P = dict(wav=wav, offset=off, end=end, cuts=[1.51, 3.51, 5.5, 7.01, 8.5, 10.01, 11.51, 13.0], types=['B', 'T', 'B', 'T', 'B', 'T', 'T', 'T'], shots=C4)
     L.PLANS['c4'] = P; print(P['cuts'], P['types'])
     if len(sys.argv) > 4 and sys.argv[4] == 'plan': sys.exit()
     wd = os.environ['WORK']; os.makedirs(wd, exist_ok=True); os.chdir(wd); L.build('c4')

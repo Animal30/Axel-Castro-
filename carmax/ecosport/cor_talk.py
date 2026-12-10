@@ -68,7 +68,7 @@ def caption_words():
                 if w['start'] < a - 0.03 or w['end'] > b + 0.05: continue
                 words.append([t0 + off + w['start'] - a, t0 + off + min(w['end'], b) - a, FIX.get(w['text'], w['text'])])
             off += b - a
-    for w in words: w[2] = w[2].replace('!', '').rstrip(',.').replace('¿', '')
+    for w in words: w[2] = w[2].replace('!', '').replace('¿', '')
     for i in range(len(words) - 1):
         if words[i][2].lower() == 'uno' and words[i + 1][2].lower().startswith('cero'):
             words[i:i + 2] = [[words[i][0], words[i + 1][1], '1.0']]; break
@@ -79,8 +79,26 @@ def caption_words():
         if w[2] == '28.900.000' and i + 2 < len(words) and words[i + 1][2].startswith('pesos'):
             w[1] = words[i + 2][0] - 0.02; del words[i + 1]; break
     return words
+def phrase_chunk(words):
+    """grupos por frase: nunca cruza un punto o coma; frases de hasta 4 palabras en un solo renglon, las largas en partes parejas de 2-3"""
+    import math
+    phr, cur = [], []
+    for w in words:
+        cur.append(w)
+        if w[2][-1] in '.,?!': phr.append(cur); cur = []
+    if cur: phr.append(cur)
+    out = []
+    for p in phr:
+        if len(p) == 1 and out and len(out[-1]) < 4 and out[-1][-1][2][-1] not in '.?!': out[-1] += p; continue
+        if len(p) <= 4: out.append(p); continue
+        k = math.ceil(len(p) / 3); sz = [len(p) // k + (1 if i < len(p) % k else 0) for i in range(k)]; i = 0
+        for s in sz: out.append(p[i:i + s]); i += s
+    return out
 def render():
-    words = caption_words(); groups = chunk(words, 4 if KIN else 3); _, total = starts(); n = round(total * FPS)
+    words = caption_words(); groups = phrase_chunk(words)
+    for g in groups:
+        for w in g: w[2] = w[2].rstrip(',.')
+    _, total = starts(); n = round(total * FPS)
     dec = subprocess.Popen(['ffmpeg', '-loglevel', 'error', '-i', 'cut.mov', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
     enc = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
                             '-c:v', 'libx264', '-crf', '14', '-preset', 'medium', '-pix_fmt', 'yuv420p', 'body.mp4'], stdin=subprocess.PIPE)
