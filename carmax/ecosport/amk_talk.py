@@ -115,13 +115,30 @@ F1 = ImageFont.truetype(f'{HERE}/../../golden-motors/fonts/BarlowCondensed-Extra
 F2 = ImageFont.truetype(f'{HERE}/../../golden-motors/fonts/BarlowCondensed-ExtraBold.ttf', 190)
 F3 = ImageFont.truetype(f'{HERE}/../../golden-motors/fonts/BarlowCondensed-ExtraBold.ttf', 270)
 COVER = (os.environ.get('CC', '0238'), float(os.environ.get('CT', 0.3)))
+def hook_title(img, lines, y0):
+    # portada con la frase gancho arriba (Nahuel 11/12): Barlow ExtraBold, linea 1 blanca, linea 2 naranja, sombra suave + borde fino, sin banda oscura
+    from PIL import ImageFilter
+    size = 130
+    while True:
+        f = ImageFont.truetype(f'{HERE}/../../golden-motors/fonts/BarlowCondensed-ExtraBold.ttf', size)
+        if max(f.getlength(l) for l in lines) <= 960: break
+        size -= 4
+    lh = round(size * 1.02); sh = Image.new('RGBA', img.size, (0, 0, 0, 0)); ds = ImageDraw.Draw(sh)
+    for i, l in enumerate(lines):
+        x = (W - f.getlength(l)) / 2; ds.text((x + 4, y0 + i * lh + 6), l, font=f, fill=(0, 0, 0, 170))
+    img.alpha_composite(sh.filter(ImageFilter.GaussianBlur(10))); d = ImageDraw.Draw(img)
+    for i, l in enumerate(lines):
+        x = (W - f.getlength(l)) / 2
+        d.text((x, y0 + i * lh), l, font=f, fill=(255, 255, 255) if i == 0 else (238, 120, 14), stroke_width=3, stroke_fill=(20, 20, 20))
 def cover():
     if os.environ.get('CSRC'):   # portada desde una toma original: CSRC=clip:segundo
         cl, ct = os.environ['CSRC'].split(':')
         raw = subprocess.check_output(['ffmpeg', '-loglevel', 'error', '-ss', ct, '-i', f'{RAW}/{cl}.mp4', '-vf', f'scale=1080:1920:flags=lanczos,{GRADE}', '-frames:v', '1', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'])
     else: raw = subprocess.check_output(['ffmpeg', '-loglevel', 'error', '-i', 'cut.mov', '-map', '0:v:0', '-vf', 'select=eq(n\\,' + os.environ.get('CF', '485') + ')', '-frames:v', '1', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'])
     img = Image.frombytes('RGB', (W, H), raw).convert('RGBA'); img.convert('RGB').save('cover_clean.png'); d = ImageDraw.Draw(img)
-    import car_show; car_show.refined_title(img, 'TOYOTA', 'HILUX SR', int(os.environ.get('CY', 330)))
+    if os.environ.get('CHOOK'): hook_title(img, os.environ['CHOOK'].split('|'), int(os.environ.get('CY', 340)))
+    else:
+        import car_show; car_show.refined_title(img, 'TOYOTA', 'HILUX SR', int(os.environ.get('CY', 330)))
     img.convert('RGB').save('cover.png')
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-loop', '1', '-i', 'cover.png', '-f', 'lavfi', '-i', 'anullsrc=r=48000:cl=stereo',
                     '-t', '0.5', '-r', str(FPS), '-c:v', 'libx264', '-crf', '14', '-pix_fmt', 'yuv420p', '-c:a', 'aac', 'cover.mp4'], check=True)
