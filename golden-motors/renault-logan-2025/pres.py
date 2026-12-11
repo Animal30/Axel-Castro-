@@ -14,17 +14,18 @@ GRADE = 'eq=contrast=1.07:saturation=1.08:gamma=1.04,colorbalance=rs=0.01:bs=-0.
 T = lambda d: (None, None, d, 1.0)            # talking, in sync with the audio
 B = lambda c, s, d, sp=0.6: (c, s, d, sp)     # b-roll (60 fps source -> slow motion)
 SEGS = [
+    ('12', 0.35, 9.62, [T(4.35), B('09', 4.0, 2.6), T(2.32)]),                  # 28.000 km ... cae en otras manos (hook)
     ('11', 1.45, 5.75, [T(4.30)]),                                              # un nuevo ingreso, Renault Logan 2025 con 28.000 km
     ('10', 2.40, 7.40, [T(1.9), B('05', 0.3, 3.1)]),                            # sedan economico y superconfiable ... marca Renault
-    ('11', 6.50, 9.90, [B('08', 0.5, 3.4)]),                                    # un sedan entrada de gama que tiene todo...
+    ('11', 7.06, 9.90, [B('08', 0.5, 2.84)]),                                   # entrada de gama que tiene todo... (sin repetir "sedan")
     ('11', 12.00, 13.16, [B('06', 0.4, 1.16)]),                                 # le podes poner GNC
     ('11', 13.95, 15.08, [B('06', 2.2, 1.13)]),                                 # si necesitas para trabajar
-    ('12', 0.35, 9.62, [T(4.35), B('09', 4.0, 2.6), T(2.32)]),                  # 28.000 km ... cae en otras manos
     ('12', 10.12, 10.60, [T(0.48)]),                                            # que tiene?
     ('12', 11.62, 15.56, [B('16', 3.5, 1.4), B('18', 0.5, 1.3), B('17', 4.0, 1.24)]),  # alzacristales, comando, pantalla
-    ('12', 16.04, 17.18, [B('15', 1.0, 1.14)]),                                 # lo minimo e indispensable
+    ('12', 16.04, 17.18, [B('15', 1.0, 1.14)]),                                 # lo minimo y necesario
     ('12', 17.32, 19.28, [B('07', 2.4, 1.96)]),                                 # baul
-    ('13', 0.22, 12.65, [T(4.75), B('20', 0.5, 2.4), T(5.28)]),                 # te gusto el Logan? ... venite y lo charlamos
+    ('13', 0.22, 4.97, [T(4.75)]),                                              # te gusto el Logan? ... es una oportunidad
+    ('13', 7.30, 12.65, [B('20', 0.5, 2.4), T(2.95)]),                          # esperamos tu mensaje ... venite y lo charlamos
 ]
 def check():
     for c, a, b, ps in SEGS: assert abs(sum(p[2] for p in ps) - (b - a)) < 0.02, (c, a, b, sum(p[2] for p in ps))
@@ -60,7 +61,7 @@ def cut():
     g = min(10 ** (-20 / 20) / r, 0.95 / np.abs(x).max()); sf.write('voice.wav', x * g, sr, subtype='PCM_24'); print('voice gain', g)
 
 FIX = {'superconfiable': 'súper confiable', 'Veintiocho': '28.000', 'veintiocho': '28.000', 'radios': 'radio', 'cero': '0', 'kilómetro': 'km',
-       'alzacristales': 'alzacristales', 'necesario': 'indispensable'}
+       'alzacristales': 'alzacristales'}
 DROP = {'bueno', 'eh', 'hoy', 'para--'}
 def words():
     st, _ = starts(); out = []
@@ -74,7 +75,6 @@ def words():
             if base in ('28', '2025') and i + 1 < len(ws) and ws[i + 1]['text'].strip('.,') == '000':
                 out.append([t0 + w['start'] - a, t0 + ws[i + 1]['end'] - a, '28.000']); i += 2; continue
             if base == 'mil' and out and out[-1][2] == '28.000': out[-1][1] = t0 + w['end'] - a; i += 1; continue
-            if base == 'y' and i + 1 < len(ws) and ws[i + 1]['text'].strip('.') == 'necesario': txt = 'e'
             if base == 'las' and i + 1 < len(ws) and ws[i + 1]['text'].startswith('radios'): txt = 'la'
             core = txt.strip('¿?¡!.,:;"'); txt = txt.replace(core, FIX.get(core, core)).replace('"', '').replace(':', '')
             out.append([t0 + max(w['start'], a) - a, t0 + min(w['end'], b) - a, txt]); i += 1
@@ -83,7 +83,7 @@ def words():
 
 def render():
     ws = words(); groups = chunk(ws); st, total = starts()
-    cards = [('Renault Logan II', '1.6 16V · Life · 2025', icon_car, 0.35, st[1] - 0.2),
+    cards = [('Renault Logan II', '1.6 16V · Life · 2025', icon_car, st[1] + 0.2, st[2] - 0.2),
              ('Octavio Pinto 3181', 'Golden Motors · Córdoba', icon_pin, total - 4.6, total - 0.05)]
     print(' '.join(w[2] for w in ws)); n = int(round(total * FPS))
     cuts = []
