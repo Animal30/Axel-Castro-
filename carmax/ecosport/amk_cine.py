@@ -7,7 +7,7 @@ os.environ.setdefault('RAW', f'{SCRN}/amk/raw'); os.environ.setdefault('REFINED'
 import cine_long as L
 import cine_show as C
 
-C4 = [('a16c', 0.3, 0.95),   # portada: frente en diagonal (a16 recortado para sacar a Nahuel del borde)
+C4 = [('n04', 1.317, 3.0),   # portada: el cuadro exacto que eligio Nahuel (n04 frame 79), diagonal con el cartel CarMax arriba
       ('a03', 3.5, 5.9),     # costado
       ('a24', 0.3, 2.7),     # cubiertas nuevas
       ('a04', 0.5, 2.9),     # insignia HILUX
@@ -17,8 +17,8 @@ C4 = [('a16c', 0.3, 0.95),   # portada: frente en diagonal (a16 recortado para s
       ('a02', 0.2, 3.77),    # trasera: porton y caja
       ('a14', 0.0, 2.38),    # interior: asientos traseros
       ('a03r', 4.5, 6.5)]    # cierre: termina en la camioneta entera
-C4_FULL = {'a16c', 'a02', 'a04', 'a03r'}
-C.CARS['c4'] = dict(song=None, t=('TOYOTA', 'HILUX SR'), cy=340, end=0, cuts=[], shots=[])
+C4_FULL = {'n04', 'a02', 'a04', 'a03r'}
+C.CARS['c4'] = dict(song=None, t=('TOYOTA', 'HILUX SR'), cy=int(os.environ.get('CYS', 600)), end=0, cuts=[], shots=[])
 L.SHOTS['c4'] = C4; L.FULL['c4'] = C4_FULL
 L.NOZOOM.update({'a04'})
 
