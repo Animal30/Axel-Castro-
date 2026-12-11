@@ -14,6 +14,7 @@ GRADE = 'eq=contrast=1.07:saturation=1.08:gamma=1.04,colorbalance=rs=0.01:bs=-0.
 T = lambda d: (None, None, d, 1.0)            # talking, in sync with the audio
 B = lambda c, s, d, sp=0.6: (c, s, d, sp)     # b-roll (60 fps source -> slow motion)
 SEGS = [
+    ('18', 0.35, 3.45, [T(3.1)]),                                    # la famosa Biturbo del manicero (hook)
     ('17', 1.50, 4.00, [T(2.5)]),                                    # estas buscando Amarok y te encontraste con este reel (hook)
     ('17', 4.55, 9.50, [T(4.95)]),                                   # aca te podemos mostrar una de 180, una de 258 caballos
     ('17', 9.95, 10.50, [T(0.55)]),                                  # y esta
@@ -71,7 +72,7 @@ def cut():
 
 FIX = {'Chateá': 'Chateá', 'service': 'services', '"service"': 'services', 'kilómetros': 'km', '140': '140'}
 DROP = {'bueno', 'eh', 'eh,', 'creo'}
-MULTI = [(['doscientos', 'cincuenta', 'y', 'ocho'], '258'), (['cincuenta', 'y', 'seis', 'mil'], '56 mil'), (['ciento', 'ochenta'], '180'), (['ciento', 'cuarenta'], '140')]
+MULTI = [(['tri', 'turbo'], 'Biturbo'), (['doscientos', 'cincuenta', 'y', 'ocho'], '258'), (['cincuenta', 'y', 'seis', 'mil'], '56 mil'), (['ciento', 'ochenta'], '180'), (['ciento', 'cuarenta'], '140')]
 def words():
     st, _ = starts(); out = []
     for (c, a, b, ps), t0 in zip(SEGS, st):
@@ -116,10 +117,10 @@ def schunk(ws, maxw=3):
 
 def render():
     ws = words(); groups = schunk(ws); st, total = starts()
-    cards = [('VW Amarok 3.0 V6', '258 CV · Diésel · 2022', icon_car, st[5] + 0.1, st[6] - 0.1),
-             ('VW Amarok 2.0 TDI', 'Comfortline · Diésel · 2021', icon_car, st[9] + 0.1, st[10] - 0.1),
-             ('VW Amarok Trendline', '2.0 TDI · 4x2 · Manual', icon_car, st[13] + 0.1, st[15] - 0.1),
-             ('Octavio Pinto 3181', 'Golden Motors · Córdoba', icon_pin, st[16] + 0.1, total - 0.05)]
+    cards = [('VW Amarok 3.0 V6', '258 CV · Diésel · 2022', icon_car, st[6] + 0.1, st[7] - 0.1),
+             ('VW Amarok 2.0 TDI', 'Comfortline · Diésel · 2021', icon_car, st[10] + 0.1, st[11] - 0.1),
+             ('VW Amarok Trendline', '2.0 TDI · 4x2 · Manual', icon_car, st[14] + 0.1, st[16] - 0.1),
+             ('Octavio Pinto 3181', 'Golden Motors · Córdoba', icon_pin, st[17] + 0.1, total - 0.05)]
     print(' '.join(w[2] for w in ws)); n = int(round(total * FPS))
     cuts = []
     for s0, s in zip(st, SEGS):
