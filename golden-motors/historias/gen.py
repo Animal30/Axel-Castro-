@@ -58,7 +58,7 @@ S=[ # name, bg, y, items
 ('04-buen-miercoles','g1',260,[('t','GOLDEN MOTORS'),('g','¡FELIZ MIÉRCOLES!'),('w','Mitad de semana, ideal para venir'),('p',ADDR)]),
 ('05-buen-jueves','c2',300,[('t','GOLDEN MOTORS'),('g','¡BUEN JUEVES!'),('w','Te esperamos hasta las 18 hs'),('p',ADDR)]),
 ('06-buen-viernes','d1',300,[('t','GOLDEN MOTORS'),('g','¡BUEN VIERNES!'),('w','Hoy te esperamos hasta las 18 hs'),('p',ADDR)]),
-('06b-buen-viernes-audi','q1',250,[('t','GOLDEN MOTORS'),('g','¡BUEN VIERNES!'),('w','Hoy te esperamos hasta las 18 hs'),('p',ADDR)]),
+('06c-buen-viernes-mini','/root/st/crops/mini6_9.png',350,[('t','GOLDEN MOTORS'),('g','¡BUEN VIERNES!'),('w','Hoy te esperamos hasta las 18 hs'),('p',ADDR)]),
 ('07-buen-finde','m1',600,[('t','GOLDEN MOTORS'),('g','¡BUEN FINDE!'),('w','Nos vemos el lunes desde las 9 hs'),('p',ADDR)]),
 ('08-te-esperamos','a2',600,[('t','GOLDEN MOTORS'),('g','TE ESPERAMOS'),('w',HRS),('p',ADDR)]),
 ('09-tu-usado','f2',300,[('t','GOLDEN MOTORS'),('g','¿TENÉS UN USADO?'),('w','Te lo cotizamos sin compromiso'),('p','Traelo o escribinos por mensaje')]),
