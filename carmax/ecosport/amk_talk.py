@@ -118,7 +118,7 @@ COVER = (os.environ.get('CC', '0238'), float(os.environ.get('CT', 0.3)))
 def hook_title(img, lines, y0):
     # portada con la frase gancho arriba (Nahuel 11/12): Barlow ExtraBold, linea 1 blanca, linea 2 naranja, sombra suave + borde fino, sin banda oscura
     from PIL import ImageFilter
-    size = 130
+    size = int(os.environ.get('CHS', 130))
     while True:
         f = ImageFont.truetype(f'{HERE}/../../golden-motors/fonts/BarlowCondensed-ExtraBold.ttf', size)
         if max(f.getlength(l) for l in lines) <= 960: break
@@ -143,7 +143,7 @@ def cover():
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-loop', '1', '-i', 'cover.png', '-f', 'lavfi', '-i', 'anullsrc=r=48000:cl=stereo',
                     '-t', '0.5', '-r', str(FPS), '-c:v', 'libx264', '-crf', '14', '-pix_fmt', 'yuv420p', '-c:a', 'aac', 'cover.mp4'], check=True)
 def final(out, music=True):
-    st, total = starts(); body = 0.5 + total; drop_at = 0.5 + st[1]; s0 = DROP - drop_at
+    st, total = starts(); body = 0.5 + total; drop_at = 0.5 + st[1]; s0 = 0.0 if os.environ.get('MUS0') == '1' else DROP - drop_at
     mus = (f'[3:a]aresample=48000,aformat=channel_layouts=stereo,volume=-15dB,afade=t=in:d=0.3,afade=t=out:st={body - 0.7:.2f}:d=0.7[m];'
            '[vx]asplit=2[v0][vv];[m][v0]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=350[md];[md][vv]amix=inputs=2:normalize=0[mix];') if music else '[vx]anull[mix];'
     fc = ('[0:v]setsar=1[c];[1:v]setsar=1[b];[4:v]setsar=1,fps=30,format=yuv420p[o];[c][b]concat=n=2:v=1:a=0[cb];[cb][o]concat=n=2:v=1:a=0[v];'
