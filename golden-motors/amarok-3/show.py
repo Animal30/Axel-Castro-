@@ -1,4 +1,4 @@
-"""VW Amarok Trendline (white) showcase on Masego - Unhinged (Nahuel upload, beat 0.58 s). python3 show.py cover|pieces|render|final out"""
+"""VW Amarok Trendline (white) showcase on the song Nahuel sent 2026-12-11 (mus/reel2.wav, 123 BPM, beat 0.4848 s). python3 show.py cover|pieces|render|final out"""
 import os, subprocess, sys
 import numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
@@ -7,23 +7,23 @@ from title_style import title_layer
 RAW = f'{HERE}/raw'; W, H, FPS = 1080, 1920, 30
 GOLD = (242, 184, 36); WHITE = (255, 255, 255)
 GRADE = 'eq=contrast=1.09:saturation=1.05:gamma=1.03,colorbalance=rs=-0.02:bs=0.03:rh=0.02:bh=-0.02,vignette=PI/7'
-MUS = f'{HERE}/mus/unhinged.wav'; MUS0 = 0.12; BEAT = 0.58
+MUS = f'{HERE}/mus/reel2.wav'; MUS0 = 0.045; BEAT = 0.4848
 # clip, src start, src length, out seconds, label, fx at the cut
 B = lambda n: n * BEAT
 SHOTS = [
-    ('02', 0.3, 3.2, B(8), None, None),                                 # front, headlights on (opener title)
-    ('14', 11.0, 3.3, B(6), None, 'flash'),                             # sweep along the side to the front
+    ('02', 0.3, 3.2, B(10), None, None),                                 # front, headlights on (opener title)
+    ('14', 11.0, 3.3, B(7), None, 'flash'),                             # sweep along the side to the front
     ('15', 1.2, 1.6, B(3), None, 'flash'),                              # headlight to side
-    ('03', 1.0, 3.0, B(5), (['TRENDLINE', '140 CV'], None), 'punch'),   # door slide
-    ('04', 0.0, 1.6, B(3), None, 'rgb'),                                # wheel
-    ('06', 0.0, 2.0, B(3), None, 'flash'),                              # steering wheel pull back
-    ('05', 4.0, 2.6, B(4), None, 'punch'),                              # dash
-    ('08', 1.4, 2.4, B(4), (['CAJA MANUAL', 'DE SEXTA'], None), 'rgb'), # console from the gear stick up
-    ('10', 2.9, 1.7, B(3), (['ECO CUERO'], None), 'flash'),
-    ('13', 3.4, 3.0, B(5), None, 'punch'),                              # side walk to front
-    ('11', 0.6, 1.8, B(3), None, 'rgb'),                                # AMAROK badge
-    ('12', 0.0, 1.8, B(3), None, 'flash'),                              # VW rear
-    ('04', 4.6, 2.7, B(9), None, 'flash'),                              # 3/4 rear pull away + end card
+    ('03', 1.0, 3.0, B(6), (['TRENDLINE', '140 CV'], None), 'punch'),   # door slide
+    ('04', 0.0, 1.6, B(4), None, 'rgb'),                                # wheel
+    ('06', 0.0, 2.0, B(4), None, 'flash'),                              # steering wheel pull back
+    ('05', 4.0, 2.6, B(5), None, 'punch'),                              # dash
+    ('08', 1.4, 2.4, B(5), (['CAJA MANUAL', 'DE SEXTA'], None), 'rgb'), # console from the gear stick up
+    ('10', 2.9, 1.7, B(4), (['ECO CUERO'], None), 'flash'),
+    ('13', 3.4, 3.0, B(6), None, 'punch'),                              # side walk to front
+    ('11', 0.6, 1.8, B(4), None, 'rgb'),                                # AMAROK badge
+    ('12', 0.0, 1.8, B(4), None, 'flash'),                              # VW rear
+    ('04', 4.6, 2.7, B(11), None, 'flash'),                              # 3/4 rear pull away + end card
 ]
 def starts():
     t, out = 0.0, []
