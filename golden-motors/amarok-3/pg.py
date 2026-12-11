@@ -14,7 +14,7 @@ GRADE = 'eq=contrast=1.07:saturation=1.08:gamma=1.04,colorbalance=rs=0.01:bs=-0.
 T = lambda d: (None, None, d, 1.0)            # talking, in sync with the audio
 B = lambda c, s, d, sp=0.6: (c, s, d, sp)     # b-roll (60 fps source -> slow motion)
 SEGS = [
-    ('18', 0.35, 3.45, [T(3.1)]),                                    # la famosa Biturbo del manicero (hook)
+    ('18', 0.35, 3.45, [T(3.1)]),                                    # la famosa Triturbo del manicero (hook)
     ('17', 1.50, 4.00, [T(2.5)]),                                    # estas buscando Amarok y te encontraste con este reel (hook)
     ('17', 4.55, 9.50, [T(4.95)]),                                   # aca te podemos mostrar una de 180, una de 258 caballos
     ('17', 9.95, 10.50, [T(0.55)]),                                  # y esta
@@ -31,7 +31,8 @@ SEGS = [
     ('21', 5.70, 6.65, [B('15', 1.2, 0.95)]),                        # es la entrada de gama
     ('21', 10.95, 12.70, [B('13', 3.4, 1.75)]),                      # tiene 198.000 km
     ('21', 16.20, 20.40, [T(4.2)]),                                  # el precio es un regalo, 26 millones y medio
-    ('19', 16.50, 19.62, [B('04', 4.6, 3.12)]),                      # podemos tomarte muy bien el usado, tambien escribinos
+    ('19', 16.50, 18.05, [B('04', 4.6, 1.55)]),                      # podemos tomarte muy bien el usado
+    ('19', 18.89, 19.62, [B('04', 5.53, 0.73)]),                     # escribinos
     ('19', 20.15, 21.60, [T(1.45)]),                                 # estamos online 24 horas
 ]
 def check():
@@ -72,7 +73,7 @@ def cut():
 
 FIX = {'Chateá': 'Chateá', 'service': 'services', '"service"': 'services', 'kilómetros': 'km', '140': '140'}
 DROP = {'bueno', 'eh', 'eh,', 'creo'}
-MULTI = [(['tri', 'turbo'], 'Biturbo'), (['doscientos', 'cincuenta', 'y', 'ocho'], '258'), (['cincuenta', 'y', 'seis', 'mil'], '56 mil'), (['ciento', 'ochenta'], '180'), (['ciento', 'cuarenta'], '140')]
+MULTI = [(['tri', 'turbo'], 'Triturbo'), (['doscientos', 'cincuenta', 'y', 'ocho'], '258'), (['cincuenta', 'y', 'seis', 'mil'], '56 mil'), (['ciento', 'ochenta'], '180'), (['ciento', 'cuarenta'], '140')]
 def words():
     st, _ = starts(); out = []
     for (c, a, b, ps), t0 in zip(SEGS, st):
