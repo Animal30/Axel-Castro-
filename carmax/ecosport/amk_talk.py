@@ -14,15 +14,15 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 # unit: aud = [(clip, a, b)...] concatenadas; vid = [(clip, ss, dur_out, speed, push)] (el video no tiene por qué ser continuo con el audio)
 def U(aud, vid): return dict(aud=aud, vid=vid)
 UNITS = [
-  U([('a15', 0.30, 4.14)], [('a15F', 0.30, 3.84, 1.0, 0.03)]),   # hook: basta de scrollear
+  U([('a16', 0.20, 3.88)], [('a16F', 0.20, 3.68, 1.0, 0.03)]),   # hook: venis buscando una chata hace meses
   U([('a21', 0.84, 4.64)], [('a21F', 0.84, 1.40, 1.0, 0.02), ('a04F', 0.3, 1.20, 1.0, 0.02), ('a21F', 3.44, 1.20, 1.0, 0.03)]),   # Hilux SR 2020 4x2 manual
   U([('a23', 0.40, 1.70), ('a23', 1.84, 5.58)],
     [('a23F', 0.40, 1.30, 1.0, 0.02), ('a03F', 0.5, 1.50, 1.0, 0.02), ('a25F', 0.0, 1.10, 1.0, 0.02), ('a24F', 0.3, 1.14, 1.0, 0.02)]),   # accesorios, kit de altura, gomas nuevas
-  U([('a26', 1.80, 4.32), ('a26', 4.52, 5.60), ('a26', 5.86, 8.24), ('a26', 8.60, 11.36), ('a26', 11.72, 13.72)],
-    [('a02F', 0.3, 2.52, 1.0, 0.02), ('a12F', 1.5, 1.08, 1.0, 0.02), ('a13F', 0.0, 2.38, 0.9, 0.02), ('a07F', 2.2, 1.50, 1.0, 0.02), ('a09F', 0.0, 1.26, 1.0, 0.02), ('a26F', 11.72, 2.00, 1.0, 0.03)]),   # facha, interior, pantalla, sexta, cristales, espectaculo
+  U([('a27', 2.02, 5.00), ('a27', 5.04, 8.54), ('a27', 8.80, 11.40)],
+    [('a27F', 2.02, 2.98, 1.0, 0.02), ('a27F', 5.04, 1.60, 1.0, 0.02), ('a12F', 1.5, 1.90, 1.0, 0.02), ('a06F', 0.3, 1.30, 1.0, 0.02), ('a13F', 0.0, 1.30, 1.0, 0.02)]),   # facha (se agarra de la puerta), comodo, 150.000 km, comandos, camara
   U([('a28', 0.06, 4.40)], [('a28F', 0.06, 4.34, 1.0, 0.03)]),   # CTA
 ]
-FIX = {'"scrollear".': 'scrollear.', 'Supercómodo.': 'Súper cómodo.', 'SR,': 'SR,'}; SKIP = {'O'}
+FIX = {'150': '150.000', 'Supercómodo': 'Súper cómodo', '"scrollear".': 'scrollear.', 'Supercómodo.': 'Súper cómodo.', 'SR,': 'SR,'}; SKIP = {'O', 'No,'}
 def udur(u): return sum(round(p[2] * FPS) for p in u['vid']) / FPS
 def starts():
     t, out = 0, []

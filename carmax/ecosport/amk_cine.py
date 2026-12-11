@@ -7,17 +7,17 @@ os.environ.setdefault('RAW', f'{SCRN}/amk/raw'); os.environ.setdefault('REFINED'
 import cine_long as L
 import cine_show as C
 
-C4 = [('a01r', 0.0, 1.6),    # portada: camioneta entera 3/4 trasero, empuje hacia la caja (a01 al reves)
-      ('a02', 0.5, 2.9),     # porton y caja
-      ('a04', 0.5, 2.9),     # insignia HILUX
+C4 = [('a16c', 0.3, 0.95),   # portada: frente en diagonal (a16 recortado para sacar a Nahuel del borde)
+      ('a03', 3.5, 5.9),     # costado
       ('a24', 0.3, 2.7),     # cubiertas nuevas
-      ('a25', 0.0, 2.2),     # kit de altura
-      ('a06', 0.3, 2.8),     # interior: volante
-      ('a12', 1.0, 4.5),     # interior: tablero
-      ('a13', 0.0, 2.3),     # interior: pantalla y palanca
+      ('a04', 0.5, 2.9),     # insignia HILUX
+      ('a07', 0.4, 3.98),    # interior: volante y tablero (velocidad normal)
+      ('a08', 0.0, 3.59),    # interior: asientos y tablero
+      ('a09', 0.0, 2.2),     # interior: botonera de la puerta (detalle)
+      ('a02', 0.2, 3.77),    # trasera: porton y caja
       ('a14', 0.0, 2.38),    # interior: asientos traseros
       ('a03r', 4.5, 6.5)]    # cierre: termina en la camioneta entera
-C4_FULL = {'a01r', 'a02', 'a04', 'a03r'}
+C4_FULL = {'a16c', 'a02', 'a04', 'a03r'}
 C.CARS['c4'] = dict(song=None, t=('TOYOTA', 'HILUX SR'), cy=340, end=0, cuts=[], shots=[])
 L.SHOTS['c4'] = C4; L.FULL['c4'] = C4_FULL
 L.NOZOOM.update({'a04'})
