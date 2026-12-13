@@ -95,6 +95,7 @@ Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
             en=g[i+1][1] if i+1<len(g) else min(w[2]+0.12,nxt-0.02)
             txt=' '.join((f"{{\\c&H463BFB&}}{x[0].upper()}{{\\c&HFFFFFF&}}" if j==i else x[0].upper()) for j,x in enumerate(g))
             if g[0][0].lower()=='quedate': txt='CIUDAD\\N'+txt
+            if g[0][0].lower()=='ciudad': txt+='\\N{\\alpha&HFF&}QUEDATE'; en=nxt-0.01
             ev+=f"Dialogue: 0,{ts(w[1])},{ts(en)},S,,0,0,0,,{txt}\n"
     open(ass,'w').write(hdr+ev)
     overlay_png(f'{tmp}/ov.png')
