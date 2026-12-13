@@ -4,7 +4,7 @@ import importlib.util
 sp=importlib.util.spec_from_file_location('ex8','/home/user/ex/build/ex8.py'); m=importlib.util.module_from_spec(sp); sp.loader.exec_module(m)
 tmp='/home/user/ex/build/sc'; os.makedirs(tmp,exist_ok=True); m.tmp=tmp
 B=0.48847; SONG='/mnt/project-files/uploads/hearth/ea66fe5b-dbfb-4626-b006-504a099de555'; DROP=64.111
-SH=[('04',7.2,3),('05',6.0,3),('07',0.1,3),('08',0.1,3),('09',0.6,2),('09',2.9,2),('10',1.5,2),('11',0.3,2),('12',0.0,3)]
+SH=[('05',6.0,3),('07',0.1,3),('08',0.1,3),('09',0.6,2),('09',2.9,2),('10',1.5,2),('10',4.8,2),('11',0.3,2),('12',0.0,3)]
 COVER=0.5; END=2.4
 parts=[];o=COVER
 m.tmp=tmp
