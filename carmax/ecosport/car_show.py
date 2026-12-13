@@ -7,7 +7,7 @@ os.environ.setdefault('RAW', f'{SCRN}/new/raw')
 import common
 from common import *
 import json as _json
-ORIENT = _json.load(open(f'{SCRN}/new/orient.json'))
+ORIENT = _json.load(open(f'{SCRN}/new/orient.json')) if os.path.exists(f'{SCRN}/new/orient.json') else {}
 def piece_any(out, clip, ss, d, speed=1.0, push=0.05, flash=False, grade=True):
     if ORIENT.get(clip) != 'L': return common.piece(out, clip, ss, d, speed, push, flash, grade)
     nf = round(d * FPS); D = nf / FPS
