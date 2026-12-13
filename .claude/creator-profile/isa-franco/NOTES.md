@@ -23,3 +23,8 @@ Concesionario de motos en Córdoba (Importadora Franco S.A.). Nahuel lo llamó "
 ## Local nuevo (2026-12-01)
 - Se mudaron de vereda, misma esquina: ahora Av. Sagrada Familia 282, compartiendo local con Brescia Automotores (Alfa Romeo). El IG/web decían 300 (local viejo).
 - Habla José (señor mayor, polo rosa, dueño/socio) y Axel (polo blanco, de la agencia, también sale a cámara). Video de presentación: isa-franco/presentacion-local/build.py (ElevenLabs words, cortes por pausas, B-roll de fachada e interior, subs Barlow en mayúsculas con palabra activa roja, portada 0.5 s con placa roja Oswald).
+
+## Cierre de logo (decidido 2026-12-13)
+- TODAS las presentaciones de Isa Franco terminan con el logo a color sobre fondo blanco: assets/logo-final-video.png (logo rojo con alas azules, lo mandó Nahuel). Fondo blanco, logo centrado ~860 px de ancho, 2.4 s con fade-in y zoom suave. No usar el logo blanco armado de la web.
+- Portadas: texto 'ISA FRANCO' blanco arriba (dentro del recorte del feed) + título rojo abajo; difuminar objetos que distraen al fondo (ej. camioneta) en vez de recortarlos.
+- Música de fondo de las presentaciones: Arctic Monkeys '505' bajita (Nahuel 2026-12-13); el audio hay que pedírselo si no está en el proyecto.

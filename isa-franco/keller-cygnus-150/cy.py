@@ -97,10 +97,9 @@ Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
     sh(f'ffmpeg -v error -y -i {tmp}/vid.mp4 -i {tmp}/mix.m4a -loop 1 -i {tmp}/ov.png -filter_complex "[2:v]format=rgba,fade=t=in:st={COVER}:d=0.3:alpha=1[o];[0:v][o]overlay=enable=\'between(t,{COVER},{total-END})\':shortest=1[v1];[v1]ass={ass}[v]" -map "[v]" -map 1:a -c:v libx264 -crf 19 -preset slow -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -c:a copy -shortest -movflags +faststart {out}')
     print(out,round(total,1),'s',os.path.getsize(out)//1024//1024,'MB'); print(' '.join(x[0] for x in subs))
 def endcard(path):
-    lg=Image.open(W+'/logo/isafranco-logo-blanco.png').convert('RGBA'); w=760; lg=lg.resize((w,int(lg.height*w/lg.width)),Image.LANCZOS)
-    bg=Image.new('RGBA',(1080,1920),(18,14,14,255)); gl=Image.new('RGBA',(1080,1920),(0,0,0,0)); ImageDraw.Draw(gl).ellipse((140,620,940,1300),fill=(214,29,34,70)); gl=gl.filter(ImageFilter.GaussianBlur(160)); bg=Image.alpha_composite(bg,gl)
-    bg.alpha_composite(lg,((1080-w)//2,(1920-lg.height)//2-20)); bg.convert('RGB').save(f'{tmp}/end.png')
-    sh(f'ffmpeg -v error -y -loop 1 -framerate 30 -t {END} -i {tmp}/end.png -vf "fade=t=in:d=0.4,zoompan=z=\'1.0+0.012*on/30\':d=1:s=1080x1920:fps=30,fade=t=out:st={END-0.35}:d=0.35" -c:v libx264 -crf 12 -pix_fmt yuv420p {path}')
+    lg=Image.open(W+'/logo/isafranco-logo-color.png').convert('RGB').crop((23,711,921,902)); w=860; lg=lg.resize((w,int(lg.height*w/lg.width)),Image.LANCZOS)
+    bg=Image.new('RGB',(1080,1920),(255,255,255)); bg.paste(lg,((1080-w)//2,(1920-lg.height)//2)); bg.save(f'{tmp}/end.png')
+    sh(f'ffmpeg -v error -y -loop 1 -framerate 30 -t {END} -i {tmp}/end.png -vf "zoompan=z=\'1.0+0.015*on/30\':d=1:s=1080x1920:fps=30,fade=t=in:d=0.35" -c:v libx264 -crf 12 -pix_fmt yuv420p {path}')
 def overlay_png(path):
     FD=os.path.expanduser('~/.fonts/'); im=Image.new('RGBA',(1080,1920),(0,0,0,0))
     def line(parts,cy,size,font,sp):
@@ -112,8 +111,23 @@ def overlay_png(path):
         return Image.alpha_composite(Image.alpha_composite(Image.new('RGBA',im.size,(0,0,0,0)),blk),lay)
     im=Image.alpha_composite(im,line([('NUEVO INGRESO',(255,255,255,255))],480,52,'barlow-condensed-SemiBold.ttf',12))
     im.save(path)
+def soften(path):
+    import numpy as np
+    base=Image.open(path).convert('RGB'); bl=base.filter(ImageFilter.GaussianBlur(22))
+    arr=np.asarray(base).astype('int32'); r,g,bch=arr[...,0],arr[...,1],arr[...,2]
+    red=(r>g*1.5+10)&(r>bch*1.5+10)
+    yy,xx=np.mgrid[0:1920,0:1080]
+    reg=(xx>820)&(yy<880)
+    jeep=(reg&~red).astype('uint8')*255
+    jm=Image.fromarray(jeep).filter(ImageFilter.MaxFilter(21)).filter(ImageFilter.GaussianBlur(26))
+    j=np.asarray(jm).astype('float32')/255
+    rr=np.sqrt(((xx-540)/640)**2+((yy-1130)/900)**2)
+    w1=np.clip((rr-0.78)/(1.1-0.78),0,1)*0.65
+    w=np.clip(np.maximum(w1,j),0,1)
+    m=Image.fromarray((w*255).astype('uint8')).filter(ImageFilter.GaussianBlur(18))
+    return Image.composite(bl,base,m)
 def cover_img(path,cy,small,big):
-    im=Image.open(path).convert('RGBA'); FD=os.path.expanduser('~/.fonts/')
+    im=soften(path).convert('RGBA'); FD=os.path.expanduser('~/.fonts/')
     s1=205
     while ImageFont.truetype(FD+'barlow-condensed-Black.ttf',s1).getlength(big)>820: s1-=4
     fb=ImageFont.truetype(FD+'barlow-condensed-Black.ttf',s1)
@@ -130,6 +144,11 @@ def cover_img(path,cy,small,big):
     tw=sum(fs.getlength(c)+sp for c in small)-sp; x=540-tw/2; y=bb[1]-70
     for c in small: d.text((x,y),c,font=fs,fill='white',anchor='ls'); x+=fs.getlength(c)+sp
     ly=y-27; d.line([(540-tw/2-190,ly),(540-tw/2-40,ly)],fill=(255,255,255,235),width=3); d.line([(540+tw/2+40,ly),(540+tw/2+190,ly)],fill=(255,255,255,235),width=3)
+    f3=ImageFont.truetype(FD+'barlow-condensed-Black.ttf',118); sp3=16; tx='ISA FRANCO'; tw3=sum(f3.getlength(c)+sp3 for c in tx)-sp3
+    lay=Image.new('RGBA',im.size,(0,0,0,0)); dl=ImageDraw.Draw(lay); x=540-tw3/2
+    for c in tx: dl.text((x,430),c,font=f3,fill=(255,255,255,255),anchor='ls'); x+=f3.getlength(c)+sp3
+    shd=lay.filter(ImageFilter.GaussianBlur(9)); a=shd.getchannel('A').point(lambda v:int(v*0.75)); blk=Image.new('RGBA',im.size,(0,0,0,255)); blk.putalpha(a)
+    im=Image.alpha_composite(Image.alpha_composite(im,blk),lay)
     return im.convert('RGB')
 if __name__=='__main__':
     out=sys.argv[1]
