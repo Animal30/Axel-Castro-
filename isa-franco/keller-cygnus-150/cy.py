@@ -9,10 +9,10 @@ def sh(c):
 tmp=W+'/build/t'; os.makedirs(tmp,exist_ok=True)
 VF="fps=30,hqdn3d=1.5:1.5:3:3,unsharp=5:5:0.8:3:3:0,eq=contrast=1.04:saturation=1.05"
 # runs: (audio clip, a0, a1, talk)  ; cuts: (run idx, t0, t1, pic) pic=None talking / (clip,start,speed)
-RUNS=[('01',0.12,4.45,(0.44,1.3)),('13',0.0,2.65,None),('11',1.15,6.55,None),('12',0.5,4.2,None),('14',0.05,3.58,(0.45,1.3))]
+RUNS=[('01',0.12,4.45,(0.44,1.3)),('13',0.0,2.65,None),('11',1.15,6.55,None),('12',0.5,2.85,None),('14',0.05,3.58,(0.45,1.3))]
 CUTS=[(0,0.12,4.45,None),(1,0.0,2.65,('05',0.2,0.55)),
-      (2,1.15,2.65,('11',1.0,1.0)),(2,2.65,4.85,('07',0.2,1.0)),(2,4.85,6.55,('06',0.4,0.8)),
-      (3,0.5,2.85,('04',0.0,0.9)),(3,2.85,4.2,('02',0.8,0.6)),(4,0.05,3.58,None)]
+      (2,1.15,2.65,("02",0.9,0.7)),(2,2.65,4.85,('07',0.2,1.0)),(2,4.85,6.55,('06',0.4,0.8)),
+      (3,0.5,2.85,('04',0.0,0.9)),(4,0.05,3.58,None)]
 COVER=0.5
 def talk_vf(k,fx,z,t0,d):
     cw=2160/z; ch=3840/z; cx=max(0,min(2160-cw,fx*2160-cw/2)); cy=max(0,min(3840-ch,0.33*3840-0.3*ch))
@@ -92,8 +92,21 @@ Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
             txt=' '.join((f"{{\\c&H463BFB&}}{x[0].upper()}{{\\c&HFFFFFF&}}" if j==i else x[0].upper()) for j,x in enumerate(g))
             ev+=f"Dialogue: 0,{ts(w[1])},{ts(en)},S,,0,0,0,,{txt}\n"
     open(ass,'w').write(hdr+ev)
-    sh(f'ffmpeg -v error -y -i {tmp}/vid.mp4 -i {tmp}/mix.m4a -vf "ass={ass}" -map 0:v -map 1:a -c:v libx264 -crf 19 -preset slow -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -c:a copy -shortest -movflags +faststart {out}')
+    overlay_png(f'{tmp}/ov.png')
+    sh(f'ffmpeg -v error -y -i {tmp}/vid.mp4 -i {tmp}/mix.m4a -loop 1 -i {tmp}/ov.png -filter_complex "[2:v]format=rgba,fade=t=in:st={COVER}:d=0.3:alpha=1[o];[0:v][o]overlay=enable=\'gte(t,{COVER})\':shortest=1[v1];[v1]ass={ass}[v]" -map "[v]" -map 1:a -c:v libx264 -crf 19 -preset slow -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -c:a copy -shortest -movflags +faststart {out}')
     print(out,round(total,1),'s',os.path.getsize(out)//1024//1024,'MB'); print(' '.join(x[0] for x in subs))
+def overlay_png(path):
+    FD=os.path.expanduser('~/.fonts/'); im=Image.new('RGBA',(1080,1920),(0,0,0,0))
+    def line(parts,cy,size,font,sp):
+        f=ImageFont.truetype(FD+font,size); tot=sum(f.getlength(c)+sp for t,col in parts for c in t)-sp
+        lay=Image.new('RGBA',im.size,(0,0,0,0)); d=ImageDraw.Draw(lay); x=540-tot/2
+        for t,col in parts:
+            for c in t: d.text((x,cy),c,font=f,fill=col,anchor='ls'); x+=f.getlength(c)+sp
+        sh=lay.filter(ImageFilter.GaussianBlur(6)); a=sh.split()[3].point(lambda v:int(v*0.8)); blk=Image.new('RGBA',im.size,(0,0,0,255)); blk.putalpha(a)
+        return Image.alpha_composite(Image.alpha_composite(Image.new('RGBA',im.size,(0,0,0,0)),blk),lay)
+    im=Image.alpha_composite(im,line([('NUEVO INGRESO',(255,255,255,255))],480,52,'barlow-condensed-SemiBold.ttf',12))
+    im=Image.alpha_composite(im,line([('LA ',(255,255,255,255)),('CYGNUS 150',(255,70,60,255)),(' ME ENCANTA',(255,255,255,255))],1500,82,'barlow-condensed-Black.ttf',4))
+    im.save(path)
 def cover_img(path,cy,small,big):
     im=Image.open(path).convert('RGBA'); FD=os.path.expanduser('~/.fonts/')
     s1=205
