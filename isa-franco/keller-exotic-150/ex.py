@@ -83,7 +83,7 @@ Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
 """
     groups=[];g=[]
     for w in subs:
-        if g and (len(g)>=3 or w[1]-g[-1][2]>0.35 or len(' '.join(x[0] for x in g+[w]))>20 or w[0].lower()=='quedate'):
+        if g and (len(g)>=3 or w[1]-g[-1][2]>0.35 or len(' '.join(x[0] for x in g+[w]))>20 or w[0].lower() in ('quedate','ciudad','para')):
             carry=[g.pop()] if (g[-1][0].lower()=='y' and len(g)>1) else []
             groups.append(g);g=carry
         g.append(w)
