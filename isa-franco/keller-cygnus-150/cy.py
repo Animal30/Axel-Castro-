@@ -9,11 +9,11 @@ def sh(c):
 tmp=W+'/build/t'; os.makedirs(tmp,exist_ok=True)
 VF="fps=30,hqdn3d=1.5:1.5:3:3,unsharp=5:5:0.8:3:3:0,eq=contrast=1.04:saturation=1.05"
 # runs: (audio clip, a0, a1, talk)  ; cuts: (run idx, t0, t1, pic) pic=None talking / (clip,start,speed)
-RUNS=[('01',0.12,4.45,(0.44,1.3)),('13',0.0,2.65,None),('11',1.15,6.55,None),('12',0.5,2.85,None),('14',0.05,3.58,(0.45,1.3))]
+RUNS=[('01',0.12,4.45,(0.44,1.3)),('13',0.0,2.65,None),('11',1.15,6.55,None),('14',0.05,3.58,(0.45,1.3))]
 CUTS=[(0,0.12,4.45,None),(1,0.0,2.65,('05',0.2,0.55)),
       (2,1.15,2.65,("02",0.9,0.7)),(2,2.65,4.85,('07',0.2,1.0)),(2,4.85,6.55,('06',0.4,0.8)),
-      (3,0.5,2.85,('04',0.0,0.9)),(4,0.05,3.58,None)]
-COVER=0.5
+      (3,0.05,3.58,None)]
+COVER=0.5; END=2.4
 def talk_vf(k,fx,z,t0,d):
     cw=2160/z; ch=3840/z; cx=max(0,min(2160-cw,fx*2160-cw/2)); cy=max(0,min(3840-ch,0.33*3840-0.3*ch))
     return f"crop={cw:.0f}:{ch:.0f}:{cx:.0f}:{cy:.0f},scale=1080:1920:flags=lanczos,{VF}"
@@ -36,13 +36,14 @@ def build(out,cover_cfg):
         sh(f'ffmpeg -v error -y -ss {a0} -i {src(k)} -t {d:.3f} -vn -af "highpass=f=90,afade=t=in:d=0.015,afade=t=out:st={d-0.04:.3f}:d=0.04" -ar 48000 -ac 1 {f}'); aud.append(f)
     runoff=[];o=COVER
     for (k,a0,a1,_) in RUNS: runoff.append(o); o+=a1-a0
-    total=o
+    total=o+END
     # cover
     ck,ct,ty,sm,big=cover_cfg
     sh(f'ffmpeg -v error -y -ss {ct} -i {src(ck)} -vf "scale=1080:1920:flags=lanczos" -frames:v 1 {tmp}/cover_raw.png')
     im=cover_img(f'{tmp}/cover_raw.png',ty,sm,big); im.save(f'{tmp}/cover.png')
     sh(f'ffmpeg -v error -y -loop 1 -framerate 30 -t {COVER} -i {tmp}/cover.png -c:v libx264 -crf 12 -pix_fmt yuv420p {tmp}/cover.mp4')
-    open(f'{tmp}/v.txt','w').write(''.join(f"file '{p}'\n" for p in [f'{tmp}/cover.mp4']+parts))
+    endcard(f'{tmp}/end.mp4')
+    open(f'{tmp}/v.txt','w').write(''.join(f"file '{p}'\n" for p in [f'{tmp}/cover.mp4']+parts+[f'{tmp}/end.mp4']))
     sh(f'ffmpeg -v error -y -f concat -safe 0 -i {tmp}/v.txt -c:v libx264 -crf 12 -preset fast -pix_fmt yuv420p {tmp}/vid.mp4')
     open(f'{tmp}/a.txt','w').write(''.join(f"file '{p}'\n" for p in aud))
     sh(f'ffmpeg -v error -y -f concat -safe 0 -i {tmp}/a.txt -c copy {tmp}/voice_raw.wav')
@@ -93,8 +94,13 @@ Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
             ev+=f"Dialogue: 0,{ts(w[1])},{ts(en)},S,,0,0,0,,{txt}\n"
     open(ass,'w').write(hdr+ev)
     overlay_png(f'{tmp}/ov.png')
-    sh(f'ffmpeg -v error -y -i {tmp}/vid.mp4 -i {tmp}/mix.m4a -loop 1 -i {tmp}/ov.png -filter_complex "[2:v]format=rgba,fade=t=in:st={COVER}:d=0.3:alpha=1[o];[0:v][o]overlay=enable=\'gte(t,{COVER})\':shortest=1[v1];[v1]ass={ass}[v]" -map "[v]" -map 1:a -c:v libx264 -crf 19 -preset slow -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -c:a copy -shortest -movflags +faststart {out}')
+    sh(f'ffmpeg -v error -y -i {tmp}/vid.mp4 -i {tmp}/mix.m4a -loop 1 -i {tmp}/ov.png -filter_complex "[2:v]format=rgba,fade=t=in:st={COVER}:d=0.3:alpha=1[o];[0:v][o]overlay=enable=\'between(t,{COVER},{total-END})\':shortest=1[v1];[v1]ass={ass}[v]" -map "[v]" -map 1:a -c:v libx264 -crf 19 -preset slow -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -c:a copy -shortest -movflags +faststart {out}')
     print(out,round(total,1),'s',os.path.getsize(out)//1024//1024,'MB'); print(' '.join(x[0] for x in subs))
+def endcard(path):
+    lg=Image.open(W+'/logo/isafranco-logo-blanco.png').convert('RGBA'); w=760; lg=lg.resize((w,int(lg.height*w/lg.width)),Image.LANCZOS)
+    bg=Image.new('RGBA',(1080,1920),(18,14,14,255)); gl=Image.new('RGBA',(1080,1920),(0,0,0,0)); ImageDraw.Draw(gl).ellipse((140,620,940,1300),fill=(214,29,34,70)); gl=gl.filter(ImageFilter.GaussianBlur(160)); bg=Image.alpha_composite(bg,gl)
+    bg.alpha_composite(lg,((1080-w)//2,(1920-lg.height)//2-20)); bg.convert('RGB').save(f'{tmp}/end.png')
+    sh(f'ffmpeg -v error -y -loop 1 -framerate 30 -t {END} -i {tmp}/end.png -vf "fade=t=in:d=0.4,zoompan=z=\'1.0+0.012*on/30\':d=1:s=1080x1920:fps=30,fade=t=out:st={END-0.35}:d=0.35" -c:v libx264 -crf 12 -pix_fmt yuv420p {path}')
 def overlay_png(path):
     FD=os.path.expanduser('~/.fonts/'); im=Image.new('RGBA',(1080,1920),(0,0,0,0))
     def line(parts,cy,size,font,sp):
@@ -105,7 +111,6 @@ def overlay_png(path):
         sh=lay.filter(ImageFilter.GaussianBlur(6)); a=sh.split()[3].point(lambda v:int(v*0.8)); blk=Image.new('RGBA',im.size,(0,0,0,255)); blk.putalpha(a)
         return Image.alpha_composite(Image.alpha_composite(Image.new('RGBA',im.size,(0,0,0,0)),blk),lay)
     im=Image.alpha_composite(im,line([('NUEVO INGRESO',(255,255,255,255))],480,52,'barlow-condensed-SemiBold.ttf',12))
-    im=Image.alpha_composite(im,line([('LA ',(255,255,255,255)),('CYGNUS 150',(255,70,60,255)),(' ME ENCANTA',(255,255,255,255))],1500,82,'barlow-condensed-Black.ttf',4))
     im.save(path)
 def cover_img(path,cy,small,big):
     im=Image.open(path).convert('RGBA'); FD=os.path.expanduser('~/.fonts/')
@@ -128,4 +133,4 @@ def cover_img(path,cy,small,big):
     return im.convert('RGB')
 if __name__=='__main__':
     out=sys.argv[1]
-    build(out,('02',1.0,1500,'KELLER','CYGNUS 150'))
+    build(out,('02',3.55,1520,'KELLER','CYGNUS 150'))
