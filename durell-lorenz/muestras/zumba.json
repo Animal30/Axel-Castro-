@@ -1,10 +1,10 @@
 {
  "name": "zumba",
  "out_dir": "/root/durell/out",
- "out_name": "zumba_v3",
+ "out_name": "zumba_v4",
  "audio": {
   "src": "/root/durell/raw/IMG_2806.MOV",
-  "start": 27.3,
+  "start": 28.15,
   "fade_out": 1.0
  },
  "extra_audio": [
@@ -19,7 +19,7 @@
  "shots": [
   {
    "src": "IMG_2806.MOV",
-   "ss": 27.3,
+   "ss": 28.15,
    "dur": 1.8
   },
   {
@@ -78,7 +78,7 @@
  ],
  "texts": [
   {
-   "t0": 0.1,
+   "t0": 0,
    "t1": 1.8,
    "y": 1330,
    "lines": [

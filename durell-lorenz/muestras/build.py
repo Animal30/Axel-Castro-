@@ -97,8 +97,10 @@ def main(spec_path):
         inputs += ['-loop', '1', '-t', str(total), '-i', p]
         idx = k + 1
         t0, t1 = t['t0'], t['t1']
-        fc.append(f"[{idx}:v]format=rgba,fade=in:st={t0}:d=0.15:alpha=1,fade=out:st={t1 - 0.12}:d=0.12:alpha=1[t{k}]")
-        fc.append(f"[{last}][t{k}]overlay=x=0:y='18*max(0,1-(t-{t0})/0.18)':enable='between(t,{t0},{t1})'[v{k}]")
+        fin = '' if t0 == 0 else f'fade=in:st={t0}:d=0.15:alpha=1,'
+        yexp = '0' if t0 == 0 else f"18*max(0,1-(t-{t0})/0.18)"
+        fc.append(f"[{idx}:v]format=rgba,{fin}fade=out:st={t1 - 0.12}:d=0.12:alpha=1[t{k}]")
+        fc.append(f"[{last}][t{k}]overlay=x=0:y='{yexp}':enable='between(t,{t0},{t1})'[v{k}]")
         last = f'v{k}'
     # audio
     a = sp['audio']

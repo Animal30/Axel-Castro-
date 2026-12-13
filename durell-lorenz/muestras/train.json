@@ -1,7 +1,7 @@
 {
  "name": "train",
  "out_dir": "/root/durell/out",
- "out_name": "train_v3",
+ "out_name": "train_v5",
  "audio": {
   "src": "/root/durell/music1.mp3",
   "start": 0,
@@ -10,7 +10,7 @@
  "shots": [
   {
    "src": "IMG_3115.MOV",
-   "ss": 11.0,
+   "ss": 19.4,
    "dur": 3.833
   },
   {
@@ -62,7 +62,7 @@
  ],
  "texts": [
   {
-   "t0": 0.15,
+   "t0": 0,
    "t1": 3.83,
    "y": 1230,
    "lines": [
