@@ -18,3 +18,9 @@
 ## Editing direction
 - Light, natural edits: let his energy and the class carry the video. Clean captions, little or no AI-looking graphics, no heavy effects. Real footage over generated B-roll.
 - Nahuel's general rules apply (no watermark, no commas/periods in subs, text below the chin, no blurred-bar horizontal layouts, etc., see project memory).
+
+## Business (his message, 2026-12-13)
+- Teaches Zumba at EōS Fitness and Crunch Fitness (paid by the gyms). Goal: rent a studio, run his own classes (pay per person), host dance and fitness events.
+- In-person personal training: 30-min packages $300-400/month for 2-3 sessions a week; also 1-hour sessions. Focus: strength, endurance, body transformation, accountability, confidence.
+- Wants online coaching (custom programs + weekly check-ins); packages and pricing not defined yet.
+- Scheduling tool: Metricool (Nahuel's suggestion).
