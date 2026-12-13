@@ -49,7 +49,7 @@ def build(out,cover_cfg):
     sh(f'ffmpeg -v error -y -f concat -safe 0 -i {tmp}/a.txt -c copy {tmp}/voice_raw.wav')
     # voice to -14 LUFS, delayed by cover; music bed under with ducking
     sh(f'ffmpeg -v error -y -i {tmp}/voice_raw.wav -af "loudnorm=I=-14:TP=-1.5:LRA=9,adelay={int(COVER*1000)}:all=1,apad=whole_dur={total:.2f}" {tmp}/voice.wav')
-    sh(f'ffmpeg -v error -y -i {W}/bed.wav -t {total:.2f} -af "loudnorm=I=-30:TP=-3,afade=t=in:d=0.3,afade=t=out:st={total-1.4:.2f}:d=1.4" {tmp}/bed.wav')
+    sh(f'ffmpeg -v error -y -ss 63.61 -i /mnt/project-files/uploads/hearth/ea66fe5b-dbfb-4626-b006-504a099de555 -t {total:.2f} -af "loudnorm=I=-27:TP=-3,afade=t=in:d=0.3,afade=t=out:st={total-1.4:.2f}:d=1.4" {tmp}/bed.wav')
     sh(f'ffmpeg -v error -y -i {tmp}/voice.wav -i {tmp}/bed.wav -filter_complex "[1:a][0:a]sidechaincompress=threshold=0.03:ratio=6:attack=15:release=350[b];[0:a][b]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.89[a]" -map "[a]" -ar 48000 -c:a aac -b:a 192k {tmp}/mix.m4a')
     # subs
     subs=[]
