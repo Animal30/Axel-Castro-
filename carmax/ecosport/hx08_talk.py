@@ -15,7 +15,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 def U(aud, vid): return dict(aud=aud, vid=vid)
 UNITS = [
   # gancho: "A ver, seamos honestos, a quien no le gustaria tener una camioneta de estas?"
-  U([('c07', 0.18, 0.70), ('c07', 1.02, 4.36)], [('c07F', 0.18, 0.52, 1.0, 0.03), ('c07F', 1.02, 3.34, 1.0, 0.03)]),
+  U([('c07', 1.02, 4.36)], [('c07F', 1.02, 3.34, 1.0, 0.03)]),
   # "Mira lo que es esta Hilux" / "4x4" / "modelo 2008" / "motor 3.0" / "la mas equipada SRV"
   U([('c07', 4.78, 6.10), ('c07', 6.98, 7.76), ('c07', 8.40, 9.58), ('c07', 10.18, 11.42), ('c07', 11.44, 13.34)],
     [('c07F', 4.78, 1.32, 1.0, 0.03), ('e05F', 0.3, 0.78, 0.9, 0.03), ('e01F', 0.4, 1.18, 0.9, 0.02), ('e04F', 0.1, 1.24, 0.9, 0.03), ('e07F', 0.2, 1.90, 0.9, 0.03)]),
@@ -23,7 +23,7 @@ UNITS = [
   U([('c07', 14.18, 16.20), ('c07', 16.42, 17.42), ('c07', 17.72, 19.70)], [('c07F', 14.18, 2.02, 1.0, 0.03), ('e02F', 1.6, 1.00, 0.9, 0.02), ('c07F', 17.72, 1.98, 1.0, 0.03)]),
   # interior
   U([('c08', 4.86, 6.00)], [('c08F', 4.86, 1.14, 1.0, 0.03)]),
-  U([('c08', 14.22, 15.18), ('c08', 16.74, 18.00)], [('c01F', 1.0, 0.96, 0.8, 0.03), ('c03F', 0.1, 1.26, 0.9, 0.03)]),
+  U([('c08', 14.22, 15.18)], [('c01F', 1.0, 0.96, 0.8, 0.03)]),
   U([('c08', 19.28, 20.84), ('c08', 21.04, 21.86), ('c08', 22.80, 24.00), ('c08', 24.34, 25.42)],
     [('c08F', 19.28, 1.56, 1.0, 0.02), ('c08F', 21.04, 0.82, 1.0, 0.02), ('c08F', 22.80, 1.20, 1.0, 0.02), ('c02F', 0.2, 1.08, 0.9, 0.03)]),
   U([('c08', 26.04, 27.86), ('c08', 28.08, 28.62), ('c08', 29.24, 30.04)], [('c08F', 26.04, 1.82, 1.0, 0.02), ('c08F', 28.08, 0.54, 1.0, 0.02), ('c08F', 29.24, 0.80, 1.0, 0.02)]),
@@ -154,8 +154,8 @@ def cover():
                     '-t', '0.5', '-r', str(FPS), '-c:v', 'libx264', '-crf', '14', '-pix_fmt', 'yuv420p', '-c:a', 'aac', 'cover.mp4'], check=True)
 def final(out, music=True):
     st, total = starts(); body = 0.5 + total; drop_at = 0.5 + st[1]; s0 = 0.0 if os.environ.get('MUS0') == '1' else DROP - drop_at
-    mus = (f'[3:a]aresample=48000,aformat=channel_layouts=stereo,volume=-15dB,afade=t=in:d=0.3,afade=t=out:st={body - 0.7:.2f}:d=0.7[m];'
-           '[vx]asplit=2[v0][vv];[m][v0]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=350[md];[md][vv]amix=inputs=2:normalize=0[mix];') if music else '[vx]anull[mix];'
+    mus = (f'[3:a]aresample=48000,aformat=channel_layouts=stereo,volume=-7dB,volume=if(lt(t\\,23)\\,1.5\\,1):eval=frame,afade=t=in:d=0.3,afade=t=out:st={body - 0.7:.2f}:d=0.7[m];'
+           '[vx]asplit=2[v0][vv];[m][v0]sidechaincompress=threshold=0.03:ratio=3:attack=20:release=350[md];[md][vv]amix=inputs=2:normalize=0[mix];') if music else '[vx]anull[mix];'
     fc = ('[0:v]setsar=1[c];[1:v]setsar=1[b];[4:v]setsar=1,fps=30,format=yuv420p[o];[c][b]concat=n=2:v=1:a=0[cb];[cb][o]concat=n=2:v=1:a=0[v];'
           '[0:a]aresample=48000,aformat=channel_layouts=stereo[ca];[2:a]aresample=48000,aformat=channel_layouts=stereo[ba];'
           '[ca][ba]concat=n=2:v=0:a=1,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[vx];' + mus +
