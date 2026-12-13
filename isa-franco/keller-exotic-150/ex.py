@@ -8,10 +8,8 @@ def sh(c):
 tmp=X+'/build/t'; os.makedirs(tmp,exist_ok=True)
 VF="fps=30,hqdn3d=1.5:1.5:3:3,unsharp=5:5:0.8:3:3:0,eq=contrast=1.04:saturation=1.05"
 # runs: (audio clip, a0, a1, talk)  ; cuts: (run idx, t0, t1, pic) pic=None talking / (clip,start,speed)
-RUNS=[('02',3.62,8.05,(0.4,1.0)),('06',0.64,1.46,(0.3,1.15)),('06',2.38,4.45,None),('06',4.50,5.23,None),('06',5.60,7.0,None),('06',7.35,14.1,None),('06',14.3,15.25,None),('06',16.55,20.3,None)]
-CUTS=[(0,3.62,6.22,('01',0.0,1.0)),(0,6.22,8.05,None),(1,0.64,1.46,None),(2,2.38,4.45,('07',0.9,0.8)),(3,4.50,5.23,('04',6.2,0.8)),(4,5.60,7.0,('04',6.8,0.8)),
- (5,7.35,9.4,('07',0.2,0.8)),(5,9.4,11.45,('08',0.0,0.8)),(5,11.45,13.35,('06',13.1,1.0)),(5,13.35,14.1,('09',1.0,0.8)),
- (6,14.3,15.25,('06',14.3,1.0)),(7,16.55,20.3,('06',16.55,1.0))]
+RUNS=[('01',0.0,2.9,None),('02',3.55,8.05,(0.4,1.0)),('06',0.64,1.46,(0.3,1.15)),('06',2.38,4.45,None),('06',4.50,5.23,None),('06',5.60,7.0,None),('06',7.35,14.1,None),('06',14.3,15.25,None),('06',16.55,20.3,None)]
+CUTS=[(0,0.0,2.9,('01',0.0,1.0)),(1,3.55,8.05,None),(2,0.64,1.46,None),(3,2.38,4.45,('06',2.38,1.0)),(4,4.50,5.23,('06',4.5,1.0)),(5,5.60,7.0,('06',5.6,1.0)),(6,7.35,14.1,('06',7.35,1.0)),(7,14.3,15.25,('06',14.3,1.0)),(8,16.55,20.3,('06',16.55,1.0))]
 COVER=0.5; END=2.4
 def talk_vf(k,fx,z,t0,d):
     cw=2160/z; ch=3840/z; cx=max(0,min(2160-cw,fx*2160-cw/2)); cy=max(0,min(3840-ch,0.33*3840-0.3*ch))
@@ -32,6 +30,7 @@ def build(out,cover_cfg):
     aud=[]
     for ri,(k,a0,a1,_) in enumerate(RUNS):
         f=f'{tmp}/a{ri}.wav'; d=a1-a0
+        if k=='01': sh(f'ffmpeg -v error -y -f lavfi -i anullsrc=r=48000:cl=mono -t {d:.3f} {f}'); aud.append(f); continue
         sh(f'ffmpeg -v error -y -ss {a0} -i {src(k)} -t {d:.3f} -vn -af "highpass=f=90,afade=t=in:d=0.015,afade=t=out:st={d-0.04:.3f}:d=0.04" -ar 48000 -ac 1 {f}'); aud.append(f)
     runoff=[];o=COVER
     for (k,a0,a1,_) in RUNS: runoff.append(o); o+=a1-a0
@@ -54,6 +53,7 @@ def build(out,cover_cfg):
     subs=[]
     fix={'keiller':'Keller'}
     for ri,(k,a0,a1,_) in enumerate(RUNS):
+        if k=='01': continue
         J=json.load(open(f'{X}/tx/{k}.json'));ws=[x for x in J['words'] if x.get('type')=='word' and x['start']>=a0-0.05 and x['end']<=a1+0.1]
         L=[(re.sub(r'[,.¿?¡!:;"…—\-]+','',x['text']).strip(),x['start'],x['end']) for x in ws]
         L=[x for x in L if x[0]]
