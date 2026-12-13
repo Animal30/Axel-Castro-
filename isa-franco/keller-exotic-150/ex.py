@@ -8,10 +8,10 @@ def sh(c):
 tmp=X+'/build/t'; os.makedirs(tmp,exist_ok=True)
 VF="fps=30,hqdn3d=1.5:1.5:3:3,unsharp=5:5:0.8:3:3:0,eq=contrast=1.04:saturation=1.05"
 # runs: (audio clip, a0, a1, talk)  ; cuts: (run idx, t0, t1, pic) pic=None talking / (clip,start,speed)
-RUNS=[('01',0.0,2.0,None),('02',3.55,8.05,(0.4,1.0)),('06',0.64,1.84,(0.3,1.15)),('06',2.40,4.40,None),('06',4.52,5.21,None),('06',5.62,6.98,None),('06',7.38,9.30,None),('06',9.58,11.34,None),('06',11.44,13.32,None),('06',13.38,14.1,None),('06',14.3,15.25,None),('06',16.55,20.3,None)]
-CUTS=[(0,0.0,2.0,('01',0.0,1.0)),(1,3.55,8.05,None),(2,0.64,1.84,None),(3,2.40,4.40,('07',0.9,0.8)),(4,4.52,5.21,('04',6.2,0.8)),(5,5.62,6.98,('04',6.8,0.8)),
- (6,7.38,9.30,('07',0.2,0.8)),(7,9.58,11.34,('08',0.0,0.8)),(8,11.44,13.32,('06',13.1,1.0)),(9,13.38,14.1,('09',1.0,0.8)),
- (10,14.3,15.25,('06',14.3,1.0)),(11,16.55,20.3,('06',16.55,1.0))]
+RUNS=[('01',0.0,1.0,None),('02',3.55,8.05,(0.4,1.0)),('06',0.64,1.84,(0.3,1.15)),('06',2.40,4.40,None),('06',4.52,5.21,None),('06',5.62,6.98,None),('06',7.38,9.30,None),('06',9.58,11.34,None),('06',11.44,13.32,None),('06',14.92,15.24,None),('06',16.55,20.3,None)]
+CUTS=[(0,0.0,1.0,('01',0.0,1.0)),(1,3.55,8.05,None),(2,0.64,1.84,None),(3,2.40,4.40,('07',0.9,0.8)),(4,4.52,5.21,('04',6.2,0.8)),(5,5.62,6.98,('04',6.8,0.8)),
+ (6,7.38,9.30,('07',0.2,0.8)),(7,9.58,11.34,('08',0.0,0.8)),(8,11.44,13.32,('06',13.1,1.0)),
+ (9,14.92,15.24,('06',14.92,1.0)),(10,16.55,20.3,('06',16.55,1.0))]
 COVER=0.5; END=2.4
 def talk_vf(k,fx,z,t0,d):
     cw=2160/z; ch=3840/z; cx=max(0,min(2160-cw,fx*2160-cw/2)); cy=max(0,min(3840-ch,0.33*3840-0.3*ch))
@@ -83,7 +83,9 @@ Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
 """
     groups=[];g=[]
     for w in subs:
-        if g and (len(g)>=3 or w[1]-g[-1][2]>0.35 or len(' '.join(x[0] for x in g+[w]))>20): groups.append(g);g=[]
+        if g and (len(g)>=3 or w[1]-g[-1][2]>0.35 or len(' '.join(x[0] for x in g+[w]))>20 or w[0].lower()=='quedate'):
+            carry=[g.pop()] if (g[-1][0].lower()=='y' and len(g)>1) else []
+            groups.append(g);g=carry
         g.append(w)
     if g: groups.append(g)
     ev=''
@@ -92,6 +94,7 @@ Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
         for i,w in enumerate(g):
             en=g[i+1][1] if i+1<len(g) else min(w[2]+0.12,nxt-0.02)
             txt=' '.join((f"{{\\c&H463BFB&}}{x[0].upper()}{{\\c&HFFFFFF&}}" if j==i else x[0].upper()) for j,x in enumerate(g))
+            if g[0][0].lower()=='quedate': txt='CIUDAD\\N'+txt
             ev+=f"Dialogue: 0,{ts(w[1])},{ts(en)},S,,0,0,0,,{txt}\n"
     open(ass,'w').write(hdr+ev)
     overlay_png(f'{tmp}/ov.png')
