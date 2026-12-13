@@ -19,8 +19,8 @@ SHOTS = [
     ('06', 0.0, 2.0, B(4), None, 'flash'),                              # steering wheel pull back
     ('05', 4.0, 2.6, B(5), None, 'punch'),                              # dash
     ('08', 1.4, 2.4, B(5), (['CAJA MANUAL', 'DE SEXTA'], None), 'rgb'), # console from the gear stick up
-    ('10', 2.9, 1.7, B(4), (['ECO CUERO'], None), 'flash'),
-    ('13', 3.4, 3.0, B(6), None, 'punch'),                              # side walk to front
+    ('10', 2.6, 2.0, B(5), (['ECO CUERO'], None), 'flash'),            # rear seats close, then through the open door
+    ('13', 3.4, 3.0, B(5), None, 'punch'),                              # side walk to front
     ('11', 0.6, 1.8, B(4), None, 'rgb'),                                # AMAROK badge
     ('12', 0.0, 1.8, B(4), None, 'flash'),                              # VW rear
     ('04', 4.6, 2.7, B(11), None, 'flash'),                              # 3/4 rear pull away + end card
@@ -34,7 +34,7 @@ def pieces():
     for i, (c, s0, sl, d, _, _) in enumerate(SHOTS):
         if only and str(i) not in only.split(','): continue
         sp = sl / d
-        xb = ",eq=gamma=1.28:brightness=0.02:saturation=1.05" if c in ("05", "06", "07", "08") else ""
+        xb = ",eq=gamma=1.28:brightness=0.02:saturation=1.05" if c in ("05", "06", "07", "08") else (",eq=gamma=1.2:brightness=0.015" if c == "10" else "")
         vf = f"trim={s0}:{s0 + sl + 0.1},setpts=(PTS-STARTPTS)/{sp},fps={FPS},scale={W}:{H}:flags=lanczos,{GRADE}{xb},format=yuv420p"
         subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', f'{RAW}/a{c}.mp4', '-an', '-vf', vf, '-frames:v', str(round(d * FPS)),
                         '-c:v', 'libx264', '-crf', '12', '-preset', 'fast', f'ps/{i:02d}.mp4'], check=True)
@@ -74,7 +74,6 @@ def text_layer(t, st, total):
         p = ease((t - st[i] - 0.8) / 0.7); a = int(255 * p)
         spaced(d, 300, 'GOLDEN MOTORS', BF('ExtraBold', 150), WHITE, 6, a, 4)
         spaced(d, 480, 'OCTAVIO PINTO 3181 · CÓRDOBA', BF('SemiBold', 44), GOLD, 8, a, 2)
-        spaced(d, 540, 'ESCRIBINOS POR MENSAJE', BF('SemiBold', 44), WHITE, 8, int(a * 0.9), 2)
     sh = lay.filter(ImageFilter.GaussianBlur(12)); sa = np.array(sh)[..., 3].astype(np.float32) * 0.5
     return lay, sa
 def fx(img, kind, k):
