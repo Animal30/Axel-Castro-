@@ -127,29 +127,24 @@ def soften(path):
     m=Image.fromarray((w*255).astype('uint8')).filter(ImageFilter.GaussianBlur(18))
     return Image.composite(bl,base,m)
 def cover_img(path,cy,small,big):
-    im=soften(path).convert('RGBA'); FD=os.path.expanduser('~/.fonts/')
-    s1=205
-    while ImageFont.truetype(FD+'barlow-condensed-Black.ttf',s1).getlength(big)>820: s1-=4
+    im=Image.open(path).convert('RGBA'); FD=os.path.expanduser('~/.fonts/')
+    s1=140
+    while ImageFont.truetype(FD+'barlow-condensed-Black.ttf',s1).getlength(big)>800: s1-=4
     fb=ImageFont.truetype(FD+'barlow-condensed-Black.ttf',s1)
     mask=Image.new('L',im.size,0); ImageDraw.Draw(mask).text((540,cy),big,font=fb,fill=255,anchor='mm')
     bb=mask.getbbox(); H=bb[3]-bb[1]
     grad=Image.new('RGBA',im.size); gd=ImageDraw.Draw(grad); top=(255,96,78);bot=(190,18,26)
     for y in range(bb[1],bb[3]+1):
         t=(y-bb[1])/max(H,1); gd.line([(0,y),(1080,y)],fill=tuple(int(top[i]+(bot[i]-top[i])*t) for i in range(3))+(255,))
-    shadow=Image.new('RGBA',im.size,(0,0,0,0)); sm=mask.filter(ImageFilter.GaussianBlur(10)).point(lambda v:int(v*0.7))
-    shadow.paste((0,0,0,255),(0,18),sm); im=Image.alpha_composite(im,shadow)
-    edge=mask.filter(ImageFilter.MaxFilter(5)); im=Image.composite(Image.new('RGBA',im.size,(255,255,255,235)),im,edge) if False else Image.composite(Image.new('RGBA',im.size,(255,255,255,230)),im,edge)
+    edge=mask.filter(ImageFilter.MaxFilter(7)); im=Image.composite(Image.new('RGBA',im.size,(255,255,255,255)),im,edge)
     im.paste(grad,(0,0),mask); d=ImageDraw.Draw(im)
-    fs=ImageFont.truetype(FD+'barlow-condensed-SemiBold.ttf',74); sp=14
-    tw=sum(fs.getlength(c)+sp for c in small)-sp; x=540-tw/2; y=bb[1]-70
+    fs=ImageFont.truetype(FD+'barlow-condensed-SemiBold.ttf',56); sp=14
+    tw=sum(fs.getlength(c)+sp for c in small)-sp; x=540-tw/2; y=bb[1]-34
     for c in small: d.text((x,y),c,font=fs,fill='white',anchor='ls'); x+=fs.getlength(c)+sp
-    ly=y-27; d.line([(540-tw/2-190,ly),(540-tw/2-40,ly)],fill=(255,255,255,235),width=3); d.line([(540+tw/2+40,ly),(540+tw/2+190,ly)],fill=(255,255,255,235),width=3)
-    f3=ImageFont.truetype(FD+'barlow-condensed-Black.ttf',118); sp3=16; tx='ISA FRANCO'; tw3=sum(f3.getlength(c)+sp3 for c in tx)-sp3
-    lay=Image.new('RGBA',im.size,(0,0,0,0)); dl=ImageDraw.Draw(lay); x=540-tw3/2
-    for c in tx: dl.text((x,430),c,font=f3,fill=(255,255,255,255),anchor='ls'); x+=f3.getlength(c)+sp3
-    shd=lay.filter(ImageFilter.GaussianBlur(9)); a=shd.getchannel('A').point(lambda v:int(v*0.75)); blk=Image.new('RGBA',im.size,(0,0,0,255)); blk.putalpha(a)
-    im=Image.alpha_composite(Image.alpha_composite(im,blk),lay)
+    ly=y-19; d.line([(540-tw/2-170,ly),(540-tw/2-36,ly)],fill=(255,255,255,255),width=3); d.line([(540+tw/2+36,ly),(540+tw/2+170,ly)],fill=(255,255,255,255),width=3)
+    st=Image.open(W+'/logo/isafranco-sticker.png').convert('RGBA'); st=st.crop(st.getchannel('A').getbbox()); sw=660; st=st.resize((sw,int(st.height*sw/st.width)),Image.LANCZOS)
+    im.alpha_composite(st,((1080-sw)//2,1635-st.height-8))
     return im.convert('RGB')
 if __name__=='__main__':
     out=sys.argv[1]
-    build(out,('02',3.55,1520,'KELLER','CYGNUS 150'))
+    build(out,('02',3.55,440,'KELLER','CYGNUS 150'))
