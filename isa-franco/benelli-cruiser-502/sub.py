@@ -43,4 +43,4 @@ for gi,g in enumerate(groups):
         ev+=f"Dialogue: 0,{ts(w[1])},{ts(en)},S,,0,0,0,,{txt}\n"
 open('s.ass','w').write(hdr+ev)
 print(' | '.join(' '.join(x[0] for x in g) for g in groups))
-subprocess.run(['ffmpeg','-v','error','-y','-i','raw.mp4','-vf','ass=s.ass','-c:v','libx264','-crf','17','-preset','slow','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-c:a','copy','-movflags','+faststart','out.mp4'],check=True)
+subprocess.run(['ffmpeg','-v','error','-y','-i','raw.mp4','-vf','ass=s.ass','-c:v','libx264','-crf','20','-preset','slow','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-c:a','copy','-movflags','+faststart','out.mp4'],check=True)
