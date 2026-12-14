@@ -16,8 +16,10 @@ B = lambda c, s, d, sp=0.6: (c, s, d, sp)     # b-roll (60 fps source -> slow mo
 SEGS = [
     ('12', 0.35, 9.62, [T(4.35), B('09', 4.0, 2.6), T(2.32)]),                  # 28.000 km ... cae en otras manos (hook)
     ('11', 1.45, 5.75, [T(4.30)]),                                              # un nuevo ingreso, Renault Logan 2025 con 28.000 km
-    ('10', 2.40, 7.40, [T(1.9), B('05', 0.3, 3.1)]),                            # sedan economico y superconfiable ... marca Renault
-    ('11', 7.06, 9.90, [B('08', 0.5, 2.84)]),                                   # entrada de gama que tiene todo... (sin repetir "sedan")
+    ('10', 2.40, 3.82, [T(1.42)]),                                              # un sedan economico
+    ('10', 4.38, 7.40, [B('05', 0.3, 3.02)]),                                   # y super confiable ... marca Renault (silence cut)
+    ('11', 7.06, 7.98, [B('08', 0.5, 0.92)]),                                   # entrada de gama
+    ('11', 8.32, 9.90, [B('08', 1.05, 1.58)]),                                  # que tiene todo lo que te puede servir (silence cut)
     ('11', 12.00, 13.16, [B('06', 0.4, 1.16)]),                                 # le podes poner GNC
     ('11', 13.95, 15.08, [B('06', 2.2, 1.13)]),                                 # si necesitas para trabajar
     ('12', 10.12, 10.60, [T(0.48)]),                                            # que tiene?
