@@ -238,20 +238,21 @@ def two_cars(a, b, q):
 
 EF='ex_far.jpg'; EF2='ex_far2.jpg'; ES='ex_shop.jpg'; ES2='ex_shop2.jpg'; CP='cy_prof.jpg'; CP2='cy_prof2.jpg'; CP3='cy_prof3.jpg'
 EX=('stock','KELLER EXOTIC','150'); CY=('stock','KELLER CYGNUS','150')
+FS='fac_sky.jpg'; FC='fac_close.jpg'; FST='fac_store.jpg'; FSG='fac_sign.jpg'; SA='sal_a.jpg'; SB='sal_b.jpg'; SC='sal_c.jpg'; RA='row_a.jpg'; RB='row_b.jpg'; RC='row_c.jpg'; RD='row_d.jpg'
 S = {
- '01-buen-inicio-de-semana': story(EF, y=230, small='BUEN INICIO DE', big='SEMANA', line='Hoy atendemos de 9 a 19 hs', ss=80, hs=190, dots=0),
- '02-buen-martes':  story(CP3, y=150, small='BUEN', big='MARTES', line='Si buscás una moto este es tu lugar', ss=80, hs=170, dots=1, by=1520, bottom=[CY, ('addr',)]),
- '03-feliz-miercoles': story(ES2, y=150, small='FELIZ', big='MIÉRCOLES', line='Mitad de semana ideal para venir', ss=76, hs=150, dots=2, hc=(255,255,255)),
- '04-buen-jueves':  story(CP2, y=150, small='BUEN', big='JUEVES', line='Te esperamos hasta las 19 hs', ss=80, hs=170, dots=3, by=1520, bottom=[CY, ('addr',)]),
- '05-buen-viernes': story(EF2, y=230, small='BUEN', big='VIERNES', line='Cerrá la semana arriba de tu moto nueva', ss=84, hs=190, dots=4),
- '06-buen-sabado':  story(ES, y=150, small='BUEN', big='SÁBADO', line='Hoy abrimos de 9 a 13 hs', ss=76, hs=150, dots=5, hc=(255,255,255)),
- '07-buscas-una-moto': story(EF, (1.15,.35,.55), y=230, small='¿BUSCÁS UNA MOTO?', big='ESTE ES', big2='TU LUGAR', ss=76, hs=170, by='top', bottom=[('addr',)]),
+ '01-buen-inicio-de-semana': story(FS, y=200, small='BUEN INICIO DE', big='SEMANA', line='Estamos atendiendo de lunes a viernes', ss=80, hs=190, dots=0, by='top', bottom=[('clock','De 9 a 19 hs')]),
+ '02-buen-martes':  story(SA, y=200, small='BUEN', big='MARTES', line='Si buscás una moto este es tu lugar', ss=80, hs=170, dots=1, by=1560, bottom=[('addr',)]),
+ '03-feliz-miercoles': story(RA, y=200, small='FELIZ', big='MIÉRCOLES', line='Mitad de semana ideal para venir', ss=76, hs=150, dots=2),
+ '04-buen-jueves':  story(FST, y=200, small='BUEN', big='JUEVES', line='Te esperamos hasta las 19 hs', ss=80, hs=170, dots=3, by=1560, bottom=[('addr',)]),
+ '05-buen-viernes': story(SB, y=200, small='BUEN', big='VIERNES', line='Cerrá la semana arriba de tu moto nueva', ss=80, hs=170, dots=4),
+ '06-buen-sabado':  story('sal_e.jpg', y=200, small='BUEN', big='SÁBADO', line='Hoy abrimos de 9 a 13 hs', ss=80, hs=170, dots=5),
+ '07-buscas-una-moto': story(SC, y=200, small='¿BUSCÁS UNA MOTO?', big='ESTE ES', big2='TU LUGAR', ss=76, hs=170, by=1560, bottom=[('addr',)]),
  '08-financiamos':  story(CP3, (1.0,.45,.5), y=150, small='TU PRÓXIMA MOTO', big='FINANCIADA', line='Consultanos por los planes de financiación', ss=70, hs=150, hc=(255,255,255), by=1520, bottom=[CY]),
- '09-parte-de-pago': story(CP2, y=140, small='¿TENÉS UNA MOTO?', big='ENTREGALA', line='como parte de pago de tu moto nueva', ss=70, hs=160, by=1520, bottom=[('pin','Traela a Av. Sagrada Familia 282')]),
- '10-te-esperamos': story(EF2, (1.12,.38,.55), y=200, small='VENÍ A VERNOS', big='TE ESPERAMOS', ss=72, hs=150, by='top', bottom=[('clock','Lunes a viernes de 9 a 19 hs'), ('clock','Sábados de 9 a 13 hs'), ('addr',)]),
+ '09-parte-de-pago': story(RB, y=200, small='¿TENÉS UNA MOTO?', big='ENTREGALA', line='como parte de pago de tu moto nueva', ss=70, hs=160, by=1560, bottom=[('pin','Traela a Av. Sagrada Familia 282')]),
+ '10-te-esperamos': story(FSG, y=150, small='VENÍ A VERNOS', big='TE ESPERAMOS', ss=72, hs=150, by=1420, bottom=[('clock','Lunes a viernes de 9 a 19 hs'), ('clock','Sábados de 9 a 13 hs'), ('addr',)]),
  '11-cual-te-llevas': two_cars((EF2, .40, 'KELLER EXOTIC 150'), (CP3, .30, 'KELLER CYGNUS 150'), '¿CUÁL TE LLEVÁS?'),
- '12-que-moto-buscas': story(EF, (1.12,.36,.5), y=230, small='¿QUÉ MOTO', big='ESTÁS BUSCANDO?', line='Contanos y te asesoramos', ss=84, hs=150, by='top', zone='acá va la PREGUNTA de IG', zone_y=1600, zone_h=200),
- '13-buen-finde':   story(CP3, y=150, small='¡BUEN', big='FINDE!', line='El lunes te esperamos desde las 9', ss=80, hs=170),
+ '12-que-moto-buscas': story(RC, y=200, small='¿QUÉ MOTO', big='ESTÁS BUSCANDO?', line='Contanos y te asesoramos', ss=84, hs=150, zone='acá va la PREGUNTA de IG', zone_y=1600, zone_h=200),
+ '13-buen-finde':   story(RD, y=200, small='¡BUEN', big='FINDE!', line='El lunes te esperamos desde las 9', ss=80, hs=170),
 }
 
 os.makedirs(OUT, exist_ok=True)
