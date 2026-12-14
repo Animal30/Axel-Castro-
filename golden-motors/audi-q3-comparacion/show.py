@@ -38,8 +38,12 @@ CARS = {
         ]),
     'blanca': dict(
         mus=('yahyah.wav', 11.186), gain=-3.2, sub='BLANCO TIZA', title_y=322, title_in=0.8, end_delay=0.4,
-        cover=('w155326', 4.45, 'BLANCO TIZA · AUTOMÁTICA', 322),
-        cover_clean=[(470, 755, 900, 960), (560, 580, 790, 740)],                  # flicker dashes on the hood and windshield (see dedot)
+        # cover 2026-12-14 (Nahuel): only "AUDI Q3", and the whole front with both headlights (w155326 cut the right one).
+        # The only full-front take of the blanca is 155632; the cover uses its end (3.2 s, at the shop door), which the body
+        # never shows (the drop uses 0.4-2.27 s), cropped from the 4K frame, with the windshield tinted so the driver is hidden.
+        cover=('155632', 3.2, None, 372), cover_size=210,
+        cover_crop=(475, 684, 1600),                                                # x, y, width in the 2160x3840 frame (9:16)
+        cover_tint=[(221, 716), (380, 689), (576, 678), (706, 771), (430, 812), (225, 854)],   # windshield, in cover pixels
         cuts=[0, 4.0] + [round(4.0 + BAR * k, 3) for k in (1, 2, 3, 4, 5, 7, 8, 9, 11, 13)],
         # 2026-12-14 Nahuel: the showroom tube lights flicker, and with rolling shutter their reflections on the hood and windshield
         # turn into dashed white lines. w160014 (0-1.9 s) and w155336 show them clearly, so they are out; the orbit starts at 1.25 s,
@@ -155,14 +159,24 @@ def dedot(img, boxes, thr=12, k=15):
     m = cv2.GaussianBlur(cv2.dilate(m, np.ones((3, 3), np.uint8)), (0, 0), 1.0)[..., None]
     return (img * (1 - m) + med * m).astype(np.uint8)
 
+def tint(img, poly, k=0.36):
+    """Dark tinted glass inside the polygon (blurred and darkened, feathered edge): hides a driver behind the windshield."""
+    a = img.astype(np.float32); m = np.zeros(img.shape[:2], np.uint8); cv2.fillPoly(m, [np.array(poly, np.int32)], 255)
+    m = cv2.GaussianBlur(cv2.erode(m, np.ones((3, 3), np.uint8)).astype(np.float32) / 255, (0, 0), 2.0)[..., None]
+    return (a * (1 - m) + cv2.GaussianBlur(a, (0, 0), 20) * k * m).clip(0, 255).astype(np.uint8)
+
 def cover():
     c, t, sub, y = CFG['cover']; t = float(os.environ.get('CT', t)); y = int(os.environ.get('CY', y))
+    crop = ''
+    if CFG.get('cover_crop'): x0, y0, cw = CFG['cover_crop']; crop = f'crop={cw}:{round(cw * 16 / 9)}:{x0}:{y0},'
     raw = subprocess.check_output(['ffmpeg', '-loglevel', 'error', '-ss', str(t), '-i', src(c), '-frames:v', '1',
-                                   '-vf', f'scale={W}:{H}:flags=lanczos,{GRADE}', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'])
+                                   '-vf', f'{crop}scale={W}:{H}:flags=lanczos,{GRADE}', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'])
     a = np.frombuffer(raw, np.uint8).reshape(H, W, 3)
     if CFG.get('cover_clean'): a = dedot(a, CFG['cover_clean'])
+    if CFG.get('cover_tint'): a = tint(a, CFG['cover_tint'])
     img = Image.fromarray(a).convert('RGBA')
-    lay, bot = hook_title(sub, 'AUDI Q3', None, y=y, big_size=int(os.environ.get('CS', 175)), top_size=46)   # compact: the car starts right under it
+    size = int(os.environ.get('CS', CFG.get('cover_size', 175)))
+    lay, bot = hook_title(sub, 'AUDI Q3', None, y=y, big_size=size, top_size=46)   # compact: the car starts right under it
     img.alpha_composite(lay); os.makedirs(OUT, exist_ok=True); img.convert('RGB').save(f'{OUT}/portada-showcase.png'); print('cover text bottom', bot)
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-loop', '1', '-i', f'{OUT}/portada-showcase.png', '-f', 'lavfi', '-i', 'anullsrc=r=48000:cl=stereo',
                     '-t', '0.5', '-r', str(FPS), '-c:v', 'libx264', '-crf', '14', '-pix_fmt', 'yuv420p', '-c:a', 'aac', f'{OUT}/scover.mp4'], check=True)
