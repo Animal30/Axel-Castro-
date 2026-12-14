@@ -60,7 +60,7 @@ def cut():
     x, sr = sf.read('voice_raw.wav'); act = np.abs(x).mean(1) > 0.01; r = np.sqrt((x[act] ** 2).mean())
     g = min(10 ** (-20 / 20) / r, 0.95 / np.abs(x).max()); sf.write('voice.wav', x * g, sr, subtype='PCM_24'); print('voice gain', g)
 
-FIX = {'superconfiable': 'súper confiable', 'Veintiocho': '28.000', 'veintiocho': '28.000', 'radios': 'radio', 'cero': '0', 'kilómetro': 'km',
+FIX = {'otras': 'nuestras', 'superconfiable': 'súper confiable', 'Veintiocho': '28.000', 'veintiocho': '28.000', 'radios': 'radio', 'cero': '0', 'kilómetro': 'km',
        'alzacristales': 'alzacristales'}
 DROP = {'bueno', 'eh', 'hoy', 'para--'}
 def words():
