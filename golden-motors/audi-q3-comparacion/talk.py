@@ -51,7 +51,7 @@ VIDEOS = {
             ('155300', 10.64, 11.00, [T(0.36)]),                                 # pero
             ('155300', 11.72, 15.52, [B('155312', 0.3, 1.40), T(2.40)]),         # tiene la caja automatica | que hoy en dia es lo que la mayoria de la gente busca
             ('155446', 1.78, 6.46, [T(4.68)]),                                   # esta Q3 tiene 95.000 km, todos los servicios oficiales y unico dueno
-            ('155446', 7.06, 10.52, [B('w155326', 0.0, 3.46, 1.0)]),              # algo raro encontrar en un vehiculo con esta cantidad de anos, no?
+            ('155446', 7.06, 10.52, [B('155632', 0.2, 3.46, 1.0)]),               # algo raro encontrar en un vehiculo con esta cantidad de anos, no? (blanca backing into the shop, Nahuel's pick 12-14; the showroom clip w155326 flickers)
             ('155446', 10.66, 11.96, [T(1.30)]),                                 # es ano 2013
             ('155514', 0.32, 4.96, [T(4.64)]),                                   # ya se que me van a decir que tienen los km bajados...
             ('155514', 5.24, 10.44, [T(5.20)]),                                  # hagamos una cosa, veni con tu mecanico... te la llevas gratis. Dale.
@@ -72,7 +72,7 @@ VIDEOS = {
             ('155210', 8.70, 11.26, [T(2.56)]),                                  # la verdad que es para aprovechar, no hay que hacerle nada
             ('155210', 11.50, 12.30, [T(0.80)]),                                 # nada de nada
             ('155446', 1.10, 6.46, [T(5.36)]),                                   # en el caso de esta Q3, tiene 95.000 km, todos los servicios oficiales y unico dueno
-            ('155446', 7.06, 10.52, [B('w155326', 0.0, 3.46, 1.0)]),              # algo raro encontrar...
+            ('155446', 7.06, 10.52, [B('155632', 0.2, 3.46, 1.0)]),               # algo raro encontrar... (blanca backing into the shop, as in the feed)
             ('155446', 10.66, 11.96, [T(1.30)]),                                 # es ano 2013
         ],
         cards=lambda st, tot: [('Blanco Crema', 'Cuero y Alcántara · Techo de vidrio', icon_car, st[2] + 0.1, st[7] - 0.15),
@@ -90,7 +90,7 @@ VIDEOS = {
             ('154602', 11.94, 15.30, [T(1.24), B('153600', 0.3, 1.0), T(1.12)]),  # blanco cremita, es | caja manual con | un monton de opcionales
             ('154602', 16.06, 19.86, [B('153620', 1.2, 0.74), B('153702', 2.1, 1.10), B('153424', 0.3, 1.96)]),  # Alcantara | doble techo de vidrio | full LED, bixenon
             ('154602', 20.26, 22.40, [T(1.00), B('155312', 0.3, 1.14)]),         # y esta que tiene | caja automatica
-            ('154602', 22.80, 25.24, [B('w155326', 1.6, 1.20, 1.0), T(1.24)]),     # es la blanca tiza y | tiene el equipamiento estandar (155632 shows the driver's hand)
+            ('154602', 22.80, 25.24, [B('155632', 2.45, 1.20, 1.0), T(1.24)]),     # es la blanca tiza y | tiene el equipamiento estandar (blanca backing in, Nahuel's pick 12-14)
             ('154602', 25.50, 28.80, [T(3.30)]),                                 # super equipadas las dos de fabrica, o sea, son autos que no vienen base
         ],
         cards=lambda st, tot: [(*ADDR, icon_pin, st[9] + 0.1, tot - 0.05)],
