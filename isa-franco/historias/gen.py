@@ -240,7 +240,7 @@ EF='ex_far.jpg'; EF2='ex_far2.jpg'; ES='ex_shop.jpg'; ES2='ex_shop2.jpg'; CP='cy
 EX=('stock','KELLER EXOTIC','150'); CY=('stock','KELLER CYGNUS','150')
 FS='fac_sky.jpg'; FC='fac_close.jpg'; FST='fac_store.jpg'; FSG='fac_sign.jpg'; SA='sal_a.jpg'; SB='sal_b.jpg'; SC='sal_c.jpg'; RA='row_a.jpg'; RB='row_b.jpg'; RC='row_c.jpg'; RD='row_d.jpg'
 S = {
- '01-buen-inicio-de-semana': story('sal_e.jpg', y=200, small='BUEN INICIO DE', big='SEMANA', line='Estamos atendiendo de lunes a viernes', ss=80, hs=190, dots=0, by='top', bottom=[('clock','De 9 a 19 hs')]),
+ '01-buen-inicio-de-semana': story('sal_e.jpg', y=200, small='BUEN INICIO DE', big='SEMANA', line='Estamos atendiendo', ss=80, hs=190, by='top', bottom=[('clock','De 9 a 19 hs')]),
  '02-buen-martes':  story(SA, y=200, small='BUEN', big='MARTES', line='Si buscás una moto este es tu lugar', ss=80, hs=170, dots=1, by=1560, bottom=[('addr',)]),
  '03-feliz-miercoles': story(RA, y=200, small='FELIZ', big='MIÉRCOLES', line='Mitad de semana ideal para venir', ss=76, hs=150, dots=2),
  '04-buen-jueves':  story(FST, y=200, small='BUEN', big='JUEVES', line='Te esperamos hasta las 19 hs', ss=80, hs=170, dots=3, by=1560, bottom=[('addr',)]),
