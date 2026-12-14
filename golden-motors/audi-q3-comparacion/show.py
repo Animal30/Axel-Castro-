@@ -39,13 +39,17 @@ CARS = {
     'blanca': dict(
         mus=('yahyah.wav', 11.186), gain=-3.2, sub='BLANCO TIZA', title_y=322, title_in=0.8, end_delay=0.4,
         cover=('w155326', 4.45, 'BLANCO TIZA · AUTOMÁTICA', 322),
+        cover_clean=[(470, 755, 900, 960), (560, 580, 790, 740)],                  # flicker dashes on the hood and windshield (see dedot)
         cuts=[0, 4.0] + [round(4.0 + BAR * k, 3) for k in (1, 2, 3, 4, 5, 7, 8, 9, 11, 13)],
+        # 2026-12-14 Nahuel: the showroom tube lights flicker, and with rolling shutter their reflections on the hood and windshield
+        # turn into dashed white lines. w160014 (0-1.9 s) and w155336 show them clearly, so they are out; the orbit starts at 1.25 s,
+        # after its dashed S on the hood. The drop is now the blanca backing into the shop (his pick, also used in the talking videos).
         shots=[
-            ('w155552', 0.9, 4.0, None, None, ''),                                      # orbit from the 3/4 front along the side (opener title under the lamp)
-            ('w160014', 0.0, BAR, None, 'flash', ''),                                   # DROP: LED headlight -> fender
-            ('w155336', 1.4, BAR, None, 'punch', ''),                                   # grille -> 3/4 front, LEDs on
+            ('w155552', 1.25, 4.0, None, None, ''),                                     # orbit from the 3/4 front along the side (opener title under the lamp)
+            ('155632', 0.4, BAR, None, 'flash', ''),                                    # DROP: the blanca backing into the shop, front on (2026-12-10, daylight)
             ('w155610', 0.0, 1.4, None, 'punch', ''),                                   # wheel (slow motion)
             ('w155630', 0.0, BAR, None, 'punch', ''),                                   # mirror -> door handle
+            ('w155742', 0.0, BAR, None, 'punch', DARK),                                 # door panel, window switches lit red -> open door
             ('w155800', 0.0, 1.6, ['95.000 KM', 'ÚNICO DUEÑO'], 'flash', DARK),         # steering wheel and dials (Renzo)
             ('155312', 0.2, 3.0, ['CAJA AUTOMÁTICA', 'S TRONIC'], 'punch', ''),         # selector (2026-12-10, daylight)
             ('w155852', 0.0, BAR, None, 'punch', DARK),                                 # screen -> selector
@@ -139,11 +143,25 @@ def render():
         enc.stdin.write(out.tobytes())
     enc.stdin.close(); enc.wait(); dec.stdout.close(); dec.kill(); dec.wait(); print('total', round(n / FPS, 2))
 
+def dedot(img, boxes, thr=12, k=15):
+    """Replace small bright specks inside the boxes with the local median, away from real edges: the dashed lines that a
+    flickering tube light leaves in a reflection (rolling shutter). Used on a still (the cover), where it can be checked by eye."""
+    med = cv2.medianBlur(img, k)
+    L = cv2.cvtColor(img, cv2.COLOR_RGB2GRAY).astype(np.float32); M = cv2.cvtColor(med, cv2.COLOR_RGB2GRAY).astype(np.float32)
+    g = cv2.magnitude(cv2.Sobel(M, cv2.CV_32F, 1, 0, ksize=3), cv2.Sobel(M, cv2.CV_32F, 0, 1, ksize=3))
+    m = np.zeros(L.shape, np.float32)
+    for x0, y0, x1, y1 in boxes:
+        m[y0:y1, x0:x1] = np.maximum(m[y0:y1, x0:x1], (((L - M)[y0:y1, x0:x1] > thr) & (g[y0:y1, x0:x1] < 60)).astype(np.float32))
+    m = cv2.GaussianBlur(cv2.dilate(m, np.ones((3, 3), np.uint8)), (0, 0), 1.0)[..., None]
+    return (img * (1 - m) + med * m).astype(np.uint8)
+
 def cover():
     c, t, sub, y = CFG['cover']; t = float(os.environ.get('CT', t)); y = int(os.environ.get('CY', y))
     raw = subprocess.check_output(['ffmpeg', '-loglevel', 'error', '-ss', str(t), '-i', src(c), '-frames:v', '1',
                                    '-vf', f'scale={W}:{H}:flags=lanczos,{GRADE}', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'])
-    img = Image.frombytes('RGB', (W, H), raw).convert('RGBA')
+    a = np.frombuffer(raw, np.uint8).reshape(H, W, 3)
+    if CFG.get('cover_clean'): a = dedot(a, CFG['cover_clean'])
+    img = Image.fromarray(a).convert('RGBA')
     lay, bot = hook_title(sub, 'AUDI Q3', None, y=y, big_size=int(os.environ.get('CS', 175)), top_size=46)   # compact: the car starts right under it
     img.alpha_composite(lay); os.makedirs(OUT, exist_ok=True); img.convert('RGB').save(f'{OUT}/portada-showcase.png'); print('cover text bottom', bot)
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-loop', '1', '-i', f'{OUT}/portada-showcase.png', '-f', 'lavfi', '-i', 'anullsrc=r=48000:cl=stereo',
