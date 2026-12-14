@@ -243,6 +243,10 @@ NV = '1oCj2S_ca4a631b-dc54-4f3b-b098-9316965c877b.jpg'; NV2 = '1oCj2S_01b9c05a-a
 AM = 'amarok_IMG_3579.jpg'; AM3 = 'amarok_IMG_3586.jpg'
 C4 = '11530q_d2bda94c-a8cd-468c-bb4c-7cafa0bc9bd2.jpg'; C4b = '11530q_7813dbe2-58e4-470c-8562-e5dc1cb88405.jpg'
 CO = 'ck16_6.jpg'; SV = 'saveir_IMG_3567.jpg'
+# tanda 2 (14/12): saludos de la semana con el horario de lunes a viernes 9 a 18 hs
+NV3 = '1oCj2S_7025d7c2-a139-4a83-91d8-75dad56a4440.jpg'; NV4 = '1oCj2S_f4cf29fd-253e-4e8d-b278-8ecd97b2bbae.jpg'
+C4c = '11530q_100d2f30-4a47-44ed-b5b2-6bb3c5c81edd.jpg'; AM4 = 'amarok_IMG_3584.jpg'; TB3 = 'trailb_3fb01a64-8d31-43fd-be5d-6ec7f706e11d.jpg'
+HOR = ('clock', 'Lunes a viernes de 9 a 18 hs')
 
 S = {
  '01-buen-lunes':      story(R, y=570, small='BUEN', big='LUNES', line='Arrancamos la semana con todo', hs=175, ss=78, ls=56,
@@ -251,7 +255,7 @@ S = {
                              bottom=[('stock', 'CHEVROLET TRAILBLAZER', '2022'), ('addr',)]),
  '03-feliz-miercoles': story(HX, y=245, small='FELIZ', big='MIÉRCOLES', line='Mitad de semana, ideal para venir', dots=2,
                              by=1590, bottom=[('stock', 'TOYOTA HILUX', '')]),
- '04-buen-jueves':     story(NV, y=385, small='BUEN', big='JUEVES', line='Hoy te esperamos hasta las 19 hs', dots=3,
+ '04-buen-jueves':     story(NV, y=385, small='BUEN', big='JUEVES', line='Hoy te esperamos hasta las 18 hs', dots=3,
                              bottom=[('stock', 'VOLKSWAGEN NIVUS', '2020'), ('addr',)]),
  '05-buen-viernes':    story(AM, y=245, small='BUEN', big='VIERNES', line='Cerrá la semana con el auto que querés', dots=4,
                              by=1590, bottom=[('stock', 'VOLKSWAGEN AMAROK', '2016')]),
@@ -260,7 +264,7 @@ S = {
  '07-buen-dia':        story(CO, y=300, small='¡BUEN', big='DÍA!', line='Ya estamos abiertos para vos', hs=200,
                              by=1450, bottom=[('stock', 'TOYOTA COROLLA', 'XEi 2016'), ('addr',)]),
  '08-te-esperamos':    story(AM3, y=230, small='VENÍ A VERNOS', big='TE ESPERAMOS', hs=180, ss=76,
-                             by=1440, bottom=[('clock', 'Lunes a viernes 9.30 a 13.30 y 15 a 19 hs'), ('clock', 'Sábados 9.30 a 13 hs'), ('addr',)]),
+                             by=1440, bottom=[('clock', 'Lunes a viernes de 9 a 18 hs'), ('clock', 'Sábados 9.30 a 13 hs'), ('addr',)]),
  '09-tu-usado':        story(SV, y=250, small='¿TENÉS UN', big='USADO?', line='Te lo cotizamos sin compromiso', ss=84,
                              by=1560, bottom=[('pin', 'Traelo a Octavio Pinto 2585')]),
  '10-consignacion':    story(NV2, y=205, small='VENDÉ TU AUTO', big='SIN VUELTAS', ss=68, hs=150,
@@ -270,7 +274,17 @@ S = {
                              zone='acá va la PREGUNTA de IG', zone_y=1470, zone_h=230),
  '13-del-1-al-10':     story(R5, y=565, small='DEL 1 AL 10', big='¿CUÁNTO LE PONÉS?', line='Ford Ranger Black 2026 · en stock', ss=74, hs=140, ls=54,
                              zone='acá va el SLIDER de IG', zone_y=1490, zone_h=200),
- '14-buen-finde':      story(C4b, y=225, small='¡BUEN', big='FINDE!', line='El lunes te esperamos desde las 9.30', hs=165, ss=78, ls=56),
+ '15-buen-inicio-de-semana': story(NV3, y=280, small='BUEN INICIO DE', big='SEMANA', line='Te esperamos de 9 a 18 hs', dots=0,
+                             ss=80, hs=200, by=1530, bottom=[('addr',)]),
+ '16-buen-martes-2':   story(C4c, y=280, small='BUEN', big='MARTES', line='Vení a conocer tu próximo auto', dots=1,
+                             by=1460, bottom=[HOR, ('addr',)]),
+ '17-lindo-miercoles': story(AM4, y=250, small='LINDO', big='MIÉRCOLES', line='Para cortar la semana y visitarnos', dots=2,
+                             by=1460, bottom=[HOR, ('addr',)]),
+ '18-buen-jueves-2':   story(TB3, y=250, small='BUEN', big='JUEVES', line='Hoy te esperamos de 9 a 18 hs', dots=3, hs=200,
+                             by=1500, bottom=[('addr',)]),
+ '19-feliz-viernes':   story(NV4, y=280, small='FELIZ', big='VIERNES', line='Cerrá la semana con el auto que querés', dots=4,
+                             by=1460, bottom=[HOR, ('addr',)]),
+ '14-buen-finde':      story(C4b, y=225, small='¡BUEN', big='FINDE!', line='El lunes te esperamos desde las 9 hs', hs=165, ss=78, ls=56),
 }
 
 os.makedirs(OUT, exist_ok=True)
