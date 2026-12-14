@@ -1,0 +1,11 @@
+# renders, intermediate pieces and voice/music mixes (the finished videos live in /mnt/project-files/golden-motors/)
+*.mp4
+*.wav
+*.png
+*.jpg
+gen/
+p/
+ps/
+# links to this session's local footage and music (not part of the repo)
+/raw
+/mus

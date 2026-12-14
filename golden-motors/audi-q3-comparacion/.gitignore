@@ -1,0 +1,13 @@
+# renders, intermediate pieces and logs (the finished videos live in /mnt/project-files/golden-motors/audi-q3-comparacion/)
+*.mp4
+*.wav
+*.png
+*.jpg
+log_*.txt
+gen_*/
+out/
+# links to this session's local footage, transcripts and music (not part of the repo)
+/raw
+/rawb
+/aud
+/mus
