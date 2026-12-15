@@ -17,7 +17,7 @@ RUNS=[('11',6.3,8.3,True,None),
       ('vo',8.35,12.05,False,('11',3.5,0.85)),
       ('vo',12.48,14.75,False,('05',0.3,0.85)),
       ('vo',14.75,16.10,False,('01',0.5,0.85)),
-      ('vo',16.10,18.10,False,('06',3.6,0.85)),
+      ('vo',16.10,18.10,False,('06',3.0,0.85)),
       ('vo',18.68,20.15,False,('07',2.4,0.85)),
       ('vo',20.15,22.75,False,('04',0.0,0.85)),
       ('vo',22.92,26.35,False,('02',0.3,0.85)),
@@ -83,6 +83,6 @@ def build(out):
             txt=' '.join((f"{{\\c&H463BFB&}}{x[0].upper()}{{\\c&HFFFFFF&}}" if j==i else x[0].upper()) for j,x in enumerate(g))
             ev+=f"Dialogue: 0,{ts(w[1])},{ts(en)},S,,0,0,0,,{txt}\n"
     open(f'{tmp}/s.ass','w').write(hdr+ev)
-    sh(f'ffmpeg -v error -y -i {tmp}/vid.mp4 -i {tmp}/mix.m4a -vf "ass={tmp}/s.ass" -map 0:v -map 1:a -c:v libx264 -crf 19 -preset slow -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -c:a copy -shortest -movflags +faststart {out}')
+    sh(f'ffmpeg -v error -y -i {tmp}/vid.mp4 -i {tmp}/mix.m4a -vf "ass={tmp}/s.ass" -map 0:v -map 1:a -c:v libx264 -crf 20 -preset slow -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -c:a copy -shortest -movflags +faststart {out}')
     print(out,round(total,1),'s'); print(' | '.join(' '.join(x[0] for x in g) for g in groups))
 build(sys.argv[1])

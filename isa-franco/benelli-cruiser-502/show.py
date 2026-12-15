@@ -6,7 +6,7 @@ sp=importlib.util.spec_from_file_location('ex8','/home/user/ex/build/ex8.py'); m
 B='/home/user/bn'; tmp=B+'/sc'; os.makedirs(tmp,exist_ok=True); m.tmp=tmp
 m.src=lambda k: f'{B}/c{k}.mp4'
 BEAT=0.5; SONG='/home/user/ex/build/vento.wav'
-SH=[('01',0.5,3),('02',0.3,3),('04',0.0,3),('06',3.6,3),('07',0.0,2),('14v',0.8,2),('08',0.0,2),('03',3.2,3),('02',4.0,2),('03',0.0,2)]
+SH=[('01',0.5,3),('02',0.3,3),('04',0.0,3),('06',3.4,3),('07',0.0,2),('14v',0.8,2),('08',0.0,2),('03',3.2,3),('02',4.0,2),('03',0.0,2)]
 COVER=0.5; END=2.4
 parts=[]
 for i,(k,ss,nb) in enumerate(SH):
