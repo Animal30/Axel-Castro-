@@ -1,7 +1,7 @@
 # Maison Enterprises · Copy nuevo de la web (borrador para aprobar)
 
 Va en el mismo orden que la página. Cada bloque tiene el texto en inglés y en español.
-Lo que está marcado con **[FALTA: …]** es un dato que necesito de vos antes de publicar.
+Pendiente: el nombre del cliente de "Busy Professionals" (caso 2).
 
 ---
 
@@ -18,10 +18,10 @@ Lo que está marcado con **[FALTA: …]** es un dato que necesito de vos antes d
 ## 1. Hero (lo primero que se ve)
 
 **Etiqueta**
-- EN: Client acquisition systems · U.S. & Canada
-- ES: Sistemas de captación de clientes · EE. UU. y Canadá
+- EN: Client acquisition systems · U.S. · Canada · Dubai
+- ES: Sistemas de captación de clientes · EE. UU. · Canadá · Dubái
 
-**Título** (te propongo la A)
+**Título** (elegida: A)
 - **A** · EN: Attention without structure is wasted. We build the structure.
   ES: La atención sin estructura se desperdicia. Nosotros construimos la estructura.
   *Por qué: es tu frase de siempre, pero ahora termina diciendo qué hacés vos.*
@@ -32,25 +32,25 @@ Lo que está marcado con **[FALTA: …]** es un dato que necesito de vos antes d
   ES: Del primer anuncio a la llamada agendada: un equipo, un sistema.
 
 **Subtítulo**
-- EN: Content, Meta Ads, website, AI receptionist, CRM and custom apps, built by one team of 9 and connected end to end. Someone sees your ad on Monday and is on your calendar by Wednesday.
-- ES: Contenido, Meta Ads, web, recepcionista IA, CRM y aplicaciones a medida, hechos por un mismo equipo de 9 personas y conectados de punta a punta. Alguien ve tu anuncio el lunes y el miércoles ya está en tu agenda.
+- EN: Content, Meta Ads, website, AI receptionist, CRM and custom apps, built by one team of 9 and connected end to end. So the person who sees your ad ends up on your calendar.
+- ES: Contenido, Meta Ads, web, recepcionista IA, CRM y aplicaciones a medida, hechos por un mismo equipo de 9 personas y conectados de punta a punta. Así, la persona que ve tu anuncio termina en tu agenda.
 
 **Botones**
 - Principal · EN: Book a strategy call · ES: Agenda una llamada de estrategia
 - Secundario · EN: See client results · ES: Ver resultados de clientes
 
 **Franja de pruebas debajo de los botones** (con números que cuentan hacia arriba)
-- EN: **1,200+** leads and conversations generated · **4** countries · **9** specialists, one team
-- ES: **+1.200** leads y conversaciones generados · **4** países · **9** especialistas, un solo equipo
+- EN: **1,200+** leads and conversations generated · **9** specialists, one team · **U.S. · Canada · Dubai**
+- ES: **+1.200** leads y conversaciones generados · **9** especialistas, un solo equipo · **EE. UU. · Canadá · Dubái**
 
-*Sale de 646 leads de formulario más 590 conversaciones de WhatsApp en las capturas. Los países son EE. UU., Canadá, Emiratos y Argentina, según los testimonios.*
+*Sale de 646 leads de formulario más 590 conversaciones de WhatsApp en las capturas.*
 
 ---
 
 ## 2. Franja que se mueve (ticker)
 
-- EN: META ADS · PREMIUM WEBSITES · GOHIGHLEVEL CRM · CONTENT · AI RECEPTIONIST · CUSTOM APPS · U.S. · CANADA · UAE · ARGENTINA
-- ES: META ADS · WEBS PREMIUM · CRM GOHIGHLEVEL · CONTENIDO · RECEPCIONISTA IA · APPS A MEDIDA · EE. UU. · CANADÁ · EMIRATOS · ARGENTINA
+- EN: META ADS · PREMIUM WEBSITES · GOHIGHLEVEL CRM · CONTENT · AI RECEPTIONIST · CUSTOM APPS · U.S. · CANADA · DUBAI
+- ES: META ADS · WEBS PREMIUM · CRM GOHIGHLEVEL · CONTENIDO · RECEPCIONISTA IA · APPS A MEDIDA · EE. UU. · CANADÁ · DUBÁI
 
 *Saqué "Entrega en 48 horas" (le baja el precio a lo premium) y "Sistemas que convierten" (lo puede decir cualquier agencia).*
 
@@ -125,7 +125,7 @@ Lo que está marcado con **[FALTA: …]** es un dato que necesito de vos antes d
 - EN: Fitness studio. 8-week challenge and training campaigns, around $10 per lead across $4,357 in ad spend. One campaign alone brought in 275.
 - ES: Estudio de fitness. Campañas de desafío de 8 semanas y de entrenamiento, unos USD 10 por lead sobre USD 4.357 invertidos. Una sola campaña trajo 275.
 
-**Caso 2 · [FALTA: nombre del cliente de "Busy Professionals"] · Coach**
+**Caso 2 · Online Fitness Coach / Coach de fitness online · EE. UU.** (falta el nombre del cliente)
 - Número grande: **$3.51 / USD 3,51 por lead** (la mejor campaña)
 - EN: Five campaigns aimed at busy professionals: 165 leads at an average of $5.09.
 - ES: Cinco campañas dirigidas a profesionales ocupados: 165 leads a un promedio de USD 5,09.
@@ -153,8 +153,8 @@ Lo que está marcado con **[FALTA: …]** es un dato que necesito de vos antes d
 - ES: En sus palabras.
 
 **Intro (nueva)**
-- EN: Coaches, studios, realtors, fighters and dealerships in the U.S., Canada, Dubai and Argentina.
-- ES: Coaches, estudios, inmobiliarias, peleadores y concesionarias en EE. UU., Canadá, Dubái y Argentina.
+- EN: Coaches, studios, realtors, fighters and dealerships, from Nashville to Dubai.
+- ES: Coaches, estudios, inmobiliarias, peleadores y concesionarias, de Nashville a Dubái.
 
 *En el diseño: arriba, el video de Patrick y 2 testimonios destacados. Debajo, una franja con las fotos de perfil de todos los clientes; al tocar una se abre su captura de Instagram.*
 
@@ -188,8 +188,8 @@ Lo que está marcado con **[FALTA: …]** es un dato que necesito de vos antes d
 - EN: Book your strategy call · ES: Agenda tu llamada de estrategia
 
 **Debajo del botón**
-- EN: [FALTA: 20 o 30] minutes on Zoom. You leave with a clear plan, whether we work together or not.
-- ES: [FALTA: 20 o 30] minutos por Zoom. Te vas con un plan claro, trabajemos juntos o no.
+- EN: 30 minutes on Zoom. You leave with a clear plan, whether we work together or not.
+- ES: 30 minutos por Zoom. Te vas con un plan claro, trabajemos juntos o no.
 
 ---
 
@@ -200,8 +200,8 @@ Lo que está marcado con **[FALTA: …]** es un dato que necesito de vos antes d
 - ES: El camino completo desde que alguien no te conoce hasta que agenda: contenido, Meta Ads, web, recepcionista IA, automatizaciones en GoHighLevel y, si hace falta, aplicaciones a medida. Puedes empezar con una parte, pero la diseñamos para que se conecte con las demás.
 
 **How fast will I see results? / ¿En cuánto tiempo veo resultados?**
-- EN: Ads usually bring the first leads in the first week. The full system takes [FALTA: plazo real] to build and tune.
-- ES: Los anuncios suelen traer los primeros leads en la primera semana. El sistema completo lleva [FALTA: plazo real] armarlo y ajustarlo.
+- EN: Ads usually bring the first leads in the first week. The rest of the system is built in phases, and you see the numbers in a weekly report from day one.
+- ES: Los anuncios suelen traer los primeros leads en la primera semana. El resto del sistema se arma por etapas, y ves los números en un reporte semanal desde el primer día.
 
 **How does it work? / ¿Cómo es el proceso?**
 - EN: 1. A strategy call to see where you lose clients today. 2. We audit your ads, site and follow-up. 3. We build and launch. 4. Weekly reports with the numbers that matter: leads, cost per lead and booked calls.
@@ -212,8 +212,8 @@ Lo que está marcado con **[FALTA: …]** es un dato que necesito de vos antes d
 - ES: Depende de cuántas partes del sistema necesites. En la llamada te damos un presupuesto claro, sin presión para decidir ese mismo día.
 
 **Where are your clients? / ¿Dónde están sus clientes?**
-- EN: Mostly in the U.S. and Canada, plus clients in the UAE and Argentina. We work on North American business hours.
-- ES: La mayoría en EE. UU. y Canadá, y también en Emiratos y Argentina. Trabajamos en horario comercial de Norteamérica.
+- EN: In the U.S., Canada and Dubai.
+- ES: En EE. UU., Canadá y Dubái.
 
 **How do I start? / ¿Cómo empiezo?**
 - EN: Book a call. If we're a fit, you get a plan and a quote. If we're not, we'll tell you what we'd fix first.
@@ -224,8 +224,8 @@ Lo que está marcado con **[FALTA: …]** es un dato que necesito de vos antes d
 ## 10. Footer y SEO
 
 **Footer**
-- EN: Client acquisition systems for coaches, realtors and service businesses in the U.S. and Canada.
-- ES: Sistemas de captación de clientes para coaches, inmobiliarias y negocios de servicios en EE. UU. y Canadá.
+- EN: Client acquisition systems for coaches, realtors and service businesses in the U.S., Canada and Dubai.
+- ES: Sistemas de captación de clientes para coaches, inmobiliarias y negocios de servicios en EE. UU., Canadá y Dubái.
 
 **Título SEO**
 - EN: Maison Enterprises · Client Acquisition Systems for Service Businesses
