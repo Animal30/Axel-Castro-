@@ -1,12 +1,16 @@
 # Terms and Conditions
 
-Effective date: December 9, 2026 · Last updated: December 9, 2026
+Effective date: December 9, 2026 · Last updated: December 15, 2026
 
-These Terms and Conditions ("Terms") apply to your use of durelllorenzzumba.com and to the Zumba classes, private lessons, personal training sessions and plans offered by Durell Lorenz in Tampa, Florida ("Durell Lorenz," "we," "us" or "our"). By using the website, booking or taking part in a class or session, you agree to these Terms. If you do not agree, please do not use the website or book a class.
+These Terms and Conditions ("Terms") apply to your use of durelllorenzzumba.com and to the personal training sessions, online coaching programs, Zumba classes and other services offered by Durell Lorenz in Tampa, Florida ("Durell Lorenz," "we," "us" or "our"). By using the website, booking or taking part in a class or session, you agree to these Terms. If you do not agree, please do not use the website or book a class.
 
 ## 1. Our services
 
-We offer in-person group Zumba classes, low-impact and strength classes, private and small-group lessons, and dance plus personal training plans in the Tampa, Florida area. Class types, schedules, locations and rates are shared on Instagram and by WhatsApp message and may change from time to time.
+We offer in-person personal training in the Tampa, Florida area, online coaching (customized workout programs and check-ins delivered remotely), and Zumba and group fitness classes. Some group classes are taught at partner gyms (such as EōS Fitness and Crunch Fitness); for those classes, the gym's own membership terms, rules and waivers also apply, and payment is handled by the gym. Services, schedules, locations and rates are shared on Instagram and by WhatsApp message and may change from time to time.
+
+## 1A. Online coaching
+
+Online coaching programs are general fitness guidance designed from the information you give us. You are responsible for performing exercises safely, using appropriate equipment and space, and telling us about any injury, pain or medical condition. Results depend on many factors, including consistency, sleep, nutrition and health, and are not guaranteed. Programs, videos and documents we send you are for your personal use only and may not be shared or resold.
 
 ## 2. Bookings
 
@@ -14,7 +18,7 @@ You can book by messaging us on WhatsApp or Instagram. A spot is confirmed only 
 
 ## 3. Payments, passes and plans
 
-- Current rates for drop-in classes, class packs, monthly options and private sessions are shared by message before you book.
+- Current rates for personal training packages, online coaching, classes and private sessions are shared by message or during your free assessment, before you book.
 - Payment is due before the class or session unless we agree otherwise.
 - Class packs and passes are personal and non-transferable unless we agree otherwise, and may have an expiration date that we tell you at purchase.
 - Monthly plans renew only if you agree to it, and you can cancel before the next billing period.

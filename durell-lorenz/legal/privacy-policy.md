@@ -1,24 +1,24 @@
 # Privacy Policy
 
-Effective date: December 9, 2026 · Last updated: December 9, 2026
+Effective date: December 9, 2026 · Last updated: December 15, 2026
 
 ## The short version
 
-- We collect only the information we need to answer your questions, book your classes and run our ads.
+- We collect only the information we need to answer your questions, book your sessions and classes, deliver your coaching and run our ads.
 - We never sell your personal information.
-- Health information you share with us (like injuries or conditions) is kept private and used only to keep you safe in class.
+- Health information you share with us (like injuries or conditions) is kept private and used only to keep you safe and design your training.
 - You can ask us at any time to see, correct or delete your information (see Section 9).
 
 ## 1. Who we are
 
-This Privacy Policy explains how Durell Lorenz, a Zumba instructor and personal trainer based in Tampa, Florida ("Durell Lorenz," "we," "us" or "our"), collects, uses and protects personal information when you visit durelllorenzzumba.com, message us on WhatsApp or Instagram, interact with our Facebook or Instagram pages and ads, or take one of our classes or training sessions (together, the "Services").
+This Privacy Policy explains how Durell Lorenz, a personal trainer, online coach and Zumba instructor based in Tampa, Florida ("Durell Lorenz," "we," "us" or "our"), collects, uses and protects personal information when you visit durelllorenzzumba.com, message us on WhatsApp or Instagram, interact with our Facebook or Instagram pages and ads, or take part in our training sessions, online coaching or classes (together, the "Services").
 
 ## 2. Information we collect
 
 **Information you give us**
 
 - **Contact details:** your name, phone number, email address and Instagram or Facebook username.
-- **Booking details:** the class or session you are interested in, your preferred days and times, group size and anything else you tell us in a message or form.
+- **Booking details:** the class or session you are interested in, your fitness goals, preferred days and times and anything else you tell us in a message or form.
 - **Health and fitness information (only if you choose to share it):** injuries, limitations, conditions or goals you tell us about so we can suggest modifications and keep you safe.
 - **Payment information:** if you pay for a class, pass or plan, payment is handled by the payment app or provider you use (for example Zelle, Cash App, Venmo, PayPal or a card processor). We receive confirmation of payment but we do not see or store your full card number.
 - **Communications:** messages you send us by WhatsApp, Instagram, Facebook, text or email.
@@ -37,8 +37,8 @@ This Privacy Policy explains how Durell Lorenz, a Zumba instructor and personal 
 We use your information to:
 
 - Answer your questions and send you the class schedule, location and rates.
-- Book and manage your classes, private lessons and training plans.
-- Adapt exercises to your level and keep you safe in class.
+- Book and manage your training sessions, online coaching programs and classes, including check-ins and progress updates you send us.
+- Adapt exercises and programs to your level and keep you safe.
 - Process payments and keep basic records.
 - Send you class updates, reminders and offers, if you have agreed to receive them (you can opt out at any time).
 - Measure and improve our website, content and ads, and show our ads to people who may be interested.
@@ -102,7 +102,7 @@ We may update this Privacy Policy from time to time. When we do, we will change 
 
 ## 15. Contact us
 
-Durell Lorenz · Zumba instructor and personal trainer · Tampa, Florida
+Durell Lorenz · Personal trainer, online coach and Zumba instructor · Tampa, Florida
 
 - WhatsApp: +1 (845) 699-6532
 - Instagram: @perfectpersonaa
