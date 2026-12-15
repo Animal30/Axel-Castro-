@@ -72,10 +72,10 @@ pages.append(page(intro, "01 / 04", "BEFORE YOU START"))
 
 # ---------- Post 1 ----------
 pages.append(page(post(1, "Meet Durell", "Who you are, what you believe and who you help", "45-60 SEC",
-    ["If you've taken my Zumba class, you know the energy. Here's what you don't know about me.",
+    ["I'm Durell, a personal trainer here in Tampa. If we haven't met yet, here's what you should know about me.",
      "The secret to getting ahead is getting started. Let me tell you what that means to me.",
      "Three things you should know about me before you ever train with me."],
-    ["<b>Introduce yourself:</b> personal trainer, group fitness and Zumba instructor here in Tampa.",
+    ["<b>Introduce yourself:</b> personal trainer here in Tampa, helping people get stronger in person and online. Mention that you also teach Zumba and group fitness, and that you bring that same energy to every session.",
      "<b>Tell your real start:</b> one honest moment from your story. When fitness changed something for you, or when you decided to start. Two or three sentences. This is the part people remember.",
      "<b>Share what you believe:</b> the secret to getting ahead is getting started. Starting is the hardest part, and you're there for that first step and every step after.",
      "<b>Say what you help people with:</b> strength, endurance, real body transformation, accountability and confidence.",
