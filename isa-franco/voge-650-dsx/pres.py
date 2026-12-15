@@ -1,6 +1,8 @@
 # Voge 650 DSX - presentacion (Nahuel 15-12 17:46): sin silencios, b-roll segun lo que dice, transiciones whip entre b-rolls,
 # subtitulos Barlow con la palabra activa en rojo debajo del menton, portada con el titulo arriba de su cabeza, Masego bajita de fondo,
-# logo color de Isa Franco al final. Fuente: Drive 1W1orWFMpnE79e6x91IjCyuXw70naBOnd (m01-m12 b-roll, m13-m16 Nahuel hablando).
+# logo color de Isa Franco al final.
+# v2 (Nahuel 15-12 19:17): arranca hablando apenas termina la portada (sin la subida de camara muda), musica 2 dB mas baja,
+# portada nueva = su captura (m16 cuadro 8), con zoom 1.28 anclado arriba para que VOGE 650 DSX entre arriba de su cabeza. Fuente: Drive 1W1orWFMpnE79e6x91IjCyuXw70naBOnd (m01-m12 b-roll, m13-m16 Nahuel hablando).
 import json, re, os, sys
 sys.path.insert(0, '/home/user/vg')
 import vg
@@ -8,8 +10,7 @@ from vg import sh, FPS
 B = '/home/user/vg'; tmp = B + '/tp'; os.makedirs(tmp, exist_ok=True); os.makedirs(B + '/out', exist_ok=True)
 COVER = 0.5; END = 2.4
 # (clip de audio, a0, a1, modo, video)  modo: 'v' voz, 's' sin voz (solo musica); video: None = imagen propia del clip, (clip, t, vel) = b-roll
-SEG = [('m13', 0.45, 1.00, 's', None),                  # la camara sube desde el frente de la moto hasta Nahuel
-       ('m13', 1.00, 5.15, 'v', None),                  # gancho: si estas buscando una moto para salir de la rutina...
+SEG = [('m13', 1.00, 5.15, 'v', None),                  # gancho: si estas buscando una moto para salir de la rutina...
        ('m14', 0.55, 4.12, 'v', None),                  # esta es una Voge 650 DSX, una trail pensada
        ('m14', 4.12, 5.44, 'v', ('m03', 0.80, 1.0, 'crop=1728:3072:216:768,')),  # para quienes buscan comodidad -> asiento (recorte abajo: sin la calle con gente)
        ('m14', 5.44, 6.06, 'v', ('m02', 5.45, 1.0, 'crop=1728:3072:400:384,')),  # versatilidad y -> lateral con parrillas (recorte: sin el hombre sentado en la vidriera)
@@ -22,7 +23,7 @@ SEG = [('m13', 0.45, 1.00, 's', None),                  # la camara sube desde e
        ('m15', 11.18, 14.02, 'v', None),                # el punto bueno de esta moto es que tiene una configuracion especial
        ('m15', 14.28, 16.30, 'v', ('m11', 1.80, 0.75)), # para disfrutar de caminos que no sean de asfalto -> cubierta de tacos desde abajo
        ('m16', 0.48, 7.25, 'v', None)]                  # modelo 2024, 4.500 km, consultame
-WHIP = {(3, 4): 'whip-left', (4, 5): 'whip-left', (7, 8): 'whip-left', (8, 9): 'whip-left', (9, 10): 'whip-left'}
+WHIP = {(2, 3): 'whip-left', (3, 4): 'whip-left', (6, 7): 'whip-left', (7, 8): 'whip-left', (8, 9): 'whip-left'}
 NT = 8
 nf = vg.frames_from_times([COVER] + [a1 - a0 for _, a0, a1, _, _ in SEG] + [END])
 segn = nf[1:-1]
@@ -60,8 +61,8 @@ def build(out):
     sh(f'ffmpeg -v error -y -f concat -safe 0 -i {tmp}/a.txt -c copy {tmp}/voice_raw.wav')
     sh(f'ffmpeg -v error -y -i {tmp}/voice_raw.wav -af "loudnorm=I=-14:TP=-1.5:LRA=9,adelay={int(round(COVER*1000))}:all=1,apad=whole_dur={total:.3f}" {tmp}/voice.wav')
     # musica: Masego 'Unhinged' (upload 2e563d51) desde 31.04 s (la parte que le gusto en la Benelli v5), bajita debajo de la voz
-    MUS = os.environ.get('MUS', '/home/user/bn/mus/unhinged.wav'); MUS0 = float(os.environ.get('MUS0', '31.04')); MUSL = float(os.environ.get('MUSL', '-21'))
-    H0 = COVER + segn[0] / FPS; IG = 10 ** (float(os.environ.get('INTRODB', '3')) / 20)
+    MUS = os.environ.get('MUS', '/home/user/bn/mus/unhinged.wav'); MUS0 = float(os.environ.get('MUS0', '31.04')); MUSL = float(os.environ.get('MUSL', '-23'))
+    H0 = COVER + (segn[0] / FPS if SEG[0][3] == 's' else 0.15); IG = 10 ** (float(os.environ.get('INTRODB', '3')) / 20)
     env = f"if(lt(t,{H0-0.3:.3f}),{IG:.4f},if(lt(t,{H0:.3f}),{IG:.4f}-(t-{H0-0.3:.3f})*{(IG-1)/0.3:.4f},1))"
     sh(f'ffmpeg -v error -y -ss {MUS0} -i {MUS} -t {total:.3f} -af "loudnorm=I={MUSL}:TP=-3,afade=t=in:d=0.3,afade=t=out:st={total-1.4:.3f}:d=1.4,volume=eval=frame:volume=\'{env}\'" -ar 48000 -ac 2 {tmp}/bed.wav')
     sh(f'ffmpeg -v error -y -i {tmp}/voice.wav -i {tmp}/bed.wav -filter_complex "[1:a][0:a]sidechaincompress=threshold=0.03:ratio=3:attack=20:release=350[b];[0:a][b]amix=inputs=2:duration=first:normalize=0,alimiter=level_in=1.36:limit=0.84:level=disabled[a]" -map "[a]" -ar 48000 -c:a aac -b:a 192k {tmp}/mix.m4a')
