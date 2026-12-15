@@ -13,10 +13,10 @@ for i,(k,ss,nb) in enumerate(SH):
     d=nb*BEAT; f=f'{tmp}/c{i}.mp4'
     m.sh(f'ffmpeg -v error -y -ss {ss} -i {m.src(k)} -t {d+0.1:.3f} -vf "{m.broll_vf(d)}" -an -t {d:.3f} -c:v libx264 -crf 12 -preset fast -pix_fmt yuv420p {f}'); parts.append(f)
 body=sum(n for _,_,n in SH)*BEAT; total=COVER+body+END
-# v2 (Nahuel): portada = moto completa de frente, cuadro mas nitido del final del clip 01 (pick.py 3.4 s), titulo arriba TY 400, sin sticker
-CK=os.environ.get('CK','01'); CT=os.environ.get('CT','3.4')
+# v3 (Nahuel 15-12): portada en DIAGONAL = 3/4 de frente desde abajo, rueda delantera entera (clip 04, cuadro mas nitido 2.35 s), titulo arriba sobre el cielo TY 420, sin sticker
+CK=os.environ.get('CK','04'); CT=os.environ.get('CT','2.35')
 m.sh(f'ffmpeg -v error -y -ss {CT} -i {m.src(CK)} -vf "scale=1080:1920:flags=lanczos" -frames:v 1 {tmp}/cover_raw.png')
-_w=m.W; m.W='/home/user/ex/build/nost'; _c=m.cover_img(f'{tmp}/cover_raw.png',int(os.environ.get('TY','400')),'BENELLI','CRUISER 502'); m.W=_w; _c.save(f'{tmp}/cover.png')
+_w=m.W; m.W='/home/user/ex/build/nost'; _c=m.cover_img(f'{tmp}/cover_raw.png',int(os.environ.get('TY','420')),'BENELLI','CRUISER 502'); m.W=_w; _c.save(f'{tmp}/cover.png')
 m.sh(f'ffmpeg -v error -y -loop 1 -framerate 30 -t {COVER} -i {tmp}/cover.png -c:v libx264 -crf 12 -pix_fmt yuv420p {tmp}/cover.mp4')
 m.endcard(f'{tmp}/end.mp4')
 open(f'{tmp}/v.txt','w').write(''.join(f"file '{p}'\n" for p in [f'{tmp}/cover.mp4']+parts+[f'{tmp}/end.mp4']))
