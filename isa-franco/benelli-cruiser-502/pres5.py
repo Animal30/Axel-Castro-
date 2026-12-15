@@ -57,6 +57,8 @@ def build(out):
     sh(f'ffmpeg -v error -y -f concat -safe 0 -i {tmp}/a.txt -c copy {tmp}/voice_raw.wav')
     sh(f'ffmpeg -v error -y -i {tmp}/voice_raw.wav -af "loudnorm=I=-14:TP=-1.5:LRA=9,adelay={int(COVER*1000)}:all=1,apad=whole_dur={total:.2f}" {tmp}/voice.wav')
     # musica: MUS (archivo) desde MUS0, nivel MUSL LUFS (baja), muda del todo mientras arranca y acelera la moto
+    # v5 final (Nahuel 16:32): la musica de la presentacion de la Ranger negra de CarMax (Masego 'Unhinged', upload 2e563d51, desde 31.04 s como la Ranger) bajita:
+    # MUS=mus/unhinged.wav MUS0=31.04 MUSL=-20 INTRODB=0 SCR=3 SCA=20 -> musica ~-32 LUFS bajo la voz (-14)
     MUS=os.environ.get('MUS','/mnt/project-files/uploads/hearth/ea66fe5b-dbfb-4626-b006-504a099de555'); MUS0=float(os.environ.get('MUS0','63.61')); MUSL=float(os.environ.get('MUSL','-28'))
     ei=[i for i,r in enumerate(RUNS) if r[3]=='eng'][0]; E0=runoff[ei]; E1=runoff[ei]+RUNS[ei][2]-RUNS[ei][1]
     A=E0-0.30; D=E1+0.60
@@ -66,7 +68,7 @@ def build(out):
     env=f"if(lt(t,{H-0.3:.3f}),{IG:.4f},if(lt(t,{H:.3f}),{IG:.4f}-(t-{H-0.3:.3f})*{(IG-1)/0.3:.4f},1))*{env}"
     sh(f'ffmpeg -v error -y -ss {MUS0} -i {MUS} -t {total:.2f} -af "loudnorm=I={MUSL}:TP=-3,afade=t=in:d=0.3,afade=t=out:st={total-1.4:.2f}:d=1.4,volume=eval=frame:volume=\'{env}\'" -ar 48000 -ac 2 {tmp}/bed.wav')
     print('motor sin musica:',round(E0,2),'-',round(E1,2))
-    sh(f'ffmpeg -v error -y -i {tmp}/voice.wav -i {tmp}/bed.wav -filter_complex "[1:a][0:a]sidechaincompress=threshold=0.03:ratio=5:attack=15:release=350[b];[0:a][b]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.89[a]" -map "[a]" -ar 48000 -c:a aac -b:a 192k {tmp}/mix.m4a')
+    sh(f'ffmpeg -v error -y -i {tmp}/voice.wav -i {tmp}/bed.wav -filter_complex "[1:a][0:a]sidechaincompress=threshold=0.03:ratio={os.environ.get('SCR','5')}:attack={os.environ.get('SCA','15')}:release=350[b];[0:a][b]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.89[a]" -map "[a]" -ar 48000 -c:a aac -b:a 192k {tmp}/mix.m4a')
     subs=[]
     for ri,(k,a0,a1,sil,_) in enumerate(RUNS):
         if sil: continue
