@@ -20,7 +20,7 @@ UNITS = [
   U([('f14', 5.68, 8.52)], [('f10F', 0.2, 2.84, 1.0, 0.03)]),                                   # "Tiene 179.000 km 4x2"
   U([('f15', 3.66, 4.84)], [('f11F', 0.3, 1.18, 1.0, 0.03)]),                                   # "Mira lo que es este interior"
   U([('f15', 5.08, 6.50)], [('f12F', 0.3, 1.42, 1.0, 0.03)]),                                   # "La verdad que esta increible"
-  U([('f15', 14.66, 15.98), ('f15', 17.88, 19.56)], [('f07F', 0.3, 1.32, 0.9, 0.03), ('f13F', 0.1, 1.68, 0.9, 0.03)]),  # cuidado + asientos
+  U([('f15', 14.66, 15.98), ('f15', 17.88, 19.56)], [('f09F', 5.0, 1.32, 0.9, 0.03), ('f13F', 0.1, 1.68, 0.9, 0.03)]),  # cuidado (palanca y consola; el volante f07 repetia el tablero del km) + asientos
   U([('f18', 2.10, 3.34), ('f18', 3.90, 7.34)], [('f18F', 2.10, 1.24, 1.0, 0.02), ('f18F', 3.90, 3.44, 1.0, 0.02)]),    # cierre (toma f18, elegida por Nahuel)
 ]
 FIX = {'179': '179.000', 'kilómetros,': 'KM,', '4x2.': '4X2.', 'Déjame': 'Dejame', 'supercómodos.': 'súper cómodos.'}; SKIP = set()
