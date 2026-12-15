@@ -4,7 +4,8 @@ sys.path.insert(0,'/home/user/ex/build')
 import ex8
 from PIL import Image
 B='/home/user/bn'; tmp=B+'/t'; os.makedirs(tmp,exist_ok=True); ex8.tmp=tmp
-def src(k): return f'{B}/c{k}.mp4'
+def src(k): return '/home/user/sub1/raw.mp4' if k=='vo' else f'{B}/c{k}.mp4'
+def txp(k): return '/home/user/sub1/tx.json' if k=='vo' else f'{B}/tx/{k}.json'
 def sh(c):
     r=subprocess.run(c,shell=True,capture_output=True,text=True)
     if r.returncode: print(r.stderr[-1500:]);sys.exit(1)
@@ -12,13 +13,14 @@ VF="fps=30,hqdn3d=1.5:1.5:3:3,unsharp=5:5:0.8:3:3:0,eq=contrast=1.04:saturation=
 # (clip audio, a0, a1, silent, pic)  pic None = imagen nativa del mismo clip; (clip,start,speed) = b-roll
 RUNS=[('11',6.3,8.3,True,None),
       ('09',0.70,4.50,False,None),
-      ('11',11.98,14.95,False,None),
-      ('11',15.00,17.50,False,None),
-      ('12',0.99,5.05,False,('03',3.0,0.85)),
-      ('11',17.75,20.10,False,('03',0.0,0.85)),
-      ('11',20.36,23.42,False,('04',0.0,0.85)),
-      ('11',24.62,25.95,False,('01',0.5,0.8)),
-      ('11',26.18,28.62,False,None),
+      ('vo',5.00,8.35,False,('03',3.0,0.85)),
+      ('vo',8.35,12.05,False,('11',3.5,0.85)),
+      ('vo',12.48,14.75,False,('05',0.3,0.85)),
+      ('vo',14.75,16.10,False,('01',0.5,0.85)),
+      ('vo',16.10,18.10,False,('06',3.6,0.85)),
+      ('vo',18.68,20.15,False,('07',2.4,0.85)),
+      ('vo',20.15,22.75,False,('04',0.0,0.85)),
+      ('vo',22.92,26.35,False,('02',0.3,0.85)),
       ('13',0.10,9.05,False,None)]
 COVER=0.5; END=2.4
 def build(out):
@@ -33,13 +35,12 @@ def build(out):
         parts.append(f)
         fa=f'{tmp}/a{i}.wav'
         if sil: sh(f'ffmpeg -v error -y -f lavfi -i anullsrc=r=48000:cl=mono -t {d:.3f} {fa}')
-        else: sh(f'ffmpeg -v error -y -ss {a0} -i {src(k)} -t {d:.3f} -vn -af "highpass=f=90,afade=t=in:d=0.015,afade=t=out:st={d-0.04:.3f}:d=0.04" -ar 48000 -ac 1 {fa}')
+        else: sh(f'ffmpeg -v error -y -ss {a0} -i {src(k)} -t {d:.3f} -vn -af "highpass=f=90,loudnorm=I=-16:TP=-2,afade=t=in:d=0.015,afade=t=out:st={d-0.04:.3f}:d=0.04" -ar 48000 -ac 1 {fa}')
         aud.append(fa)
     runoff=[];o=COVER
     for r in RUNS: runoff.append(o); o+=r[2]-r[1]
     total=o+END
-    sh(f'ffmpeg -v error -y -ss {os.environ.get("CT","1.0")} -i {src("02")} -vf "scale=1080:1920:flags=lanczos" -frames:v 1 {tmp}/cover_raw.png')
-    im=ex8.cover_img(f'{tmp}/cover_raw.png',int(os.environ.get('TY','300')),'BENELLI','CRUISER 502'); im.save(f'{tmp}/cover.png')
+    Image.open(os.environ.get('COVERPNG',B+'/cand/cov11.png')).convert('RGB').save(f'{tmp}/cover.png')
     sh(f'ffmpeg -v error -y -loop 1 -framerate 30 -t {COVER} -i {tmp}/cover.png -c:v libx264 -crf 12 -pix_fmt yuv420p {tmp}/cover.mp4')
     ex8.endcard(f'{tmp}/end.mp4')
     open(f'{tmp}/v.txt','w').write(''.join(f"file '{p}'\n" for p in [f'{tmp}/cover.mp4']+parts+[f'{tmp}/end.mp4']))
@@ -52,17 +53,19 @@ def build(out):
     subs=[]
     for ri,(k,a0,a1,sil,_) in enumerate(RUNS):
         if sil: continue
-        J=json.load(open(f'{B}/tx/{k}.json'));ws=[x for x in J['words'] if x.get('type')=='word' and x['start']>=a0-0.05 and x['end']<=a1+0.1]
+        J=json.load(open(txp(k)));ws=[x for x in J['words'] if x.get('type')=='word' and x['start']>=a0-0.05 and x['start']<a1-0.02]
         L=[(re.sub(r'[,.¿?¡!:;"…—\-]+','',x['text']).strip(),x['start']-a0+runoff[ri],x['end']-a0+runoff[ri],bool(re.search(r'[,.?!]$',x['text']))) for x in ws]
         if L: L[-1]=L[-1][:3]+(True,)
         i=0
         while i<len(L):
             s=[x[0].lower() for x in L[i:i+4]]
+            if s[:3]==['quinientos','centímetros','cúbicos']: subs.append(('500 centímetros cúbicos',L[i][1],L[i+2][2],L[i+2][3]));i+=3;continue
+            if s[:4]==['siete','mil','doscientos','kilómetros']: subs.append(('7.200 kilómetros',L[i][1],L[i+3][2],L[i+3][3]));i+=4;continue
             if s[:4]==['quinientos','dos','centímetros','cúbicos']: subs.append(('502 centímetros cúbicos',L[i][1],L[i+3][2],L[i+3][3]));i+=4;continue
             t={'anda':'onda'}.get(L[i][0].lower(),L[i][0]); subs.append((t,L[i][1],L[i][2],L[i][3]));i+=1
     groups=[];g=[]
     for w in subs:
-        if g and (g[-1][3] or len(g)>=3 or w[1]-g[-1][2]>0.35 or len(' '.join(x[0] for x in g+[w]))>21 or (' ' in w[0] and not (len(g)==1 and g[0][0].lower()=='de'))):
+        if g and (g[-1][3] or len(g)>=3 or w[1]-g[-1][2]>0.35 or (len(' '.join(x[0] for x in g+[w]))>21 and not (len(g)==1 and g[0][0].lower()=='de')) or w[0].lower()=='tan' or (' ' in w[0] and not (len(g)==1 and g[0][0].lower()=='de'))):
             carry=[]
             if g[-1][3]: pass
             elif len(g)>2 and g[-2][0].lower()=='y': carry=g[-2:]; g=g[:-2]
