@@ -26,6 +26,12 @@ if __name__ == '__main__':
     wav, off, end = sys.argv[1], float(sys.argv[2]), float(sys.argv[3])
     P = dict(wav=wav, offset=off, end=end, cuts=[1.72, 4.12, 6.50, 8.89, 12.47, 16.06, 19.63, 23.20, 25.58],
              types=['T', 'drop', 'drop', 'T', 'T', 'drop', 'T', 'B', 'drop'], shots=HX)
+    if os.environ.get('VENTO') == '1':   # musica del Vento (15.4 s), portada = cuadro de la captura de Nahuel (f04 1.633 s)
+        V = [('f04', 1.633, 3.143), ('f01', 0.0, 2.0), ('f03', 0.0, 1.99), ('f02', 0.0, 1.51), ('f12', 0.0, 1.49),
+             ('f07', 0.3, 1.81), ('f11', 0.2, 1.69), ('f06', 0.3, 1.79), ('f14', 6.8, 9.2)]
+        L.SHOTS['hx08'] = V
+        P = dict(wav=wav, offset=off, end=end, cuts=[1.51, 3.51, 5.5, 7.01, 8.5, 10.01, 11.51, 13.0],
+                 types=['B', 'T', 'B', 'T', 'B', 'T', 'T', 'T'], shots=V)
     L.PLANS['hx08'] = P; print(P['cuts'], P['types'])
     if len(sys.argv) > 4 and sys.argv[4] == 'plan': sys.exit()
     wd = os.environ['WORK']; os.makedirs(wd, exist_ok=True); os.chdir(wd); L.build('hx08')
