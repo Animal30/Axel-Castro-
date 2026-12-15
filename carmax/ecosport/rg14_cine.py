@@ -27,8 +27,9 @@ if __name__ == '__main__':
     P = dict(wav=wav, offset=off, end=end, cuts=[1.72, 4.12, 6.50, 8.89, 12.47, 16.06, 19.63, 23.20, 25.58],
              types=['T', 'drop', 'drop', 'T', 'T', 'drop', 'T', 'B', 'drop'], shots=HX)
     if os.environ.get('VENTO') == '1':   # musica del Vento (15.4 s), portada = cuadro de la captura de Nahuel (f04 1.633 s)
-        V = [('f04', 1.633, 3.143), ('f01', 0.0, 2.0), ('f03', 0.0, 1.99), ('f02', 0.0, 1.51), ('f12', 0.0, 1.49),
-             ('f07', 0.3, 1.81), ('f11', 0.2, 1.69), ('f06', 0.3, 1.79), ('f14', 6.8, 9.2)]
+        V = [('f04', 1.633, 2.53), ('f01', 0.0, 2.0), ('f03', 0.0, 1.99), ('f02', 0.0, 1.51), ('f09', 4.0, 5.5),
+             ('f07', 0.3, 1.81), ('f11', 0.2, 1.69), ('f06', 0.3, 1.79), ('f05', 0.2, 2.6)]
+        # f04 hasta 2.53: desde 2.6 s se refleja una persona en el guardabarros; f12 (tablero) tiene una cabeza en el espejo retrovisor desde 0.8 s -> palanca f09; cierre = barra RANGER (f05): en f14 desde 4.4 s se reflejan personas en la puerta negra
         L.SHOTS['hx08'] = V
         P = dict(wav=wav, offset=off, end=end, cuts=[1.51, 3.51, 5.5, 7.01, 8.5, 10.01, 11.51, 13.0],
                  types=['B', 'T', 'B', 'T', 'B', 'T', 'T', 'T'], shots=V)

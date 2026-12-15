@@ -20,11 +20,8 @@ UNITS = [
   U([('f14', 5.68, 8.52)], [('f10F', 0.2, 2.84, 1.0, 0.03)]),                                   # "Tiene 179.000 km 4x2"
   U([('f15', 3.66, 4.84)], [('f11F', 0.3, 1.18, 1.0, 0.03)]),                                   # "Mira lo que es este interior"
   U([('f15', 5.08, 6.50)], [('f12F', 0.3, 1.42, 1.0, 0.03)]),                                   # "La verdad que esta increible"
-  U([('f15', 6.74, 7.86)], [('f15F', 6.74, 1.12, 1.0, 0.02)]),                                  # "La botonera aca"
-  U([('f15', 12.02, 13.54)], [('f09F', 0.5, 1.52, 1.0, 0.03)]),                                 # "Tenes marcha de sexta"
-  U([('f15', 13.88, 15.98), ('f15', 17.88, 19.56)], [('f07F', 0.3, 2.10, 0.9, 0.03), ('f13F', 0.1, 1.68, 0.9, 0.03)]),  # cuidado + asientos
-  U([('f17', 3.00, 5.36), ('f17', 5.88, 8.56)], [('f17F', 3.00, 2.36, 1.0, 0.02), ('f17F', 5.88, 2.68, 1.0, 0.02)]),    # cierre
-  U([('f18', 6.48, 7.34)], [('f18F', 6.48, 0.86, 1.0, 0.02)]),                                  # "Dejame tu mensaje"
+  U([('f15', 14.66, 15.98), ('f15', 17.88, 19.56)], [('f07F', 0.3, 1.32, 0.9, 0.03), ('f13F', 0.1, 1.68, 0.9, 0.03)]),  # cuidado + asientos
+  U([('f18', 2.10, 3.34), ('f18', 3.90, 7.34)], [('f18F', 2.10, 1.24, 1.0, 0.02), ('f18F', 3.90, 3.44, 1.0, 0.02)]),    # cierre (toma f18, elegida por Nahuel)
 ]
 FIX = {'179': '179.000', 'kilómetros,': 'KM,', '4x2.': '4X2.', 'Déjame': 'Dejame', 'supercómodos.': 'súper cómodos.'}; SKIP = set()
 def udur(u): return sum(round(p[2] * FPS) for p in u['vid']) / FPS
@@ -135,6 +132,7 @@ def hook_title(img, lines, y0):
         x = (W - f.getlength(l)) / 2
         d.text((x, y0 + i * lh), l, font=f, fill=(255, 255, 255) if i == 0 else (238, 120, 14), stroke_width=3, stroke_fill=(20, 20, 20))
 def cover():
+    # portada v2 (captura de Nahuel, cuadro hallado por correlacion de la cara): CSRC=f14:2.067 CHOOK='SI SOS FAN DE FORD|MIRÁ ESTA RANGER' CY=820
     if os.environ.get('CSRC'):   # portada desde una toma original: CSRC=clip:segundo
         cl, ct = os.environ['CSRC'].split(':')
         raw = subprocess.check_output(['ffmpeg', '-loglevel', 'error', '-ss', ct, '-i', f'{RAW}/{cl}.mp4', '-vf', f'scale=1080:1920:flags=lanczos,{GRADE}', '-frames:v', '1', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'])
