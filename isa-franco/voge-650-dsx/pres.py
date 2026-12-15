@@ -2,7 +2,8 @@
 # subtitulos Barlow con la palabra activa en rojo debajo del menton, portada con el titulo arriba de su cabeza, Masego bajita de fondo,
 # logo color de Isa Franco al final.
 # v2 (Nahuel 15-12 19:17): arranca hablando apenas termina la portada (sin la subida de camara muda), musica 2 dB mas baja,
-# portada nueva = su captura (m16 cuadro 8), con zoom 1.28 anclado arriba para que VOGE 650 DSX entre arriba de su cabeza. Fuente: Drive 1W1orWFMpnE79e6x91IjCyuXw70naBOnd (m01-m12 b-roll, m13-m16 Nahuel hablando).
+# v3 (Nahuel 15-12 19:37): portada = el momento exacto de su captura (0:12.200 del video = m14 cuadro 487), entera,
+# con VOGE 650 DSX 150 px justo arriba de su cabeza (ver cov.py). Lo demas igual a v2. Fuente: Drive 1W1orWFMpnE79e6x91IjCyuXw70naBOnd (m01-m12 b-roll, m13-m16 Nahuel hablando).
 import json, re, os, sys
 sys.path.insert(0, '/home/user/vg')
 import vg
