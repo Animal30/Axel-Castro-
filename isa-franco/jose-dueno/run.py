@@ -12,7 +12,7 @@ GR = {
         'de calidad', 'industrial', 'honra', 'porque tiene', 'cosas fantásticas', 'realmente estamos', 'muy conformes', 'y muy contentos',
         'con la gama', 'de productos', 'que nos está', 'proponiendo', 'la gente de keller', 'que son personas', 'entusiastas', 'que tienen',
         'mucho oficio', 'para nosotros', 'es un distingo', 'poder representar', 'la marca keller'],
- 'v3': ['esto es', 'una recomendación', 'de fondo', 'es mi invitación', 'a que vengan', 'a carafa', 'y sagrada familia', 'van a encontrar',
+ 'v3': ['esto es', 'una recomendación', 'de fondo', 'es mi invitación', 'a que vengan', 'a sagrada familia', 'van a encontrar',
         'las motos', 'que están buscando', 'van a encontrar', 'el oficio', 'van a encontrar', 'la sabiduría', 'los conocimientos', 'de antaño',
         'que vienen', 'de muy lejos', 'y eso', 'para nosotros', 'es un gusto', 'y compromiso serio', 'así que vengan', 'a ver', 'y a sentir',
         'la experiencia', 'de la moto']}
@@ -24,5 +24,5 @@ for v in sys.argv[1:]:
         jf.build(v, PH, cov, M + 'innerbloom.wav', 62.9 - t_out(PH, 2), musl=-23, sub_groups=GR[v])
     elif v == 'v2':  # Sweet Dreams (upload 72e8139d) desde el inicio
         jf.build(v, PH, cov, '/home/user/bn/mus/sweetdreams.wav', 0.0, musl=-24, sub_groups=GR[v])
-    else:            # Masego 'Unhinged' (upload 2e563d51) desde el inicio
-        jf.build(v, PH, cov, '/home/user/bn/mus/unhinged.wav', 0.0, musl=-23, sub_groups=GR[v], fix={'antaño': 'de antaño'})
+    else:            # Nahuel 16-12: nada de electro con bajos, algo suave tipo 505 muy bajito -> intro de Innerbloom (solo pads, sin beat ni bajo, 0-60 s)
+        jf.build(v, PH, cov, M + 'innerbloom.wav', 0.0, musl=-26, sub_groups=GR[v], fix={'antaño': 'de antaño'})

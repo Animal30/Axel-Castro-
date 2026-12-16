@@ -20,7 +20,11 @@ SRC = {**{f'c{i}': f'{J}/raw/c{i}.mp4' for i in range(1, 8)},
        'cy09': CYG + '145730_1797171788795_editor.mp4', 'cy10': CYG + '145744_1797171779402_editor.mp4',
        'cy12': CYG + '150112_1797171745354_editor.mp4',
        'i1': IFR + '164011_1796154011963_editor.mp4', 'i2': IFR + '164048_1796154048640_editor.mp4',
-       'i8': IFR + '164302_1796154182689_editor.mp4', 'i13': IFR + '164748_1796154468400_editor.mp4', 'i14': IFR + '164759_1796154479521_editor.mp4'}
+       'i8': IFR + '164302_1796154182689_editor.mp4', 'i13': IFR + '164748_1796154468400_editor.mp4', 'i14': IFR + '164759_1796154479521_editor.mp4',
+       # Keller (Nahuel 16-12 20:30): Crono Full 110 y Miracle 150 de estudio (logo IsaFranco quitado con kel_clean.py),
+       # Miracle 150 al aire libre (solo tramos sin texto: 0-0.8, 4.95-7.3, 11.7-13.5), Exotic y Sygnus del local nuevo
+       'cf': f'{J}/kel/clean/cf.mp4', 'ms': f'{J}/kel/clean/ms.mp4', 'mo': '/home/user/loc/raw/Miracle 150/Miracle 150 todos los colores',
+       'e19': EXO + '151432_1797171595775_editor.mp4', 'cy13': CYG + '150300_1797171728849_editor.mp4'}
 vg.src = lambda k: f'"{SRC[k]}"'
 COVER = 0.5; END = 2.4; GAPMAX = 0.42; KEEP = 0.13; Z2 = 1.13
 _orig_render = vg.render
@@ -117,12 +121,27 @@ def build(name, PH, cover_png, mus, mus0, musl=-23.0, trans=None, fix=None, drop
         else:
             j = i; n = 0
             while j < len(SS) and SS[j][3] == pi: n += sn[j]; j += 1
-            pieces.append({'kind': 'broll', 'k': pic[0], 't': pic[1], 'sp': pic[2], 'n': n, 'crop': pic[3] if len(pic) > 3 else ''})
+            # pic = toma (k, t, sp[, crop]) o lista de tomas (k, t, sp, crop, hasta): cada una dura hasta el tiempo 'hasta'
+            # del clip hablado (corte seco en el borde de palabra); la ultima llega al final de la frase
+            shots = pic if isinstance(pic, list) else [pic]
+            def off(T, i=i, j=j):
+                f = 0
+                for q in range(i, j):
+                    s0 = st[q]; d = sn[q]
+                    if T <= s0: return f
+                    if T < s0 + d / FPS: return f + int(round((T - s0) * FPS))
+                    f += d
+                return f
+            cuts = [off(b[4]) for b in shots[:-1]] + [n]; prev = 0
+            for q, b in enumerate(shots):
+                pieces.append({'kind': 'broll', 'k': b[0], 't': b[1], 'sp': b[2], 'n': cuts[q] - prev,
+                               'crop': b[3] if len(b) > 3 and b[3] else '', 'sub': q > 0})
+                prev = cuts[q]
             i = j
     pieces.append({'kind': 'end', 'n': nf[-1]})
     tr = [None] * (len(pieces) - 1)
     for a in range(1, len(pieces) - 2):
-        if pieces[a]['kind'] == 'broll' and pieces[a + 1]['kind'] == 'broll': tr[a] = ('dissolve', 6)
+        if pieces[a]['kind'] == 'broll' and pieces[a + 1]['kind'] == 'broll' and not pieces[a + 1].get('sub'): tr[a] = ('dissolve', 6)
     for a, kind in (trans or {}).items(): tr[a] = kind
     tr[-1] = ('dissolve', 8)
     print('piezas:', ' | '.join(f"{p['kind'][0]}:{p.get('k','')}{'@'+str(p.get('z')) if p.get('z',1)!=1 else ''}:{p['n']}" for p in pieces))
