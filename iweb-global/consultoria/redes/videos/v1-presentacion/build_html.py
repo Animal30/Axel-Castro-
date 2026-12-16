@@ -1,22 +1,23 @@
-import json,html
-T=json.load(open('assets/tramos.json'))
-TXT=["Cambiamos: ahora ordenamos los números de tu negocio.",
-"iWeb Global ahora es una consultoría financiera y empresarial.",
-"Ayudamos a pymes y emprendedores de Argentina y Latinoamérica. A entender sus costos. A ordenar su caja. Y a planificar cómo crecer.",
-"Hacemos diagnóstico, costos y precios, flujo de caja, presupuesto, estrategia y tablero de control.",
-"Todo a distancia y en español. La primera llamada es gratuita.",
-"Agendá tu diagnóstico en el link de la bio."]
-DUR=31.6
-# captions: chunks of <=3 words, time proportional to chars
-caps=[];tl=[]
-for t,txt in zip(T,TXT):
-    ws=txt.split(); chunks=[ws[i:i+3] for i in range(0,len(ws),3)]
-    tot=sum(len(w)+2 for w in ws); span=t['end']-t['start']; cur=t['start']
-    for ch in chunks:
-        ct=[]
-        for w in ch:
-            d=(len(w)+2)/tot*span; ct.append((w,cur,d)); cur+=d
-        caps.append(ct)
+import json,html,re
+DUR=34.9
+W=json.load(open('assets/transcript.json'))
+FIX={"sabes":"sabés","eWebGlobal":"iWeb Global","Yla":"Y la","IWebGlobal":"iWeb Global"}
+toks=[]
+for w in W:
+    parts=re.split(r'(?=¿)',w['text'])
+    for p in parts:
+        if p: toks.append([FIX.get(p,p),w['start']])
+for i,t in enumerate(toks):
+    if t[0].startswith('Y la') : pass
+# corregir "empresarial.¿Para" ya separado; tiempos: fin = inicio siguiente
+caps=[];cur=[]
+for i,(w,st) in enumerate(toks):
+    en=toks[i+1][1] if i+1<len(toks) else DUR-0.3
+    en=min(en,st+1.2)
+    cur.append((w,st,en-st))
+    if len(cur)==3 or re.search(r'[.?,]$',w) or w.endswith('?'):
+        caps.append(cur);cur=[]
+if cur: caps.append(cur)
 capsh="";capjs=""
 for i,ct in enumerate(caps):
     s=ct[0][1]; e=ct[-1][1]+ct[-1][2]
