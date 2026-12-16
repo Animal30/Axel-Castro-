@@ -19,9 +19,13 @@ UNITS = [
   U([('a23', 0.40, 1.70), ('a23', 1.84, 5.58)],
     [('a23F', 0.40, 1.30, 1.0, 0.02), ('a03F', 0.5, 1.50, 1.0, 0.02), ('a25F', 0.0, 1.10, 1.0, 0.02), ('a24F', 0.3, 1.14, 1.0, 0.02)]),   # accesorios, kit de altura, gomas nuevas
   U([('a27', 2.02, 5.00), ('a27', 5.04, 11.40)],
-    [('a27F', 2.02, 2.98, 1.0, 0.02), ('a27F', 5.04, 1.60, 1.0, 0.02), ('a12F', 1.5, 2.16, 1.0, 0.02), ('a06F', 0.3, 1.30, 1.0, 0.02), ('a13F', 0.0, 1.30, 1.0, 0.02)]),   # facha (se agarra de la puerta), comodo, 150.000 km, comandos, camara
+    [('a27F', 2.02, 2.98, 1.0, 0.02), ('a27F', 5.04, 1.60, 1.0, 0.02), ('a12F', 1.5, 2.16, 1.0, 0.02), ('a06F', 3.36, 1.30, 0.69, 0.02), ('a13F', 0.0, 1.30, 1.0, 0.02)]),   # facha (se agarra de la puerta), comodo, 150.000 km, comandos, camara
   U([('a28', 0.06, 4.40)], [('a28F', 0.06, 4.34, 1.0, 0.03)]),   # CTA
 ]
+# "comandos al volante" (Nahuel 16/12: antes solo se veia el logo de Toyota): final del alejamiento de a06 a 0.69x, recortado del 4K para que
+# entren los botones del rayo izquierdo (radio y telefono) ENCIMA del subtitulo y el logo entero, sin las piernas del camarografo abajo
+# (aparecen desde y 2950 del 4K al final de la toma). (clip, ss) -> crop x, y, w, h en 4K
+CROP = {('a06', 3.36): (0, 385, 1440, 2560)}
 FIX = {'150': '150.000', 'Supercómodo': 'Súper cómodo', '"scrollear".': 'scrollear.', 'Supercómodo.': 'Súper cómodo.', 'SR,': 'SR,'}; SKIP = {'O', 'No,'}
 def udur(u): return sum(round(p[2] * FPS) for p in u['vid']) / FPS
 def starts():
@@ -55,7 +59,8 @@ def make_cut():
 def piece_full(out, clip, ss, d, speed=1.0, push=0.03):
     """toma del auto entero: sin recorte (la fuente ya es 9:16), solo empuje suave y el mismo grade"""
     nf = round(d * FPS); D = nf / FPS
-    vf = (f"trim={ss}:{ss + d * speed + 0.3},setpts=(PTS-STARTPTS)/{speed},fps={FPS},scale=1080:1920:flags=lanczos,"
+    cr = CROP.get((clip, ss)); pre = f'crop={cr[2]}:{cr[3]}:{cr[0]}:{cr[1]},' if cr else ''
+    vf = (f"trim={ss}:{ss + d * speed + 0.3},setpts=(PTS-STARTPTS)/{speed},fps={FPS},{pre}scale=1080:1920:flags=lanczos,"
           f"scale=w='trunc(1080*(1+{push}*min(t/{D},1))/2)*2':h=-2:eval=frame:flags=bicubic,crop={W}:{H},{GRADE},format=yuv420p")
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', f'{RAW}/{clip}.mp4', '-map', '0:v:0', '-vf', vf, '-an', '-frames:v', str(nf),
                     '-c:v', 'libx264', '-crf', '12', '-preset', 'fast', '-r', str(FPS), out], check=True)
