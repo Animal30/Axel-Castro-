@@ -19,15 +19,16 @@ UNITS = [
   U([('f14', 2.82, 5.66)], [('f14F', 2.82, 2.84, 1.0, 0.02)]),   # "Es una Ford Ranger 2014"
   U([('f14', 5.68, 8.52)], [('f10F', 0.2, 2.84, 1.0, 0.03)]),                                   # "Tiene 179.000 km 4x2"
   U([('f15', 3.66, 4.84)], [('f11F', 0.3, 1.18, 1.0, 0.03)]),                                   # "Mira lo que es este interior"
-  # "La verdad que" + pausa de 1.5 s + "bastante bien cuidado" sobre una sola toma panoramica del tablero (Nahuel 16/12: sin "esta increible",
-  # sin la palanca); f12r = f12 sin la cabeza que se reflejaba en el espejo (rg14_mirror_fix.py)
-  U([('f15', 5.08, 5.63), ('SIL', 0, 1.46), ('f15', 14.66, 15.98)], [('f12rF', 0.3, 3.33, 1.0, 0.03)]),
+  # pausa de 1.5 s + "bastante bien cuidado" sobre una sola toma panoramica del tablero (Nahuel 16/12: sin "esta increible", sin la palanca,
+  # y despues sin "La verdad que" ni en audio ni en subtitulo; la toma arranca 0.53 s mas tarde y la voz cae sobre los mismos cuadros que en v4);
+  # f12r = f12 sin la cabeza que se reflejaba en el espejo (rg14_mirror_fix.py)
+  U([('SIL', 0, 1.48), ('f15', 14.66, 15.98)], [('f12rF', 0.83, 2.80, 1.0, 0.03)]),
   U([('f15', 17.88, 19.56)], [('f13F', 0.1, 1.68, 0.9, 0.03)]),                                  # "y los asientos son super comodos"
   U([('f18', 2.10, 3.34), ('f18', 3.90, 7.34)], [('f18F', 2.10, 1.24, 1.0, 0.02), ('f18F', 3.90, 3.44, 1.0, 0.02)]),    # cierre (toma f18, elegida por Nahuel)
 ]
 FIX = {'179': '179.000', 'kilómetros,': 'KM,', '4x2.': '4X2.', 'Déjame': 'Dejame', 'supercómodos.': 'súper cómodos.'}; SKIP = set()
-# partes de audio que se escuchan pero no llevan subtitulo (Nahuel 16/12: sin el subtitulo "La verdad que" antes de la pausa del tablero)
-NOSUB = {('f15', 5.08)}
+# partes de audio que se escuchan pero no llevan subtitulo: {(clip, inicio)} (vacio: "La verdad que" se saco entero, audio incluido)
+NOSUB = set()
 def udur(u): return sum(round(p[2] * FPS) for p in u['vid']) / FPS
 def starts():
     t, out = 0, []
