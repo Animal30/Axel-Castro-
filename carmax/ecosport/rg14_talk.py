@@ -26,6 +26,8 @@ UNITS = [
   U([('f18', 2.10, 3.34), ('f18', 3.90, 7.34)], [('f18F', 2.10, 1.24, 1.0, 0.02), ('f18F', 3.90, 3.44, 1.0, 0.02)]),    # cierre (toma f18, elegida por Nahuel)
 ]
 FIX = {'179': '179.000', 'kilómetros,': 'KM,', '4x2.': '4X2.', 'Déjame': 'Dejame', 'supercómodos.': 'súper cómodos.'}; SKIP = set()
+# partes de audio que se escuchan pero no llevan subtitulo (Nahuel 16/12: sin el subtitulo "La verdad que" antes de la pausa del tablero)
+NOSUB = {('f15', 5.08)}
 def udur(u): return sum(round(p[2] * FPS) for p in u['vid']) / FPS
 def starts():
     t, out = 0, []
@@ -70,7 +72,7 @@ def caption_words():
     for u, t0 in zip(UNITS, st):
         off = 0
         for c, a, b in u['aud']:
-            if c == 'SIL': off += b - a; continue
+            if c == 'SIL' or (c, a) in NOSUB: off += b - a; continue
             for w in json.load(open(f'{TX}/{c}.json'))['words']:
                 if w['type'] != 'word' or w['text'] in SKIP or w['text'] in {'000'}: continue
                 if w['start'] < a - 0.03 or w['end'] > b + 0.05: continue
