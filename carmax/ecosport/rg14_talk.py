@@ -19,8 +19,10 @@ UNITS = [
   U([('f14', 2.82, 5.66)], [('f14F', 2.82, 2.84, 1.0, 0.02)]),   # "Es una Ford Ranger 2014"
   U([('f14', 5.68, 8.52)], [('f10F', 0.2, 2.84, 1.0, 0.03)]),                                   # "Tiene 179.000 km 4x2"
   U([('f15', 3.66, 4.84)], [('f11F', 0.3, 1.18, 1.0, 0.03)]),                                   # "Mira lo que es este interior"
-  U([('f15', 5.08, 6.50)], [('f12F', 0.3, 1.42, 1.0, 0.03)]),                                   # "La verdad que esta increible"
-  U([('f15', 14.66, 15.98), ('f15', 17.88, 19.56)], [('f09F', 5.0, 1.32, 0.9, 0.03), ('f13F', 0.1, 1.68, 0.9, 0.03)]),  # cuidado (palanca y consola; el volante f07 repetia el tablero del km) + asientos
+  # "La verdad que" + pausa de 1.5 s + "bastante bien cuidado" sobre una sola toma panoramica del tablero (Nahuel 16/12: sin "esta increible",
+  # sin la palanca); f12r = f12 sin la cabeza que se reflejaba en el espejo (rg14_mirror_fix.py)
+  U([('f15', 5.08, 5.63), ('SIL', 0, 1.46), ('f15', 14.66, 15.98)], [('f12rF', 0.3, 3.33, 1.0, 0.03)]),
+  U([('f15', 17.88, 19.56)], [('f13F', 0.1, 1.68, 0.9, 0.03)]),                                  # "y los asientos son super comodos"
   U([('f18', 2.10, 3.34), ('f18', 3.90, 7.34)], [('f18F', 2.10, 1.24, 1.0, 0.02), ('f18F', 3.90, 3.44, 1.0, 0.02)]),    # cierre (toma f18, elegida por Nahuel)
 ]
 FIX = {'179': '179.000', 'kilómetros,': 'KM,', '4x2.': '4X2.', 'Déjame': 'Dejame', 'supercómodos.': 'súper cómodos.'}; SKIP = set()
@@ -39,6 +41,9 @@ def make_cut():
         dur = udur(u); parts = []
         for si, (c, a, b) in enumerate(u['aud']):
             o = f'pieces/a{ui:02d}_{si}.wav'; parts.append(o); n = b - a
+            if c == 'SIL':   # pausa: silencio digital (la musica sube sola por el sidechain)
+                subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'lavfi', '-t', f'{n}', '-i', 'anullsrc=r=48000:cl=stereo',
+                                '-c:a', 'pcm_s24le', o], check=True); continue
             dn = f'{RAW}/{c}_dn.wav'; asrc = dn if (os.environ.get('DN') == '1' and os.path.exists(dn)) else f'{RAW}/{c}.mp4'
             subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', asrc, '-map', '0:a:0', '-af',
                             f'atrim={a}:{b},asetpts=PTS-STARTPTS,highpass=f=80,' + ('afftdn=nr=10:nf=-40,loudnorm=I=-17:TP=-2:LRA=7,' if c == 'km3' else '') + (K12CLEAN_UNUSED if (c == 'k12' and os.environ.get('CLEAN') == '1') else '') + f'afade=t=in:d=0.02,afade=t=out:st={n - 0.04:.3f}:d=0.04',
@@ -65,6 +70,7 @@ def caption_words():
     for u, t0 in zip(UNITS, st):
         off = 0
         for c, a, b in u['aud']:
+            if c == 'SIL': off += b - a; continue
             for w in json.load(open(f'{TX}/{c}.json'))['words']:
                 if w['type'] != 'word' or w['text'] in SKIP or w['text'] in {'000'}: continue
                 if w['start'] < a - 0.03 or w['end'] > b + 0.05: continue
