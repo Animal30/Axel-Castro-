@@ -172,8 +172,9 @@ def build(car):
                "aresample=48000,loudnorm=I=-14:TP=-1.5,aresample=48000[a]") if music else \
               (['-f', 'lavfi', '-t', f'{total:.3f}', '-i', 'anullsrc=r=48000:cl=stereo'], ';[2:a]anull[a]')
         subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', 'body.mp4', '-loop', '1', '-t', f'{total:.3f}', '-i', 'title.png'] + aud[0] +
-                       ['-filter_complex', vf + aud[1], '-map', '[v]', '-map', '[a]', '-t', f'{total:.3f}', '-c:v', 'libx264', '-crf', '18',
-                        '-preset', 'slow', '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709',
+                       ['-filter_complex', vf + aud[1], '-map', '[v]', '-map', '[a]', '-t', f'{total:.3f}', '-c:v', 'libx264', '-crf', '18'] +
+                       (['-maxrate', os.environ['MAXRATE'], '-bufsize', os.environ.get('BUFSIZE', '20M')] if os.environ.get('MAXRATE') else []) +   # tope para que entre en la carpeta
+                       ['-preset', 'slow', '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709',
                         '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', 'con.mp4' if music else 'sin.mp4'], check=True)
 
 if __name__ == '__main__':
