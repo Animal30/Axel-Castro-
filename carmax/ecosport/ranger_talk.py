@@ -9,17 +9,18 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 # unit: aud = [(clip, a, b)...] concatenadas; vid = [(clip, ss, dur_out, speed, push)] (el video no tiene por qué ser continuo con el audio)
 def U(aud, vid): return dict(aud=aud, vid=vid)
 # v2 (Nahuel 17/12, pedido de Gonza): sin el precio ("56 millones y medio") y sin "es 4x4 y cuenta con caja de sexta" (el 4x4 ya esta en el
-# gancho); la pantalla aparece en UNA sola toma (0217 desde 1.55: bandeja del cargador justo abajo y la palanca casi fuera de cuadro) para "cargador de celular magnetico,
-# ademas de una pantalla digital"; "CarPlay inalambrico" va sobre el tablero panoramico del acompanante en movimiento (0218, sin pantalla; el
-# 26/11 Nahuel habia pedido tomas de interior en movimiento ahi). Dos pausas con musica sola y tomas que no estaban: optica LED, lateral
-# RANGER, llanta / asientos traseros, volante, cubre caja.
-# ('SIL', 0, s) = pausa (silencio digital; la musica sube en final()). Cortes de audio medidos por energia: 0228 sale en 3.71 (antes de "es")
-# y vuelve en 6.03 (ataque de "ademas"); 0231 entra en 1.98 (ataque de "Trae").
+# gancho); la pantalla aparece en UNA sola toma (0217: bandeja del cargador justo abajo del estereo, despues la pantalla). Dos pausas con
+# musica sola y tomas que no estaban: optica LED, lateral RANGER, llanta / asientos traseros, volante, cubre caja.
+# v3 (Nahuel 17/12): sin "ademas de una" (queda "...magnetico, pantalla digital"); "CarPlay inalambrico" ya no va sobre el tablero del
+# acompanante (0218) sino debajo del estereo: la MISMA toma 0217 empieza antes (0.85, consola debajo del estereo) en camara lenta
+# interpolada y sigue sin corte en 1.55 como en v2. Musica pareja y bajita todo el video (sin subirla en las pausas, sin ducking).
+# ('SIL', 0, s) = pausa (silencio digital). Cortes de audio medidos por energia: 0228 sale en 3.71 (antes de "es") y vuelve en 6.712 (cierre
+# de la "p" de "pantalla", el ataque es 6.735); 0231 entra en 1.98 (ataque de "Trae").
 UNITS = [
   U([('0223', 0.07, 5.30)], [('0223', 0.07, 2.74, 1.0, 0.02), ('0208', 0.40, 2.49, 0.80, 0.05)]),                         # Ranger Black 2026, 4x4, con tan solo 10.000 km y puede ser tuya
   U([('SIL', 0, 2.87)], [('0209', 2.50, 1.20, 1.0, 0.03), ('0210', 0.10, 0.85, 1.0, 0.03), ('0207', 0.00, 0.80, 1.0, 0.03)]),   # musica: optica LED, lateral RANGER, llanta
-  U([('0228', 0.27, 3.71), ('0228', 6.03, 7.62)],
-    [('0218', 0.45, 1.70, 1.0, 0.03), ('0217', 1.55, 3.33, 0.60, 0.02)]),                                                 # CarPlay inalambrico (tablero) / cargador magnetico + pantalla digital (una toma)
+  U([('0228', 0.27, 3.71), ('SIL', 0, 0.10), ('0228', 6.712, 7.62)],
+    [('0217', 0.85, 1.70, 0.4118, 0.0, 'interp'), ('0217', 1.55, 2.766, 0.60, 0.02)]),                                    # CarPlay inalambrico (debajo del estereo) / cargador magnetico, pantalla digital: una sola toma
   U([('SIL', 0, 4.00)], [('0220', 2.30, 1.50, 0.90, 0.03), ('0215', 1.50, 1.30, 1.0, 0.03), ('0212', 0.30, 1.20, 1.0, 0.03)]),  # musica: asientos traseros, volante, cubre caja
   U([('0231', 1.98, 3.84)], [('0231', 1.98, 1.87, 1.0, 0.02)]),                                                           # Trae tu usado que te lo cotizamos
 ]
@@ -30,11 +31,22 @@ def starts():
     t, out = 0, []
     for u in UNITS: out.append(t); t += udur(u)
     return out, t
+def piece_interp(out, clip, ss, d, speed, push):
+    """como piece() pero la camara lenta se hace con cuadros interpolados (minterpolate) en vez de repetir cuadros."""
+    nf = round(d * FPS); D = nf / FPS
+    rot = 'transpose=2,' if clip in ROT else ''
+    vf = (f"trim={ss}:{ss + d * speed + 0.3},setpts=(PTS-STARTPTS)/{speed},{rot}"
+          f"scale=1242:2208:force_original_aspect_ratio=increase:flags=lanczos,crop=1242:2208,"
+          f"minterpolate=fps={FPS}:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1,"
+          f"scale=w='trunc(1242*(1+{push}*min(t/{D},1))/2)*2':h=-2:eval=frame:flags=bicubic,crop={W}:{H},{GRADE},format=yuv420p")
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', f'{RAW}/{clip}.mp4', '-map', '0:v:0', '-vf', vf, '-an',
+                    '-frames:v', str(nf), '-c:v', 'libx264', '-crf', '12', '-preset', 'fast', '-r', str(FPS), out], check=True)
 def make_cut():
     os.makedirs('pieces', exist_ok=True); vl, al = [], []
     for ui, u in enumerate(UNITS):
-        for pi, (c, ss, d, sp, pu) in enumerate(u['vid']):
-            o = f'pieces/v{ui:02d}_{pi}.mp4'; vl.append(o); piece(o, c, ss, d, sp, pu)
+        for pi, p in enumerate(u['vid']):
+            o = f'pieces/v{ui:02d}_{pi}.mp4'; vl.append(o)
+            (piece_interp if p[5:] == ('interp',) else piece)(o, *p[:5])
         dur = udur(u); parts = []
         for si, (c, a, b) in enumerate(u['aud']):
             o = f'pieces/a{ui:02d}_{si}.wav'; parts.append(o); n = b - a
@@ -105,9 +117,18 @@ def final(out, music=True):
     vg = -14 - float(m.split('Summary:')[1].split('I:')[1].split('LUFS')[0])
     sp = [(0.5 + t0, 0.5 + t0 + udur(u)) for u, t0 in zip(UNITS, st) if all(c == 'SIL' for c, _, _ in u['aud'])]
     env = '+'.join(f'clip((t-{a:.3f})/0.3,0,1)*clip(({b:.3f}-t)/0.3,0,1)' for a, b in sp) or '0'
-    mus = (f"[3:a]aresample=48000,aformat=channel_layouts=stereo,volume=-15dB,volume='1+{g:.4f}*({env})':eval=frame,"
-           f'afade=t=in:d=0.3,afade=t=out:st={body - 0.7:.2f}:d=0.7[m];'
-           '[vx]asplit=2[v0][vv];[m][v0]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=350[md];[md][vv]amix=inputs=2:normalize=0[mix];') if music else '[vx]anull[mix];'
+    lin = os.environ.get('LINEAR', '1') == '1'
+    if lin:   # v3 (Nahuel): musica pareja y bajita todo el video, de fondo: sin ducking ni subida en las pausas, tramo estable despues del drop
+        s0 = float(os.environ.get('MUS0', 66.0))
+        m = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-ss', f'{s0}', '-t', f'{body:.2f}', '-i', SONG, '-af', 'ebur128', '-f', 'null', '-'],
+                           capture_output=True, text=True).stderr
+        mg = float(os.environ.get('MUSL', -30)) - float(m.split('Summary:')[1].split('I:')[1].split('LUFS')[0])
+        mus = (f'[3:a]aresample=48000,aformat=channel_layouts=stereo,volume={mg:.2f}dB,afade=t=in:d=0.3,afade=t=out:st={body - 0.7:.2f}:d=0.7[m];'
+               '[vx][m]amix=inputs=2:normalize=0:duration=first[mix];') if music else '[vx]anull[mix];'   # duration=first: la musica dura body+1 s
+    else:
+        mus = (f"[3:a]aresample=48000,aformat=channel_layouts=stereo,volume=-15dB,volume='1+{g:.4f}*({env})':eval=frame,"
+               f'afade=t=in:d=0.3,afade=t=out:st={body - 0.7:.2f}:d=0.7[m];'
+               '[vx]asplit=2[v0][vv];[m][v0]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=350[md];[md][vv]amix=inputs=2:normalize=0[mix];') if music else '[vx]anull[mix];'
     fc = ('[0:v]setsar=1[c];[1:v]setsar=1[b];[4:v]setsar=1,fps=30,format=yuv420p[o];[c][b]concat=n=2:v=1:a=0[cb];[cb][o]concat=n=2:v=1:a=0[v];'
           '[0:a]aresample=48000,aformat=channel_layouts=stereo[ca];[2:a]aresample=48000,aformat=channel_layouts=stereo[ba];'
           f'[ca][ba]concat=n=2:v=0:a=1,volume={vg:.2f}dB,alimiter=limit=0.84:level=disabled,aresample=48000[vx];' + mus +
