@@ -14,13 +14,13 @@ V1 = [  # Trayectoria: de Honda, Kawasaki, Suzuki y Kymco a Keller
 ]
 V2 = [  # Keller honra a Córdoba
     ('c2', 7.82, 11.10, None, {'start': 7.70, 'cut': [(9.24, 9.50)]}),  # hoy día se habla mucho de (de,) Keller realmente.
-    ('c2', 11.28, 13.26, ('e19', 5.9, 0.9, 'crop=iw/1.25:ih/1.25:(iw-iw/1.25)/2:ih-ih/1.25,')),     # Y Keller es un producto -> Exotic de frente con el emblema Keller
+    ('c2', 11.28, 13.26, None),                        # Y Keller es un producto (Nahuel 17-12: sin b-roll, motos solo en la gama de productos)
  ('c2', 13.70, 15.22, None),                  # que honra a Córdoba                        # Y Keller es un producto que honra a Córdoba
-    ('c2', 15.72, 17.50, ('cy09', 0.2, 0.8)),          # en materia de calidad industrial -> motor/transmision
+    ('c2', 15.72, 17.50, None),                        # en materia de calidad industrial
     ('c2', 17.72, 18.22, None),                        # honra.
-    ('c2', 33.78, 35.74, ('cy08', 0.3, 1.0)),          # porque tiene cosas fantásticas -> tablero
+    ('c2', 33.78, 35.74, None),                        # porque tiene cosas fantásticas
     ('c3', 7.72, 11.74, None),                         # Realmente estamos muy conformes y muy contentos
-    ('c3', 11.80, 15.68, [('mo', 6.0, 1.0, '', 12.89), ('ex07', 1.5, 1.0, '', 14.36), ('cy13', 0.3, 1.0)]),   # REALES: Miracle 150 roja (lateral), Exotic 3/4 del local, Sygnus #   # gama de productos: Miracle, Crono Full, Sygnus            # con la gama de productos que nos está proponiendo la gente de Keller -> salon
+    ('c3', 11.80, 15.68, [('i2', 12.45, 1.0, '', 12.78), ('ex07', 1.5, 1.0, '', 13.725), ('cy13', 0.3, 1.0, '', 14.93), ('mo', 6.0, 1.0)]),   # con la gama de productos que nos está proponiendo la gente de Keller -> REALES, una de cada modelo (Nahuel 17-12): Crono roja del salón (clip 01-12 n°2), Exotic, Sygnus, Miracle; cortes en el pulso de Sweet Dreams (16.73/17.675/18.63 s)
     ('c3', 16.12, 19.82, None),                        # que son personas entusiastas, que tienen mucho oficio.
     ('c3', 24.26, 25.88, None),                        # Para nosotros es un distingo
     ('c3', 26.06, 28.06, None),                        # poder representar la marca Keller (cierra con José: en el cartel IsaFranco Keller el subtitulo tapaba el logo)
