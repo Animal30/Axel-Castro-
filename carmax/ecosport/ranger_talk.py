@@ -14,13 +14,16 @@ def U(aud, vid): return dict(aud=aud, vid=vid)
 # v3 (Nahuel 17/12): sin "ademas de una" (queda "...magnetico, pantalla digital"); "CarPlay inalambrico" ya no va sobre el tablero del
 # acompanante (0218) sino debajo del estereo: la MISMA toma 0217 empieza antes (0.85, consola debajo del estereo) en camara lenta
 # interpolada y sigue sin corte en 1.55 como en v2. Musica pareja y bajita todo el video (sin subirla en las pausas, sin ducking).
+# v4 (Nahuel 17/12): que diga "ademas pantalla digital": vuelve "ademas" (6.03-6.478, fin de la "s" antes del cierre de la "d" de "de") y se
+# saca solo "de una"; 0.05 s de silencio + cierre de la "p" = transicion natural. Todo lo demas igual que v3.
+# La toma de la pantalla (0217 desde 1.55) dura 0.4 s mas para cubrir "ademas" (llega a 3.45 s de la toma, sin personas).
 # ('SIL', 0, s) = pausa (silencio digital). Cortes de audio medidos por energia: 0228 sale en 3.71 (antes de "es") y vuelve en 6.712 (cierre
 # de la "p" de "pantalla", el ataque es 6.735); 0231 entra en 1.98 (ataque de "Trae").
 UNITS = [
   U([('0223', 0.07, 5.30)], [('0223', 0.07, 2.74, 1.0, 0.02), ('0208', 0.40, 2.49, 0.80, 0.05)]),                         # Ranger Black 2026, 4x4, con tan solo 10.000 km y puede ser tuya
   U([('SIL', 0, 2.87)], [('0209', 2.50, 1.20, 1.0, 0.03), ('0210', 0.10, 0.85, 1.0, 0.03), ('0207', 0.00, 0.80, 1.0, 0.03)]),   # musica: optica LED, lateral RANGER, llanta
-  U([('0228', 0.27, 3.71), ('SIL', 0, 0.10), ('0228', 6.712, 7.62)],
-    [('0217', 0.85, 1.70, 0.4118, 0.0, 'interp'), ('0217', 1.55, 2.766, 0.60, 0.02)]),                                    # CarPlay inalambrico (debajo del estereo) / cargador magnetico, pantalla digital: una sola toma
+  U([('0228', 0.27, 3.71), ('0228', 6.03, 6.478), ('SIL', 0, 0.05), ('0228', 6.712, 7.62)],
+    [('0217', 0.85, 1.70, 0.4118, 0.0, 'interp'), ('0217', 1.55, 3.16, 0.60, 0.02)]),                                     # CarPlay inalambrico (debajo del estereo) / cargador magnetico, ademas pantalla digital: una sola toma
   U([('SIL', 0, 4.00)], [('0220', 2.30, 1.50, 0.90, 0.03), ('0215', 1.50, 1.30, 1.0, 0.03), ('0212', 0.30, 1.20, 1.0, 0.03)]),  # musica: asientos traseros, volante, cubre caja
   U([('0231', 1.98, 3.84)], [('0231', 1.98, 1.87, 1.0, 0.02)]),                                                           # Trae tu usado que te lo cotizamos
 ]
@@ -79,7 +82,11 @@ def caption_words():
             off += b - a
     return words
 def render():
-    words = caption_words(); groups = chunk(words); _, total = starts(); n = round(total * FPS)
+    words = caption_words(); groups = []; _, total = starts(); n = round(total * FPS)
+    for g in chunk(words):   # un grupo que no entra en una linea (ADEMAS PANTALLA DIGITAL) se parte: primera palabra sola
+        txt = [w[2].strip('.,?!¿¡').upper() for w in g]
+        if len(g) > 1 and sum(kit.F_CAP.getlength(t) for t in txt) + 22 * (len(g) - 1) > 900: groups += [g[:1], g[1:]]
+        else: groups.append(g)
     dec = subprocess.Popen(['ffmpeg', '-loglevel', 'error', '-i', 'cut.mov', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
     enc = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
                             '-c:v', 'libx264', '-crf', '14', '-preset', 'medium', '-pix_fmt', 'yuv420p', 'body.mp4'], stdin=subprocess.PIPE)
