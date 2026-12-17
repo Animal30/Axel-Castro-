@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "historyId": "ba689874-dc99-4b33-ba5e-39c52dd0276f",
+  "currentRevision": null,
+  "pendingChanges": false,
+  "files": {
+    "assets/gsap.min.js": {
+      "hash": "92bb9a96476f983d212a2bc4f54c889039c1696dd4461d40a736860938570fbb",
+      "content": "/root/.cache/hyperframes/history/ba689874-dc99-4b33-ba5e-39c52dd0276f/blobs/92/92bb9a96476f983d212a2bc4f54c889039c1696dd4461d40a736860938570fbb"
+    },
+    "assets/logo-white.png": {
+      "hash": "7213b9aeb515a7638222d2a72470729e37ebfec1d11b155c8bae2452bb7ac054",
+      "content": "/root/.cache/hyperframes/history/ba689874-dc99-4b33-ba5e-39c52dd0276f/blobs/72/7213b9aeb515a7638222d2a72470729e37ebfec1d11b155c8bae2452bb7ac054"
+    },
+    "assets/transcript.json": {
+      "hash": "d55a1c4bda32965e29a00397d244ab46d3c529c470d8e098b67417bead67d496",
+      "content": "/root/.cache/hyperframes/history/ba689874-dc99-4b33-ba5e-39c52dd0276f/blobs/d5/d55a1c4bda32965e29a00397d244ab46d3c529c470d8e098b67417bead67d496"
+    },
+    "assets/voz.mp3": {
+      "hash": "5d5b24d2ea346194da85256ff5e62d754634fee082f43ae7d1e0995334e486dc",
+      "content": "/root/.cache/hyperframes/history/ba689874-dc99-4b33-ba5e-39c52dd0276f/blobs/5d/5d5b24d2ea346194da85256ff5e62d754634fee082f43ae7d1e0995334e486dc"
+    },
+    "build_html.py": {
+      "hash": "058251e994f7aa99a6de1c006609d43faf0e47d7e2c3dca3085806a2e6b19e08",
+      "content": "/root/.cache/hyperframes/history/ba689874-dc99-4b33-ba5e-39c52dd0276f/blobs/05/058251e994f7aa99a6de1c006609d43faf0e47d7e2c3dca3085806a2e6b19e08"
+    },
+    "hyperframes.json": {
+      "hash": "ba9a41e389be59570771619d92945422dc0d25e6384cdf0adaf86359ece93c66",
+      "content": "/root/.cache/hyperframes/history/ba689874-dc99-4b33-ba5e-39c52dd0276f/blobs/ba/ba9a41e389be59570771619d92945422dc0d25e6384cdf0adaf86359ece93c66"
+    },
+    "index.html": {
+      "hash": "5278f03a5ae5f098fd171d304d66dd0ffc257cc59e44680c0c46dcb4af931710",
+      "content": "/root/.cache/hyperframes/history/ba689874-dc99-4b33-ba5e-39c52dd0276f/blobs/52/5278f03a5ae5f098fd171d304d66dd0ffc257cc59e44680c0c46dcb4af931710"
+    },
+    "package.json": {
+      "hash": "4c86914d4a72e08a6a639f9505e39e1df1a03b63a8fdfd4e1999995c474fd869",
+      "content": "/root/.cache/hyperframes/history/ba689874-dc99-4b33-ba5e-39c52dd0276f/blobs/4c/4c86914d4a72e08a6a639f9505e39e1df1a03b63a8fdfd4e1999995c474fd869"
+    },
+    "assets/raw.wav": {
+      "hash": "7839f203331b073af5c39e534439ab6bfe0e82a9648e14daa5d02c070453e562",
+      "content": "/root/.cache/hyperframes/history/ba689874-dc99-4b33-ba5e-39c52dd0276f/blobs/78/7839f203331b073af5c39e534439ab6bfe0e82a9648e14daa5d02c070453e562"
+    }
+  },
+  "revisions": {},
+  "checks": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "snapshots": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "renders": {
+    "latest": {
+      "id": "16ec3d06-9d8d-415e-8f87-87ed439500f2",
+      "completedAt": 1797519455561,
+      "output": "/home/user/Axel-Castro-/iweb-global/consultoria/redes/videos/v1b-ganar-vs-caja/out/reel1.mp4",
+      "status": "completed",
+      "revision": null
+    },
+    "retainedRevisions": []
+  },
+  "pendingArtifactCleanup": []
+}

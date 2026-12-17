@@ -2,11 +2,11 @@
 
 Voz generada con IA: activar la etiqueta de contenido con IA al subir.
 
-## Reel 1: iWeb Global ahora es consultoría financiera y empresarial
+## Reel 1: Vender mucho no es ganar plata
 
-iWeb Global ahora es una consultoría financiera y empresarial para pymes y emprendedores de Argentina y Latinoamérica. Costos, precios, flujo de caja, presupuesto y estrategia. La primera llamada es gratuita: agendá tu diagnóstico en el link de la bio.
+¿Vendés mucho, pero a fin de mes no te queda plata? Vender no es lo mismo que ganar: la ganancia es lo que queda después de los costos y la caja es la plata disponible hoy. Anotá cuánto entra, cuánto sale y cuándo. Si querés ayuda para ordenarlo, la primera llamada es gratuita: pedí tu diagnóstico en el link de la bio.
 
-#consultoriafinanciera #pymes #emprendedores #finanzasparapymes
+#finanzasparapymes #flujodecaja #emprendedores #pymes #consultoriafinanciera
 
 Primer comentario: Agendá tu diagnóstico gratuito: https://iwebglobal.com.ar
 

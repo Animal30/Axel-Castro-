@@ -25,14 +25,14 @@ PILARES = [
 ]
 
 FIJADOS = [
-    (1, "iWeb Global ahora es consultoría financiera y empresarial", "Lun 21/12", "Reel"),
+    (1, "Vender mucho no es ganar plata", "Lun 21/12", "Reel"),
     (2, "Los 6 servicios de iWeb Global", "Mar 22/12", "Carrusel"),
     (3, "Cómo es un diagnóstico financiero (llamada gratuita)", "Dom 27/12", "Reel (el tercer fijado queda así hasta tener un caso real autorizado)"),
 ]
 
 # id, fecha, día, hora, formato, pilar, tema
 CALENDARIO = [
-    (1, "2026-12-21", "Lun", "08:00", "Reel", "Qué hacemos", "iWeb Global ahora es consultoría financiera y empresarial"),
+    (1, "2026-12-21", "Lun", "08:00", "Reel", "Flujo de caja", "Vender mucho no es ganar plata"),
     (2, "2026-12-22", "Mar", "08:00", "Carrusel", "Qué hacemos", "Los 6 servicios de iWeb Global"),
     (3, "2026-12-23", "Mié", "08:00", "Imagen", "Qué hacemos", "La primera llamada es gratuita"),
     (4, "2026-12-27", "Dom", "19:00", "Reel", "Qué hacemos", "Cómo es un diagnóstico financiero"),
@@ -48,17 +48,17 @@ FERIADOS = "Sin publicaciones el 24/12, 25/12, 31/12 y 1/1: solo historias."
 
 # Guiones de reels (voz en off + texto animado). Cada uno: hooks (el primero es el elegido), voz, texto en pantalla, CTA.
 REELS = {
- 1: dict(titulo="iWeb Global ahora es consultoría financiera y empresarial", fijado="FIJADO 1",
-   hooks=["Cambiamos: ahora ordenamos los números de tu negocio.", "iWeb Global tiene una nueva etapa.", "Esto es lo que hacemos desde hoy."],
-   voz=["iWeb Global ahora es una consultoría financiera y empresarial.",
-        "Ayudamos a pymes y emprendedores de Argentina y Latinoamérica.",
-        "A entender sus costos.", "A ordenar su caja.", "Y a planificar cómo crecer.",
-        "Hacemos diagnóstico, costos y precios, flujo de caja, presupuesto, estrategia y tablero de control.",
-        "Todo a distancia y en español.", "La primera llamada es gratuita.",
-        "Agendá tu diagnóstico en iwebglobal.com.ar, link en la bio."],
-   pantalla=["NÚMEROS CLAROS PARA DECIDIR MEJOR", "6 SERVICIOS", "LLAMADA INICIAL GRATUITA", "iwebglobal.com.ar"],
-   cta=("Web", "iwebglobal.com.ar", "Agendá tu diagnóstico en iwebglobal.com.ar, link en la bio."),
-   caption="iWeb Global ahora es una consultoría financiera y empresarial para pymes y emprendedores de Argentina y Latinoamérica. Costos, precios, flujo de caja, presupuesto y estrategia. La primera llamada es gratuita: agendá tu diagnóstico en el link de la bio.\n\n#consultoriafinanciera #pymes #emprendedores #finanzasparapymes"),
+ 1: dict(titulo="Vender mucho no es ganar plata", fijado="FIJADO 1",
+   hooks=["¿Vendés mucho, pero a fin de mes no te queda plata?", "Vender no es lo mismo que ganar.", "Podés vender mucho y quedarte sin caja."],
+   voz=["¿Vendés mucho, pero a fin de mes no te queda plata?", "Vender no es lo mismo que ganar.",
+        "La ganancia es lo que te queda después de todos los costos. La caja es la plata que tenés disponible hoy.",
+        "Puede pasar que vendas mucho y te quedes sin caja: pagás a tus proveedores antes de cobrarle a tus clientes.",
+        "Por eso hay que mirar las dos cosas. Anotá cuánto entra, cuánto sale y cuándo.",
+        "Eso solo ya te muestra dónde se va la plata.",
+        "¿Querés ayuda para ordenarlo? La primera llamada es gratuita. Pedí tu diagnóstico en el link de la bio."],
+   pantalla=["VENDER ≠ GANAR", "GANANCIA", "CAJA", "ENTRA · SALE · CUÁNDO", "LLAMADA INICIAL GRATUITA"],
+   cta=("Web", "iwebglobal.com.ar", "Pedí tu diagnóstico gratuito en el link de la bio."),
+   caption="¿Vendés mucho, pero a fin de mes no te queda plata? Vender no es lo mismo que ganar: la ganancia es lo que queda después de los costos y la caja es la plata disponible hoy. Anotá cuánto entra, cuánto sale y cuándo. Si querés ayuda para ordenarlo, la primera llamada es gratuita: pedí tu diagnóstico en el link de la bio.\n\n#finanzasparapymes #flujodecaja #emprendedores #pymes #consultoriafinanciera"),
  4: dict(titulo="Cómo es un diagnóstico financiero", fijado="FIJADO 3 (temporal)",
    hooks=["Así es un diagnóstico financiero de tu negocio.", "¿Qué pasa en un diagnóstico financiero?", "Esto revisamos en la primera llamada."],
    voz=["Primero, una llamada gratuita. Nos contás cómo funciona tu negocio y qué querés lograr.",

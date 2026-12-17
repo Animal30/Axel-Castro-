@@ -1,0 +1,11 @@
+import sys; sys.path.insert(0,'..')
+from reelkit import build
+G=lambda id,l,t,w,h,inner:f'<div id="{id}" class="glass" style="left:{l}px;top:{t}px;width:{w}px;height:{h}px">{inner}</div>'
+S=[]
+S.append((0,2.9,'<div id="a0" class="pill" style="top:340px">Finanzas</div><div id="a1" class="h" style="top:440px;font-size:92px">¿Vendés mucho,<br>pero <span class="acc">no te queda<br>plata?</span></div>',[("a0",.1,"left"),("a1",.2,"up")]))
+S.append((2.7,13.9,'<div id="b0" class="h" style="top:330px;font-size:66px">Vender no es<br><span class="acc">lo mismo que ganar</span></div>'+G("b1",90,560,870,160,'<b>Ganancia</b><i>lo que te queda después de todos los costos</i>')+G("b2",90,750,870,160,'<b>Caja</b><i>la plata que tenés disponible hoy</i>')+G("b3",90,940,870,120,'<b style="font-size:34px">Podés vender mucho y quedarte sin caja</b>'),[("b0",2.8,"up"),("b1",4.5,"right"),("b2",8.0,"right"),("b3",11.2,"pop")]))
+S.append((13.7,17.4,'<div id="c0" class="h" style="top:330px;font-size:66px">¿Por qué <span class="acc">pasa?</span></div>'+G("c1",90,500,870,130,'<b>1. Pagás a tus proveedores</b>')+G("c2",90,660,870,130,'<b>2. Recién después cobrás</b>'),[("c0",13.8,"up"),("c1",14.3,"right"),("c2",16.0,"right")]))
+S.append((17.2,25.2,'<div id="d0" class="h" style="top:330px;font-size:66px">Mirá <span class="acc">las dos cosas</span></div>'+G("d1",90,500,870,120,'<b>Cuánto entra</b>')+G("d2",90,670,870,120,'<b>Cuánto sale</b>')+G("d3",90,840,870,120,'<b>Y cuándo</b>'),[("d0",17.3,"up"),("d1",20.3,"right"),("d2",21.3,"right"),("d3",22.2,"right")]))
+S.append((25.0,29.8,'<div id="e0" class="h" style="top:340px;font-size:78px">¿Querés ayuda<br><span class="acc">para ordenarlo?</span></div><div id="e1" class="badge" style="top:760px">Primera llamada gratuita</div>',[("e0",25.1,"up"),("e1",28.3,"pop")]))
+S.append((29.6,32.9,'<div id="f0" class="h" style="top:340px;font-size:84px">Pedí tu<br><span class="acc">diagnóstico</span></div><div id="f1" class="btn" style="top:700px">Agendar diagnóstico</div>'+G("f2",90,840,870,110,'<b>iwebglobal.com.ar</b>')+'<div id="f3" class="note" style="top:1010px">Contenido educativo. No es asesoramiento de inversiones, impositivo, contable ni legal. Voz generada con IA.</div>',[("f0",29.7,"up"),("f1",30.1,"pop"),("f2",30.5,"up"),("f3",31.0,"fade")]))
+build('.',32.9,S,'assets/transcript.json',{"plata.¿Querés":"plata."})
