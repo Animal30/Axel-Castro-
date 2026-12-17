@@ -89,6 +89,16 @@ def plan(PH):
             if b['start'] - a['end'] > GAPMAX or forced:
                 subs.append((k, cur, cut_after(a, 0.12), pi)); cur = cut_before(b, 0.14)
         subs.append((k, cur, opt['end'] if 'end' in opt else cut_after(ws[-1], opt.get('post', 0.16)), pi))
+    xs = []                                     # xcut=[(a,b)]: corte dentro de una palabra (ej. 'estaba' -> 'está')
+    for k, s, e, pi in subs:
+        o = PH[pi][4] if len(PH[pi]) > 4 else {}
+        for a, b in sorted(o.get('xcut', [])):
+            if s < a and b < e:
+                xs.append((k, s, a, pi)); s = b
+                for x in words(k):
+                    if a <= x['start'] < b: x['start'] = b
+        xs.append((k, s, e, pi))
+    subs = xs
     out = []
     for k, s, e, pi in subs:
         if out and out[-1][0] == k and out[-1][2] - 0.25 <= s <= out[-1][2] + 0.02: s = out[-1][2]

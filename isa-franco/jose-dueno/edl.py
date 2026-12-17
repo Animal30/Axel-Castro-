@@ -2,7 +2,7 @@
 # Nahuel 16-12 22:43: V1 (el mas largo) solo tomas hechas con IA, V2 solo tomas reales nuestras; nunca mezclar.
 # pic: None = José hablando; (clip, t, velocidad[, crop]) = b-roll que tapa toda la frase
 V1 = [  # Trayectoria: de Honda, Kawasaki, Suzuki y Kymco a Keller
-    ('c1', 15.16, 25.50, None, {'pre': 0.03}),         # Franco hace tantos años que estaba vendiendo motocicletas, pasando por Honda, Kawasaki, Suzuki, Kymco. Son todas marcas extraordinarias.
+    ('c1', 15.16, 25.50, None, {'pre': 0.03, 'xcut': [(17.005, 17.12)]}),  # 'estaba' -> 'está' (Nahuel 17-12: se corta el 'ba')         # Franco hace tantos años que estaba vendiendo motocicletas, pasando por Honda, Kawasaki, Suzuki, Kymco. Son todas marcas extraordinarias.
     ('c1', 25.80, 28.24, None),                        # Y ahora no tenemos poca cosa,
     ('c1', 28.30, 29.40, None),                        # porque la gente de Keller (Nahuel 17-12: motos SOLO en 'ha hecho productos excepcionales')
     ('c1', 29.46, 32.16, [('cf', 2.7, 1.0, 'crop=iw/1.12:ih/1.12:(iw-iw/1.12)/2:0,', 29.92), ('ms', 7.45, 1.0, '', 30.64), ('cg', 0.2, 1.0, '', 31.42), ('xa', 5.07, 0.95, 'crop=iw/1.18:ih/1.18:(iw-iw/1.18)/2:ih-ih/1.18,')]),   # IA, rapidas y sin repetir modelo: Crono Full | Miracle | Sygnus | Exotic

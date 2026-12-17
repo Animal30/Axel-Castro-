@@ -3,7 +3,7 @@ import sys, os
 sys.path.insert(0, '/home/user/jf'); import jf, edl
 M = '/home/user/jf/mus/'
 GR = {
- 'v1': ['franco hace', 'tantos años', 'que estaba', 'vendiendo', 'motocicletas', 'pasando por', 'honda', 'kawasaki', 'suzuki', 'kymco',
+ 'v1': ['franco hace', 'tantos años', 'que está', 'vendiendo', 'motocicletas', 'pasando por', 'honda', 'kawasaki', 'suzuki', 'kymco',
         'son todas marcas', 'extraordinarias', 'y ahora', 'no tenemos', 'poca cosa', 'porque la gente', 'de keller', 'ha hecho productos',
         'excepcionales', 'no todas', 'las fábricas', 'tienen la inquietud', 'de hacer cosas', 'acabadas', 'importantes', 'trascendentes',
         'y esto', 'lo están haciendo', 'nosotros tenemos', 'mucha experiencia', 'en el tema', 'de motos', 'vale la pena', 'que la gente',
@@ -21,7 +21,7 @@ def t_out(PH, pi):
 for v in sys.argv[1:]:
     PH = getattr(edl, v.upper()); cov = f'/home/user/jf/cov/portada-{v}.png'
     if v == 'v1':   # Innerbloom: el bombo entra (63.35 s de la cancion, medido) justo con la primera moto (Nahuel 17-12: motos solo en la frase 3)
-        jf.build(v, PH, cov, M + 'innerbloom.wav', 63.35 - t_out(PH, 3), musl=-23, sub_groups=GR[v])
+        jf.build(v, PH, cov, M + 'innerbloom.wav', 63.35 - t_out(PH, 3), musl=-23, fix={'estaba': 'está'}, sub_groups=GR[v])
     elif v == 'v2':  # Sweet Dreams (upload 72e8139d) desde el inicio
         jf.build(v, PH, cov, '/home/user/bn/mus/sweetdreams.wav', 0.0, musl=-24, sub_groups=GR[v])
     else:            # Nahuel 16-12: nada de electro con bajos, algo suave tipo 505 muy bajito -> intro de Innerbloom (solo pads, sin beat ni bajo, 0-60 s)
