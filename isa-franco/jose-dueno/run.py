@@ -20,8 +20,8 @@ def t_out(PH, pi):
     res, _ = jf.timeline(PH); return next(t for p, k, s, e, t in res if p == pi)
 for v in sys.argv[1:]:
     PH = getattr(edl, v.upper()); cov = f'/home/user/jf/cov/portada-{v}.png'
-    if v == 'v1':   # Innerbloom: el beat entra (62.9 s de la cancion) justo cuando aparece Keller
-        jf.build(v, PH, cov, M + 'innerbloom.wav', 62.9 - t_out(PH, 2), musl=-23, sub_groups=GR[v])
+    if v == 'v1':   # Innerbloom: el bombo entra (63.35 s de la cancion, medido) justo con la primera moto (Nahuel 17-12: motos solo en la frase 3)
+        jf.build(v, PH, cov, M + 'innerbloom.wav', 63.35 - t_out(PH, 3), musl=-23, sub_groups=GR[v])
     elif v == 'v2':  # Sweet Dreams (upload 72e8139d) desde el inicio
         jf.build(v, PH, cov, '/home/user/bn/mus/sweetdreams.wav', 0.0, musl=-24, sub_groups=GR[v])
     else:            # Nahuel 16-12: nada de electro con bajos, algo suave tipo 505 muy bajito -> intro de Innerbloom (solo pads, sin beat ni bajo, 0-60 s)

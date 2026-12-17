@@ -26,7 +26,9 @@ SRC = {**{f'c{i}': f'{J}/raw/c{i}.mp4' for i in range(1, 8)},
        'cf': f'{J}/kel/clean/cf.mp4', 'ms': f'{J}/kel/clean/ms.mp4', 'mo': '/home/user/loc/raw/Miracle 150/Miracle 150 todos los colores',
        'e19': EXO + '151432_1797171595775_editor.mp4', 'cy13': CYG + '150300_1797171728849_editor.mp4',
        # Exotic hechas con IA (Drive carpeta Keller Exotic 150 Scooter): estudio de colores (logo IsaFranco arriba: recortar) y bajo el agua
-       'xa': f'{J}/kel/ai/ex_ai1.mov', 'xu': f'{J}/kel/ai/ex_ai2.mov'}
+       'xa': f'{J}/kel/ai/ex_ai1.mov', 'xu': f'{J}/kel/ai/ex_ai2.mov',
+       # Sygnus 150 hecha con IA (Higgsfield 17-12, a partir de nuestra toma real 150112 @3 s): foto de estudio, clip quieto de 3 s
+       'cg': f'{J}/kel/cyg/cg.mp4'}
 vg.src = lambda k: f'"{SRC[k]}"'
 COVER = 0.5; END = 2.4; GAPMAX = 0.42; KEEP = 0.13; Z2 = 1.13
 _orig_render = vg.render

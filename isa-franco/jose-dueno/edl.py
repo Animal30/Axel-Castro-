@@ -4,13 +4,13 @@
 V1 = [  # Trayectoria: de Honda, Kawasaki, Suzuki y Kymco a Keller
     ('c1', 15.16, 25.50, None, {'pre': 0.03}),         # Franco hace tantos años que estaba vendiendo motocicletas, pasando por Honda, Kawasaki, Suzuki, Kymco. Son todas marcas extraordinarias.
     ('c1', 25.80, 28.24, None),                        # Y ahora no tenemos poca cosa,
-    ('c1', 28.30, 29.40, ('xa', 5.07, 0.69, 'crop=iw/1.18:ih/1.18:(iw-iw/1.18)/2:ih-ih/1.18,')),   # porque la gente de Keller -> IA: Exotic gris de frente con el emblema Keller
-    ('c1', 29.46, 32.16, [('cf', 2.66, 1.0, 'crop=iw/1.12:ih/1.12:(iw-iw/1.12)/2:0,', 30.64), ('ms', 7.4, 1.0)]),   # IA: Crono Full de frente | Miracle roja 3/4 #   # ha hecho productos -> Crono Full 110 frente Keller | excepcionales -> Miracle 150 roja         # ha hecho productos excepcionales -> asiento Keller + SYGNUS (desde que el logo se ve entero)
+    ('c1', 28.30, 29.40, None),                        # porque la gente de Keller (Nahuel 17-12: motos SOLO en 'ha hecho productos excepcionales')
+    ('c1', 29.46, 32.16, [('cf', 2.7, 1.0, 'crop=iw/1.12:ih/1.12:(iw-iw/1.12)/2:0,', 29.92), ('ms', 7.45, 1.0, '', 30.64), ('cg', 0.2, 1.0, '', 31.42), ('xa', 5.07, 0.95, 'crop=iw/1.18:ih/1.18:(iw-iw/1.18)/2:ih-ih/1.18,')]),   # IA, rapidas y sin repetir modelo: Crono Full | Miracle | Sygnus | Exotic
     ('c1', 53.42, 56.94, None),                        # no todas las fábricas tienen la inquietud de hacer cosas
-    ('c1', 57.68, 60.94, [('xa', 3.52, 0.72, 'crop=iw/1.3:ih/1.3:(iw-iw/1.3)/2:300,', 58.49), ('xu', 3.1, 1.0, '', 59.75), ('ms', 4.12, 1.0)]),   # IA: acabadas Exotic beige (emblema) | importantes Exotic bajo el agua | trascendentes Miracle negra #   # acabadas Sygnus | importantes Exotic | trascendentes Miracle          # acabadas, importantes, trascendentes -> lateral EXOTIC y escape cromado
+    ('c1', 57.68, 60.94, None),                        # acabadas, importantes, trascendentes,
     ('c1', 61.10, 62.30, None),                        # y esto lo están haciendo.
     ('c3', 45.18, 50.18, None),                        # Nosotros tenemos mucha experiencia en el tema de motos. Vale la pena que la gente venga y que vea
-    ('c3', 50.26, 52.80, [('xa', 0.58, 1.0, 'crop=iw/1.18:ih/1.18:(iw-iw/1.18)/2:ih-ih/1.18,', 51.05), ('cf', 5.4, 1.0, '', 51.62), ('xa', 1.6, 1.0, 'crop=iw/1.18:ih/1.18:(iw-iw/1.18)/2:ih-ih/1.18,', 52.15), ('ms', 2.9, 1.0)]),   # IA: Exotic roja, Crono Full, Exotic gris, Miracle azul #   # los distintos productos de Keller: Crono Full, Miracle, Sygnus, Exotic           # los distintos productos de Keller -> filas del salon (c6 descartado: se ve gente afuera por la ventana)
+    ('c3', 50.26, 52.80, None),                        # los distintos productos de Keller,
 ]
 V2 = [  # Keller honra a Córdoba
     ('c2', 7.82, 11.10, None, {'start': 7.70, 'cut': [(9.24, 9.50)]}),  # hoy día se habla mucho de (de,) Keller realmente.
