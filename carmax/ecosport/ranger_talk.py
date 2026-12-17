@@ -8,13 +8,23 @@ from common import *
 HERE = os.path.dirname(os.path.abspath(__file__))
 # unit: aud = [(clip, a, b)...] concatenadas; vid = [(clip, ss, dur_out, speed, push)] (el video no tiene por qué ser continuo con el audio)
 def U(aud, vid): return dict(aud=aud, vid=vid)
+# v2 (Nahuel 17/12, pedido de Gonza): sin el precio ("56 millones y medio") y sin "es 4x4 y cuenta con caja de sexta" (el 4x4 ya esta en el
+# gancho); la pantalla aparece en UNA sola toma (0217 desde 1.55: bandeja del cargador justo abajo y la palanca casi fuera de cuadro) para "cargador de celular magnetico,
+# ademas de una pantalla digital"; "CarPlay inalambrico" va sobre el tablero panoramico del acompanante en movimiento (0218, sin pantalla; el
+# 26/11 Nahuel habia pedido tomas de interior en movimiento ahi). Dos pausas con musica sola y tomas que no estaban: optica LED, lateral
+# RANGER, llanta / asientos traseros, volante, cubre caja.
+# ('SIL', 0, s) = pausa (silencio digital; la musica sube en final()). Cortes de audio medidos por energia: 0228 sale en 3.71 (antes de "es")
+# y vuelve en 6.03 (ataque de "ademas"); 0231 entra en 1.98 (ataque de "Trae").
 UNITS = [
-  U([('0223', 0.08, 4.45)], [('0223', 0.08, 2.80, 1.0, 0.02), ('0208', 0.40, 1.57, 0.80, 0.05)]),                         # Ranger Black 2026 4x4 con tan solo 10.000 km
-  U([('0228', 0.28, 7.56)], [('0219', 1.30, 2.00, 0.85, 0.04), ('0218', 2.00, 1.50, 0.85, 0.04), ('0211', 0.05, 1.50, 0.90, 0.05), ('0217', 0.10, 1.00, 0.80, 0.04),
-                              ('0217', 1.90, 1.28, 0.70, 0.0)]),                                                          # CarPlay, cargador, 4x4, caja de sexta, pantalla digital
-  U([('0231', 0.36, 3.80)], [('0231', 0.36, 3.44, 1.0, 0.02)]),                                                           # 56 millones y medio, trae tu usado
+  U([('0223', 0.07, 5.30)], [('0223', 0.07, 2.74, 1.0, 0.02), ('0208', 0.40, 2.49, 0.80, 0.05)]),                         # Ranger Black 2026, 4x4, con tan solo 10.000 km y puede ser tuya
+  U([('SIL', 0, 2.87)], [('0209', 2.50, 1.20, 1.0, 0.03), ('0210', 0.10, 0.85, 1.0, 0.03), ('0207', 0.00, 0.80, 1.0, 0.03)]),   # musica: optica LED, lateral RANGER, llanta
+  U([('0228', 0.27, 3.71), ('0228', 6.03, 7.62)],
+    [('0218', 0.45, 1.70, 1.0, 0.03), ('0217', 1.55, 3.33, 0.60, 0.02)]),                                                 # CarPlay inalambrico (tablero) / cargador magnetico + pantalla digital (una toma)
+  U([('SIL', 0, 4.00)], [('0220', 2.30, 1.50, 0.90, 0.03), ('0215', 1.50, 1.30, 1.0, 0.03), ('0212', 0.30, 1.20, 1.0, 0.03)]),  # musica: asientos traseros, volante, cubre caja
+  U([('0231', 1.98, 3.84)], [('0231', 1.98, 1.87, 1.0, 0.02)]),                                                           # Trae tu usado que te lo cotizamos
 ]
 FIX = {'10': '10.000'}; SKIP = {'000'}
+TSTART = {('0228', 'además'): 6.05}   # el STT lo marca en 6.18, el ataque real (energia) es 6.05
 def udur(u): return sum(round(p[2] * FPS) for p in u['vid']) / FPS
 def starts():
     t, out = 0, []
@@ -28,6 +38,9 @@ def make_cut():
         dur = udur(u); parts = []
         for si, (c, a, b) in enumerate(u['aud']):
             o = f'pieces/a{ui:02d}_{si}.wav'; parts.append(o); n = b - a
+            if c == 'SIL':   # pausa: silencio digital
+                subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'lavfi', '-i', 'anullsrc=r=48000:cl=stereo', '-t', f'{n:.3f}',
+                                '-c:a', 'pcm_s24le', o], check=True); continue
             subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', f'{RAW}/{c}.mp4', '-map', '0:a:0', '-af',
                             f'atrim={a}:{b},asetpts=PTS-STARTPTS,highpass=f=80,afade=t=in:d=0.02,afade=t=out:st={n - 0.04:.3f}:d=0.04',
                             '-ar', '48000', '-ac', '2', '-c:a', 'pcm_s24le', o], check=True)
@@ -45,17 +58,14 @@ def caption_words():
     for u, t0 in zip(UNITS, st):
         off = 0
         for c, a, b in u['aud']:
+            if c == 'SIL': off += b - a; continue
             for w in json.load(open(f'{TX}/{c}.json'))['words']:
                 if w['type'] != 'word' or w['text'] in SKIP or w['text'] in {'000'}: continue
                 if w['start'] < a - 0.03 or w['end'] > b + 0.05: continue
-                words.append([t0 + off + w['start'] - a, t0 + off + min(w['end'], b) - a, FIX.get(w['text'], w['text'])])
+                ws = TSTART.get((c, w['text']), w['start'])
+                words.append([t0 + off + ws - a, t0 + off + min(w['end'], b) - a, FIX.get(w['text'], w['text'])])
             off += b - a
-    out, i = [], 0     # '56 millones y medio' en una sola línea
-    while i < len(words):
-        if words[i][2].lower().startswith('cincuenta') and i + 5 < len(words):
-            out.append([words[i][0], words[i + 3][1], '56 millones']); out.append([words[i + 4][0], words[i + 5][1], 'y medio.']); i += 6
-        else: out.append(words[i]); i += 1
-    return out
+    return words
 def render():
     words = caption_words(); groups = chunk(words); _, total = starts(); n = round(total * FPS)
     dec = subprocess.Popen(['ffmpeg', '-loglevel', 'error', '-i', 'cut.mov', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
@@ -71,7 +81,12 @@ F1 = ImageFont.truetype(f'{HERE}/../../golden-motors/fonts/BarlowCondensed-Extra
 F2 = ImageFont.truetype(f'{HERE}/../../golden-motors/fonts/BarlowCondensed-ExtraBold.ttf', 190)
 F3 = ImageFont.truetype(f'{HERE}/../../golden-motors/fonts/BarlowCondensed-ExtraBold.ttf', 270)
 COVER = (os.environ.get('CC', '0222'), float(os.environ.get('CT', 0.8)))
+def cover_mp4():
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-loop', '1', '-i', 'cover.png', '-f', 'lavfi', '-i', 'anullsrc=r=48000:cl=stereo',
+                    '-t', '0.5', '-r', str(FPS), '-c:v', 'libx264', '-crf', '14', '-pix_fmt', 'yuv420p', '-c:a', 'aac', 'cover.mp4'], check=True)
 def cover():
+    if os.environ.get('CPNG'):   # v2 (17/12): la misma portada aprobada (portada-presentando.png entregada), sin redibujarla
+        Image.open(os.environ['CPNG']).convert('RGB').save('cover.png'); cover_mp4(); return
     # v2 (Nahuel 26-11): cuadro exacto de su captura = cut.mov frame 449 (portada v3: captura de Nahuel con 'cotizamos') (hallado por correlación de imagen)
     raw = subprocess.check_output(['ffmpeg', '-loglevel', 'error', '-i', 'cut.mov', '-map', '0:v:0', '-vf', 'select=eq(n\\,449)', '-frames:v', '1', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'])
     img = Image.frombytes('RGB', (W, H), raw).convert('RGBA'); img.convert('RGB').save('cover_clean.png'); d = ImageDraw.Draw(img)
@@ -83,14 +98,22 @@ def cover():
                     '-t', '0.5', '-r', str(FPS), '-c:v', 'libx264', '-crf', '14', '-pix_fmt', 'yuv420p', '-c:a', 'aac', 'cover.mp4'], check=True)
 def final(out, music=True):
     st, total = starts(); body = 0.5 + total; drop_at = 0.5 + st[1]; s0 = DROP - drop_at
-    mus = (f'[3:a]aresample=48000,aformat=channel_layouts=stereo,volume=-15dB,afade=t=in:d=0.3,afade=t=out:st={body - 0.7:.2f}:d=0.7[m];'
+    # pausas con musica sola: la musica sube SILDB con rampas de 0.3 s
+    g = 10 ** (float(os.environ.get('SILDB', 8.5)) / 20) - 1   # 8.5 dB: pausas a unos -17 LUFS, 3 dB debajo de la voz
+    # voz: ganancia fija medida + limitador (loudnorm dinamico subia +2 dB la frase que viene despues de una pausa en silencio)
+    m = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', 'cut.mov', '-map', '0:a', '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True).stderr
+    vg = -14 - float(m.split('Summary:')[1].split('I:')[1].split('LUFS')[0])
+    sp = [(0.5 + t0, 0.5 + t0 + udur(u)) for u, t0 in zip(UNITS, st) if all(c == 'SIL' for c, _, _ in u['aud'])]
+    env = '+'.join(f'clip((t-{a:.3f})/0.3,0,1)*clip(({b:.3f}-t)/0.3,0,1)' for a, b in sp) or '0'
+    mus = (f"[3:a]aresample=48000,aformat=channel_layouts=stereo,volume=-15dB,volume='1+{g:.4f}*({env})':eval=frame,"
+           f'afade=t=in:d=0.3,afade=t=out:st={body - 0.7:.2f}:d=0.7[m];'
            '[vx]asplit=2[v0][vv];[m][v0]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=350[md];[md][vv]amix=inputs=2:normalize=0[mix];') if music else '[vx]anull[mix];'
     fc = ('[0:v]setsar=1[c];[1:v]setsar=1[b];[4:v]setsar=1,fps=30,format=yuv420p[o];[c][b]concat=n=2:v=1:a=0[cb];[cb][o]concat=n=2:v=1:a=0[v];'
           '[0:a]aresample=48000,aformat=channel_layouts=stereo[ca];[2:a]aresample=48000,aformat=channel_layouts=stereo[ba];'
-          '[ca][ba]concat=n=2:v=0:a=1,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[vx];' + mus +
+          f'[ca][ba]concat=n=2:v=0:a=1,volume={vg:.2f}dB,alimiter=limit=0.84:level=disabled,aresample=48000[vx];' + mus +
           '[4:a]aresample=48000,aformat=channel_layouts=stereo,loudnorm=I=-14:TP=-1.5,aresample=48000[oa];[mix][oa]concat=n=2:v=0:a=1[a]')
     inp = ['-i', 'cover.mp4', '-i', 'body.mp4', '-i', 'cut.mov', '-ss', f'{s0:.3f}', '-t', f'{body + 1:.2f}', '-i', SONG, '-i', OUTRO]
-    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error'] + inp + ['-filter_complex', fc, '-map', '[v]', '-map', '[a]', '-c:v', 'libx264', '-crf', '17', '-preset', 'slow',
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error'] + inp + ['-filter_complex', fc, '-map', '[v]', '-map', '[a]', '-c:v', 'libx264', '-crf', os.environ.get('CRF', '17'), '-preset', 'slow'] + (['-maxrate', os.environ['MAXRATE'], '-bufsize', os.environ.get('BUFSIZE', '14M')] if os.environ.get('MAXRATE') else []) + [
                     '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', out], check=True)
 if __name__ == '__main__':
     os.chdir(os.environ.get('WORK', f'{SCR}/es/ranger_talk')); os.makedirs('.', exist_ok=True); s = sys.argv[1]
