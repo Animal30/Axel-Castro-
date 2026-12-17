@@ -30,6 +30,9 @@ CSS = """
 *{box-sizing:border-box;margin:0;padding:0}
 body{width:1080px;height:1350px;position:relative;overflow:hidden;font-family:'Inter','Inter Display',Arial,sans-serif;background:#f6f8fb;color:#0a1b33}
 body.dark{background:#0c1627;color:#fff}
+body.cover{background:#fff}
+.cover .rule{background:#e3e9f2}
+.hint{position:absolute;right:80px;top:1250px;font-size:27px;font-weight:700;color:#1d5ba4;letter-spacing:.04em}
 .logo{position:absolute;top:78px;left:80px;height:74px}
 .wrap{position:absolute;left:80px;right:80px;top:250px;height:850px;display:flex;flex-direction:column;justify-content:center}
 .kicker{font-size:27px;letter-spacing:.2em;font-weight:700;color:#1d5ba4;margin-bottom:26px}
@@ -53,15 +56,17 @@ def fmt(s):
     return re.sub(r"\[\[(.+?)\]\]", r"<em>\1</em>", html.escape(s, quote=False))
 
 
-def render(s):
-    dark = s["t"] in ("portada", "cta")
+def render(s, cover=False):
+    # cover=True: portada de carrusel con fondo blanco (las portadas de los reels son azules)
+    light = cover and s["t"] == "portada"
+    dark = s["t"] in ("portada", "cta") and not light
     cls = "title xl" if s["t"] == "portada" else "title"
     num = f'<div class="num">{s["n"]}</div>' if s.get("n") and s["t"] == "dato" else ""
     btn = '<div><span class="btn">iwebglobal.com.ar</span></div>' if s["t"] == "cta" else ""
-    return (f'<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body class="{"dark" if dark else ""}">'
+    return (f'<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body class="{"dark" if dark else ("cover" if light else "")}">'
             f'<img class="logo" src="{LOGO_BLANCO if dark else LOGO_AZUL}">{num}'
             f'<div class="wrap"><div class="kicker">{html.escape(s["kicker"])}</div><div class="{cls}">{fmt(s["title"])}</div>'
-            f'<div class="sub">{html.escape(s["sub"])}</div>{btn}</div><div class="rule"></div><div class="foot">iWeb Global</div></body></html>')
+            f'<div class="sub">{html.escape(s["sub"])}</div>{btn}</div><div class="rule"></div><div class="foot">iWeb Global</div>{'<div class="hint">Deslizá →</div>' if light else ''}</body></html>')
 
 
 tmp = pathlib.Path(tempfile.mkdtemp())
@@ -73,7 +78,7 @@ for _id, c in CARRUSELES.items():
     alt = []
     for i, s in enumerate(c["slides"], start=1):
         f = tmp / f"{c['carpeta']}-{i:02d}.html"
-        f.write_text(render(s), encoding="utf-8")
+        f.write_text(render(s, cover=True), encoding="utf-8")
         jobs.append([str(f), str(d / f"slide-{i:02d}.png")])
         alt.append(f"Slide {i} de {n}: {re.sub(r'[\\[\\]]', '', s['title'])}. {s['sub']}")
     (d / "caption-tiktok.txt").write_text(c["caption_tiktok"] + "\n", encoding="utf-8")
