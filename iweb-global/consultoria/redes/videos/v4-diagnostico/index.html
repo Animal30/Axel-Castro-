@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="es"><head><meta charset="UTF-8"/><meta name="viewport" content="width=1080, height=1920"/>
+<title>iWeb Global - reel consultoría</title>
+<script src="assets/gsap.min.js"></script>
+<style>
+:root{--accent:#7db2f0;--blue:#1D5BA4;--navy:#0A1B33}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#05101f;font-family:Inter,Arial,sans-serif;color:#fff}
+#logo{position:absolute;left:120px;top:190px;width:158px;height:84px;z-index:20}
+.scene{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.h{position:absolute;left:90px;right:120px;font-weight:900;line-height:1.04;letter-spacing:-.02em}
+.acc{color:var(--accent)}
+.pill{position:absolute;left:90px;display:inline-flex;padding:12px 30px;border:3px solid rgba(125,178,240,.6);border-radius:100px;font-weight:700;font-size:34px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.cap{position:absolute;left:90px;right:190px;top:1190px;height:160px;display:flex;flex-wrap:wrap;align-content:center;column-gap:.3em;justify-content:center;text-align:center;font-weight:900;font-size:58px;line-height:1.15;text-shadow:0 4px 22px rgba(0,0,0,.7);z-index:30}
+.w{opacity:.45}
+.dots{background-image:radial-gradient(rgba(255,255,255,.13) 2px,transparent 2.4px);background-size:38px 38px}
+.glass{position:absolute;border-radius:26px;background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.05));border:1.5px solid rgba(255,255,255,.24);padding:14px 26px;display:flex;flex-direction:column;justify-content:center}
+.glass b{font-size:40px;font-weight:800;line-height:1.1}
+.glass i{font-size:30px;font-style:normal;font-weight:600;color:var(--accent);line-height:1.2;margin-top:6px}
+.btn{position:absolute;left:90px;width:870px;height:100px;border-radius:100px;background:var(--blue);display:flex;align-items:center;justify-content:center;font-size:42px;font-weight:900}
+.note{position:absolute;left:90px;right:190px;font-size:28px;line-height:1.25;color:#b9c9e0;font-weight:600}
+.badge{position:absolute;left:90px;padding:18px 40px;border-radius:100px;background:var(--accent);color:var(--navy);font-weight:900;font-size:46px}
+.num{position:absolute;left:90px;font-weight:900;font-size:260px;line-height:1;color:var(--accent);letter-spacing:-.04em}
+.bar{position:absolute;left:90px;height:60px;border-radius:14px;background:linear-gradient(90deg,var(--blue),var(--accent))}
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="25.4" data-width="1080" data-height="1920">
+<div style="position:absolute;inset:0;background:radial-gradient(ellipse at 80% 8%,#17407a 0%,#0A1B33 55%,#050d1a 100%)"></div>
+<div class="dots" style="position:absolute;inset:0;opacity:.9"></div>
+<img id="logo" class="clip" data-start="0" data-duration="25.4" data-track-index="1" src="assets/logo-white.png" alt="iWeb Global"/>
+<div id="s0" class="scene clip" data-layout-allow-safe-zone data-start="0.00" data-duration="3.50" data-track-index="2"><div id="a0" class="pill" style="top:340px">Diagnóstico</div><div id="a1" class="h" style="top:440px;font-size:100px">¿Cómo es un<br><span class="acc">diagnóstico<br>financiero?</span></div></div>
+<div id="s1" class="scene clip" data-layout-allow-safe-zone data-start="3.50" data-duration="18.90" data-track-index="3"><div id="b0" class="h" style="top:330px;font-size:68px">Así <span class="acc">funciona</span></div><div id="c0" class="glass" style="left:90px;top:440px;width:870px;height:120px"><b style="font-size:36px">1. Llamada gratuita</b><i style="font-size:26px;margin-top:2px">contás cómo funciona tu negocio</i></div><div id="c1" class="glass" style="left:90px;top:575px;width:870px;height:120px"><b style="font-size:36px">2. Revisión de números</b><i style="font-size:26px;margin-top:2px">ventas, costos y gastos</i></div><div id="c2" class="glass" style="left:90px;top:710px;width:870px;height:120px"><b style="font-size:36px">3. Informe con prioridades</b><i style="font-size:26px;margin-top:2px">dónde estás y qué priorizar</i></div><div id="c3" class="glass" style="left:90px;top:845px;width:870px;height:120px"><b style="font-size:36px">4. Plan</b><i style="font-size:26px;margin-top:2px">definido juntos, si querés avanzar</i></div><div id="d0" class="glass" style="left:90px;top:1000px;width:870px;height:130px"><b style="font-size:30px">Gestión y planificación. Sin recomendaciones de inversión ni de impuestos.</b></div></div>
+<div id="s2" class="scene clip" data-layout-allow-safe-zone data-start="22.20" data-duration="3.20" data-track-index="4"><div id="e0" class="h" style="top:340px;font-size:84px">Pedí tu<br><span class="acc">llamada gratuita</span></div><div id="e1" class="btn" style="top:700px">Agendar diagnóstico</div><div id="e2" class="glass" style="left:90px;top:840px;width:870px;height:110px"><b>iwebglobal.com.ar</b></div><div id="e3" class="note" style="top:1010px">Contenido educativo. No es asesoramiento de inversiones, impositivo, contable ni legal. Voz generada con IA.</div></div>
+<div id="caps">
+<div id="cap0" class="cap clip" data-start="0.03" data-duration="0.43" data-track-index="30"><span id="k0_0" class="w">¿Cómo</span> <span id="k0_1" class="w">es</span> <span id="k0_2" class="w">un</span></div>
+<div id="cap1" class="cap clip" data-start="0.41" data-duration="1.29" data-track-index="30"><span id="k1_0" class="w">diagnóstico</span> <span id="k1_1" class="w">financiero?</span></div>
+<div id="cap2" class="cap clip" data-start="1.65" data-duration="0.72" data-track-index="30"><span id="k2_0" class="w">Primero,</span></div>
+<div id="cap3" class="cap clip" data-start="2.32" data-duration="1.34" data-track-index="30"><span id="k3_0" class="w">una</span> <span id="k3_1" class="w">llamada</span> <span id="k3_2" class="w">gratuita.</span></div>
+<div id="cap4" class="cap clip" data-start="3.61" data-duration="0.74" data-track-index="30"><span id="k4_0" class="w">Nos</span> <span id="k4_1" class="w">contás</span> <span id="k4_2" class="w">cómo</span></div>
+<div id="cap5" class="cap clip" data-start="4.30" data-duration="1.06" data-track-index="30"><span id="k5_0" class="w">funciona</span> <span id="k5_1" class="w">tu</span> <span id="k5_2" class="w">negocio</span></div>
+<div id="cap6" class="cap clip" data-start="5.31" data-duration="0.80" data-track-index="30"><span id="k6_0" class="w">y</span> <span id="k6_1" class="w">qué</span> <span id="k6_2" class="w">querés</span></div>
+<div id="cap7" class="cap clip" data-start="6.06" data-duration="0.56" data-track-index="30"><span id="k7_0" class="w">lograr.</span></div>
+<div id="cap8" class="cap clip" data-start="6.57" data-duration="1.16" data-track-index="30"><span id="k8_0" class="w">Después</span> <span id="k8_1" class="w">revisamos</span> <span id="k8_2" class="w">tus</span></div>
+<div id="cap9" class="cap clip" data-start="7.68" data-duration="0.64" data-track-index="30"><span id="k9_0" class="w">ventas,</span></div>
+<div id="cap10" class="cap clip" data-start="8.27" data-duration="0.61" data-track-index="30"><span id="k10_0" class="w">tus</span> <span id="k10_1" class="w">costos</span> <span id="k10_2" class="w">y</span></div>
+<div id="cap11" class="cap clip" data-start="8.83" data-duration="0.56" data-track-index="30"><span id="k11_0" class="w">tus</span> <span id="k11_1" class="w">gastos</span> <span id="k11_2" class="w">de</span></div>
+<div id="cap12" class="cap clip" data-start="9.34" data-duration="1.32" data-track-index="30"><span id="k12_0" class="w">los</span> <span id="k12_1" class="w">últimos</span> <span id="k12_2" class="w">meses.</span></div>
+<div id="cap13" class="cap clip" data-start="10.61" data-duration="0.85" data-track-index="30"><span id="k13_0" class="w">Con</span> <span id="k13_1" class="w">eso</span> <span id="k13_2" class="w">armamos</span></div>
+<div id="cap14" class="cap clip" data-start="11.41" data-duration="0.18" data-track-index="30"><span id="k14_0" class="w">un</span> <span id="k14_1" class="w">informe.</span></div>
+<div id="cap15" class="cap clip" data-start="11.54" data-duration="1.77" data-track-index="30"><span id="k15_0" class="w">dónde</span> <span id="k15_1" class="w">estás</span> <span id="k15_2" class="w">parado</span></div>
+<div id="cap16" class="cap clip" data-start="13.26" data-duration="0.80" data-track-index="30"><span id="k16_0" class="w">y</span> <span id="k16_1" class="w">qué</span> <span id="k16_2" class="w">conviene</span></div>
+<div id="cap17" class="cap clip" data-start="14.01" data-duration="0.89" data-track-index="30"><span id="k17_0" class="w">priorizar.</span></div>
+<div id="cap18" class="cap clip" data-start="14.85" data-duration="1.24" data-track-index="30"><span id="k18_0" class="w">No</span> <span id="k18_1" class="w">damos</span> <span id="k18_2" class="w">recomendaciones</span></div>
+<div id="cap19" class="cap clip" data-start="16.04" data-duration="0.78" data-track-index="30"><span id="k19_0" class="w">de</span> <span id="k19_1" class="w">inversión</span> <span id="k19_2" class="w">ni</span></div>
+<div id="cap20" class="cap clip" data-start="16.77" data-duration="0.93" data-track-index="30"><span id="k20_0" class="w">de</span> <span id="k20_1" class="w">impuestos.</span></div>
+<div id="cap21" class="cap clip" data-start="17.65" data-duration="1.09" data-track-index="30"><span id="k21_0" class="w">Trabajamos</span> <span id="k21_1" class="w">en</span> <span id="k21_2" class="w">gestión</span></div>
+<div id="cap22" class="cap clip" data-start="18.69" data-duration="0.09" data-track-index="30"><span id="k22_0" class="w">y</span> <span id="k22_1" class="w">planificación.</span></div>
+<div id="cap23" class="cap clip" data-start="18.73" data-duration="2.17" data-track-index="30"><span id="k23_0" class="w">¿Querés</span> <span id="k23_1" class="w">avanzar?</span></div>
+<div id="cap24" class="cap clip" data-start="20.85" data-duration="1.13" data-track-index="30"><span id="k24_0" class="w">Definimos</span> <span id="k24_1" class="w">juntos</span> <span id="k24_2" class="w">un</span></div>
+<div id="cap25" class="cap clip" data-start="21.93" data-duration="0.57" data-track-index="30"><span id="k25_0" class="w">plan.</span></div>
+<div id="cap26" class="cap clip" data-start="22.45" data-duration="0.80" data-track-index="30"><span id="k26_0" class="w">Pedí</span> <span id="k26_1" class="w">tu</span> <span id="k26_2" class="w">llamada</span></div>
+<div id="cap27" class="cap clip" data-start="23.20" data-duration="1.00" data-track-index="30"><span id="k27_0" class="w">gratuita</span> <span id="k27_1" class="w">en</span> <span id="k27_2" class="w">el</span></div>
+<div id="cap28" class="cap clip" data-start="24.15" data-duration="0.31" data-track-index="30"><span id="k28_0" class="w">link</span> <span id="k28_1" class="w">de</span> <span id="k28_2" class="w">la</span></div>
+<div id="cap29" class="cap clip" data-start="24.41" data-duration="0.64" data-track-index="30"><span id="k29_0" class="w">bio.</span></div>
+</div>
+<audio id="voz" data-start="0" data-duration="25.4" data-track-index="99" src="assets/voz.mp3" data-volume="1"></audio>
+</div>
+<script>
+window.__timelines=window.__timelines||{};
+const tl=gsap.timeline({paused:true});
+function sc(id,s,e){tl.fromTo(id,{opacity:0},{opacity:1,duration:.25},s);tl.to(id,{opacity:0,duration:.2},e-.2);}
+sc("#s0",0.00,3.50);
+tl.fromTo("#a0",{opacity:0,x:-50},{opacity:1,x:0,duration:.5,ease:"power3.out"},0.10);
+tl.fromTo("#a1",{opacity:0,y:40},{opacity:1,y:0,duration:.55,ease:"power3.out"},0.20);
+sc("#s1",3.50,22.40);
+tl.fromTo("#b0",{opacity:0,y:40},{opacity:1,y:0,duration:.55,ease:"power3.out"},3.50);
+tl.fromTo("#c0",{opacity:0,x:60},{opacity:1,x:0,duration:.5,ease:"power3.out"},3.60);
+tl.fromTo("#c1",{opacity:0,x:60},{opacity:1,x:0,duration:.5,ease:"power3.out"},6.60);
+tl.fromTo("#c2",{opacity:0,x:60},{opacity:1,x:0,duration:.5,ease:"power3.out"},10.60);
+tl.fromTo("#c3",{opacity:0,x:60},{opacity:1,x:0,duration:.5,ease:"power3.out"},20.80);
+tl.fromTo("#d0",{opacity:0,scale:.85,y:20},{opacity:1,scale:1,y:0,duration:.45,ease:"back.out(1.6)"},14.80);
+sc("#s2",22.20,25.40);
+tl.fromTo("#e0",{opacity:0,y:40},{opacity:1,y:0,duration:.55,ease:"power3.out"},22.30);
+tl.fromTo("#e1",{opacity:0,scale:.85,y:20},{opacity:1,scale:1,y:0,duration:.45,ease:"back.out(1.6)"},22.70);
+tl.fromTo("#e2",{opacity:0,y:40},{opacity:1,y:0,duration:.55,ease:"power3.out"},23.00);
+tl.fromTo("#e3",{opacity:0},{opacity:1,duration:.4},23.40);
+tl.fromTo("#cap0",{opacity:0,y:14},{opacity:1,y:0,duration:.14,ease:"power3.out"},0.03);
+tl.fromTo("#k0_0",{opacity:.45,color:"#fff"},{opacity:1,color:"#7db2f0",duration:.07},0.03);tl.to("#k0_0",{color:"#fff",duration:.07},0.23);
+tl.fromTo("#k0_1",{opacity:.45,color:"#fff"},{opacity:1,color:"#7db2f0",duration:.07},0.23);tl.to("#k0_1",{color:"#fff",duration:.07},0.32);
+tl.fromTo("#k0_2",{opacity:.45,color:"#fff"},{opacity:1,color:"#7db2f0",duration:.07},0.32);tl.to("#k0_2",{color:"#fff",duration:.07},0.41);
+tl.fromTo("#cap1",{opacity:0,y:14},{opacity:1,y:0,duration:.14,ease:"power3.out"},0.41);
+tl.fromTo("#k1_0",{opacity:.45,color:"#fff"},{opacity:1,color:"#7db2f0",duration:.07},0.41);tl.to("#k1_0",{color:"#fff",duration:.07},0.93);
+tl.fromTo("#k1_1",{opacity:.45,color:"#fff"},{opacity:1,color:"#7db2f0",duration:.07},0.93);tl.to("#k1_1",{color:"#fff",duration:.07},1.65);
+tl.fromTo("#cap2",{opacity:0,y:14},{opacity:1,y:0,duration:.14,ease:"power3.out"},1.65);
+tl.fromTo("#k2_0",{opacity:.45,color:"#fff"},{opacity:1,color:"#7db2f0",duration:.07},1.65);tl.to("#k2_0",{color:"#fff",duration:.07},2.32);
+tl.fromTo("#cap3",{opacity:0,y:14},{opacity:1,y:0,duration:.14,ease:"power3.out"},2.32);
+tl.fromTo("#k3_0",{opacity:.45,color:"#fff"},{opacity:1,color:"#7db2f0",duration:.07},2.32);tl.to("#k3_0",{color:"#fff",duration:.07},2.52);
+tl.fromTo("#k3_1",{opacity:.45,color:"#fff"},{opacity:1,color:"#7db2f0",duration:.07},2.52);tl.to("#k3_1",{color:"#fff",duration:.07},2.96);
+tl.fromTo("#k3_2",{opacity:.45,color:"#fff"},{opacity:1,color:"#7db2f0",duration:.07},2.96);tl.to("#k3_2",{color:"#fff",duration:.07},3.61);
+tl.fromTo("#cap4",{opacity:0,y:14},{opacity:1,y:0,duration:.14,ease:"power3.out"},3.61);
+tl.fromTo("#k4_0",{opacity:.45,color:"#fff"},{opacity:1,color:"#7db2f0",duration:.07},3.61);tl.to("#k4_0",{color:"#fff",duration:.07},3.75);
+tl.fromTo("#k4_1",{opacity:.45,color:"#fff"},{opacity:1,color:"#7db2f0",duration:.07},3.75);tl.to("#k4_1",{color:"#fff",duration:.07},4.08);
+tl.fromTo("#k4_2",{opacity:.45,color:"#fff"},{opacity:1,color:"#7db2f0",duration:.07},4.08);tl.to("#k4_2",{color:"#fff",duration:.07},4.30);
+tl.fromTo("#cap5",{opacity:0,y:14},{opacity:1,y:0,duration:.14,ease:"power3.out"},4.30);
+tl.fromTo("#k5_0",{opacity:.45,color:"#fff"},{opacity:1,color:"#7db2f0",duration:.07},4.30);tl.to("#k5_0",{color:"#fff",duration:.07},4.75);
+tl.fromTo("#k5_1",{opacity:.45,color:"#fff"},{opacity:1,color:"#7db2f0",duration:.07},4.75);tl.to("#k5_1",{color:"#fff",duration:.07},4.86);
+tl.fromTo("#k5_2",{opacity:.45,color:"#fff"},{opacity:1,color:"#7db2f0",duration:.07},4.86);tl.to("#k5_2",{color:"#fff",duration:.07},5.31);
+tl.fromTo("#cap6",{opacity:0,y:14},{opacity:1,y:0,duration:.14,ease:"power3.out"},5.31);
+tl.fromTo("#k6_0",{opacity:.45,color:"#fff"},{opacity:1,color:"#7db2f0",duration:.07},5.31);tl.to("#k6_0",{color:"#fff",duration:.07},5.35);
+tl.fromTo("#k6_1",{opacity:.45,color:"#fff"},{opacity:1,color:"#7db2f0",duration:.07},5.35);tl.to("#k6_1",{color:"#fff",duration:.07},5.58);
+tl.fromTo("#k6_2",{opacity:.45,color:"#fff"},{opacity:1,color:"#7db2f0",duration:.07},5.58);tl.to("#k6_2",{color:"#fff",duration:.07},6.06);
+tl.fromTo("#cap7",{opacity:0,y:14},{opacity:1,y:0,duration:.14,ease:"power3.out"},6.06);
+tl.fromTo("#k7_0",{opacity:.45,color:"#fff"},{opacity:1,color:"#7db2f0",duration:.07},6.06);tl.to("#k7_0",{color:"#fff",duration:.07},6.57);
+tl.fromTo("#cap8",{opacity:0,y:14},{opacity:1,y:0,duration:.14,ease:"power3.out"},6.57);
+tl.fromTo("#k8_0",{opacity:.45,color:"#fff"},{opacity:1,color:"#7db2f0",duration:.07},6.57);tl.to("#k8_0",{color:"#fff",duration:.07},6.96);
+tl.fromTo("#k8_1",{opacity:.45,color:"#fff"},{opacity:1,color:"#7db2f0",duration:.07},6.96);tl.to("#k8_1",{color:"#fff",duration:.07},7.50);
+tl.fromTo("#k8_2",{opacity:.45,color:"#fff"},{opacity:1,color:"#7db2f0",duration:.07},7.50);tl.to("#k8_2",{color:"#fff",duration:.07},7.68);
+tl.fromTo("#cap9",{opacity:0,y:14},{opacity:1,y:0,duration:.14,ease:"power3.out"},7.68);
+tl.fromTo("#k9_0",{opacity:.45,color:"#fff"},{opacity:1,color:"#7db2f0",duration:.07},7.68);tl.to("#k9_0",{color:"#fff",duration:.07},8.27);
+tl.fromTo("#cap10",{opacity:0,y:14},{opacity:1,y:0,duration:.14,ease:"power3.out"},8.27);
+tl.fromTo("#k10_0",{opacity:.45,color:"#fff"},{opacity:1,color:"#7db2f0",duration:.07},8.27);tl.to("#k10_0",{color:"#fff",duration:.07},8.34);
+tl.fromTo("#k10_1",{opacity:.45,color:"#fff"},{opacity:1,color:"#7db2f0",duration:.07},8.34);tl.to("#k10_1",{color:"#fff",duration:.07},8.64);
+tl.fromTo("#k10_2",{opacity:.45,color:"#fff"},{opacity:1,color:"#7db2f0",duration:.07},8.64);tl.to("#k10_2",{color:"#fff",duration:.07},8.83);
+tl.fromTo("#cap11",{opacity:0,y:14},{opacity:1,y:0,duration:.14,ease:"power3.out"},8.83);
+tl.fromTo("#k11_0",{opacity:.45,color:"#fff"},{opacity:1,color:"#7db2f0",duration:.07},8.83);tl.to("#k11_0",{color:"#fff",duration:.07},8.93);
+tl.fromTo("#k11_1",{opacity:.45,color:"#fff"},{opacity:1,color:"#7db2f0",duration:.07},8.93);tl.to("#k11_1",{color:"#fff",duration:.07},9.26);
+tl.fromTo("#k11_2",{opacity:.45,color:"#fff"},{opacity:1,color:"#7db2f0",duration:.07},9.26);tl.to("#k11_2",{color:"#fff",duration:.07},9.34);
+tl.fromTo("#cap12",{opacity:0,y:14},{opacity:1,y:0,duration:.14,ease:"power3.out"},9.34);
+tl.fromTo("#k12_0",{opacity:.45,color:"#fff"},{opacity:1,color:"#7db2f0",duration:.07},9.34);tl.to("#k12_0",{color:"#fff",duration:.07},9.47);
+tl.fromTo("#k12_1",{opacity:.45,color:"#fff"},{opacity:1,color:"#7db2f0",duration:.07},9.47);tl.to("#k12_1",{color:"#fff",duration:.07},10.14);
+tl.fromTo("#k12_2",{opacity:.45,color:"#fff"},{opacity:1,color:"#7db2f0",duration:.07},10.14);tl.to("#k12_2",{color:"#fff",duration:.07},10.61);
+tl.fromTo("#cap13",{opacity:0,y:14},{opacity:1,y:0,duration:.14,ease:"power3.out"},10.61);
+tl.fromTo("#k13_0",{opacity:.45,color:"#fff"},{opacity:1,color:"#7db2f0",duration:.07},10.61);tl.to("#k13_0",{color:"#fff",duration:.07},10.77);
+tl.fromTo("#k13_1",{opacity:.45,color:"#fff"},{opacity:1,color:"#7db2f0",duration:.07},10.77);tl.to("#k13_1",{color:"#fff",duration:.07},10.96);
+tl.fromTo("#k13_2",{opacity:.45,color:"#fff"},{opacity:1,color:"#7db2f0",duration:.07},10.96);tl.to("#k13_2",{color:"#fff",duration:.07},11.41);
+tl.fromTo("#cap14",{opacity:0,y:14},{opacity:1,y:0,duration:.14,ease:"power3.out"},11.41);
+tl.fromTo("#k14_0",{opacity:.45,color:"#fff"},{opacity:1,color:"#7db2f0",duration:.07},11.41);tl.to("#k14_0",{color:"#fff",duration:.07},11.54);
+tl.fromTo("#k14_1",{opacity:.45,color:"#fff"},{opacity:1,color:"#7db2f0",duration:.07},11.54);tl.to("#k14_1",{color:"#fff",duration:.07},11.54);
+tl.fromTo("#cap15",{opacity:0,y:14},{opacity:1,y:0,duration:.14,ease:"power3.out"},11.54);
+tl.fromTo("#k15_0",{opacity:.45,color:"#fff"},{opacity:1,color:"#7db2f0",duration:.07},11.54);tl.to("#k15_0",{color:"#fff",duration:.07},12.58);
+tl.fromTo("#k15_1",{opacity:.45,color:"#fff"},{opacity:1,color:"#7db2f0",duration:.07},12.58);tl.to("#k15_1",{color:"#fff",duration:.07},12.92);
+tl.fromTo("#k15_2",{opacity:.45,color:"#fff"},{opacity:1,color:"#7db2f0",duration:.07},12.92);tl.to("#k15_2",{color:"#fff",duration:.07},13.26);
+tl.fromTo("#cap16",{opacity:0,y:14},{opacity:1,y:0,duration:.14,ease:"power3.out"},13.26);
+tl.fromTo("#k16_0",{opacity:.45,color:"#fff"},{opacity:1,color:"#7db2f0",duration:.07},13.26);tl.to("#k16_0",{color:"#fff",duration:.07},13.32);
+tl.fromTo("#k16_1",{opacity:.45,color:"#fff"},{opacity:1,color:"#7db2f0",duration:.07},13.32);tl.to("#k16_1",{color:"#fff",duration:.07},13.51);
+tl.fromTo("#k16_2",{opacity:.45,color:"#fff"},{opacity:1,color:"#7db2f0",duration:.07},13.51);tl.to("#k16_2",{color:"#fff",duration:.07},14.01);
+tl.fromTo("#cap17",{opacity:0,y:14},{opacity:1,y:0,duration:.14,ease:"power3.out"},14.01);
+tl.fromTo("#k17_0",{opacity:.45,color:"#fff"},{opacity:1,color:"#7db2f0",duration:.07},14.01);tl.to("#k17_0",{color:"#fff",duration:.07},14.85);
+tl.fromTo("#cap18",{opacity:0,y:14},{opacity:1,y:0,duration:.14,ease:"power3.out"},14.85);
+tl.fromTo("#k18_0",{opacity:.45,color:"#fff"},{opacity:1,color:"#7db2f0",duration:.07},14.85);tl.to("#k18_0",{color:"#fff",duration:.07},14.93);
+tl.fromTo("#k18_1",{opacity:.45,color:"#fff"},{opacity:1,color:"#7db2f0",duration:.07},14.93);tl.to("#k18_1",{color:"#fff",duration:.07},15.19);
+tl.fromTo("#k18_2",{opacity:.45,color:"#fff"},{opacity:1,color:"#7db2f0",duration:.07},15.19);tl.to("#k18_2",{color:"#fff",duration:.07},16.04);
+tl.fromTo("#cap19",{opacity:0,y:14},{opacity:1,y:0,duration:.14,ease:"power3.out"},16.04);
+tl.fromTo("#k19_0",{opacity:.45,color:"#fff"},{opacity:1,color:"#7db2f0",duration:.07},16.04);tl.to("#k19_0",{color:"#fff",duration:.07},16.15);
+tl.fromTo("#k19_1",{opacity:.45,color:"#fff"},{opacity:1,color:"#7db2f0",duration:.07},16.15);tl.to("#k19_1",{color:"#fff",duration:.07},16.66);
+tl.fromTo("#k19_2",{opacity:.45,color:"#fff"},{opacity:1,color:"#7db2f0",duration:.07},16.66);tl.to("#k19_2",{color:"#fff",duration:.07},16.77);
+tl.fromTo("#cap20",{opacity:0,y:14},{opacity:1,y:0,duration:.14,ease:"power3.out"},16.77);
+tl.fromTo("#k20_0",{opacity:.45,color:"#fff"},{opacity:1,color:"#7db2f0",duration:.07},16.77);tl.to("#k20_0",{color:"#fff",duration:.07},16.88);
+tl.fromTo("#k20_1",{opacity:.45,color:"#fff"},{opacity:1,color:"#7db2f0",duration:.07},16.88);tl.to("#k20_1",{color:"#fff",duration:.07},17.65);
+tl.fromTo("#cap21",{opacity:0,y:14},{opacity:1,y:0,duration:.14,ease:"power3.out"},17.65);
+tl.fromTo("#k21_0",{opacity:.45,color:"#fff"},{opacity:1,color:"#7db2f0",duration:.07},17.65);tl.to("#k21_0",{color:"#fff",duration:.07},18.18);
+tl.fromTo("#k21_1",{opacity:.45,color:"#fff"},{opacity:1,color:"#7db2f0",duration:.07},18.18);tl.to("#k21_1",{color:"#fff",duration:.07},18.32);
+tl.fromTo("#k21_2",{opacity:.45,color:"#fff"},{opacity:1,color:"#7db2f0",duration:.07},18.32);tl.to("#k21_2",{color:"#fff",duration:.07},18.69);
+tl.fromTo("#cap22",{opacity:0,y:14},{opacity:1,y:0,duration:.14,ease:"power3.out"},18.69);
+tl.fromTo("#k22_0",{opacity:.45,color:"#fff"},{opacity:1,color:"#7db2f0",duration:.07},18.69);tl.to("#k22_0",{color:"#fff",duration:.07},18.73);
+tl.fromTo("#k22_1",{opacity:.45,color:"#fff"},{opacity:1,color:"#7db2f0",duration:.07},18.73);tl.to("#k22_1",{color:"#fff",duration:.07},18.73);
+tl.fromTo("#cap23",{opacity:0,y:14},{opacity:1,y:0,duration:.14,ease:"power3.out"},18.73);
+tl.fromTo("#k23_0",{opacity:.45,color:"#fff"},{opacity:1,color:"#7db2f0",duration:.07},18.73);tl.to("#k23_0",{color:"#fff",duration:.07},20.03);
+tl.fromTo("#k23_1",{opacity:.45,color:"#fff"},{opacity:1,color:"#7db2f0",duration:.07},20.17);tl.to("#k23_1",{color:"#fff",duration:.07},20.85);
+tl.fromTo("#cap24",{opacity:0,y:14},{opacity:1,y:0,duration:.14,ease:"power3.out"},20.85);
+tl.fromTo("#k24_0",{opacity:.45,color:"#fff"},{opacity:1,color:"#7db2f0",duration:.07},20.85);tl.to("#k24_0",{color:"#fff",duration:.07},21.41);
+tl.fromTo("#k24_1",{opacity:.45,color:"#fff"},{opacity:1,color:"#7db2f0",duration:.07},21.41);tl.to("#k24_1",{color:"#fff",duration:.07},21.81);
+tl.fromTo("#k24_2",{opacity:.45,color:"#fff"},{opacity:1,color:"#7db2f0",duration:.07},21.81);tl.to("#k24_2",{color:"#fff",duration:.07},21.93);
+tl.fromTo("#cap25",{opacity:0,y:14},{opacity:1,y:0,duration:.14,ease:"power3.out"},21.93);
+tl.fromTo("#k25_0",{opacity:.45,color:"#fff"},{opacity:1,color:"#7db2f0",duration:.07},21.93);tl.to("#k25_0",{color:"#fff",duration:.07},22.45);
+tl.fromTo("#cap26",{opacity:0,y:14},{opacity:1,y:0,duration:.14,ease:"power3.out"},22.45);
+tl.fromTo("#k26_0",{opacity:.45,color:"#fff"},{opacity:1,color:"#7db2f0",duration:.07},22.45);tl.to("#k26_0",{color:"#fff",duration:.07},22.66);
+tl.fromTo("#k26_1",{opacity:.45,color:"#fff"},{opacity:1,color:"#7db2f0",duration:.07},22.66);tl.to("#k26_1",{color:"#fff",duration:.07},22.78);
+tl.fromTo("#k26_2",{opacity:.45,color:"#fff"},{opacity:1,color:"#7db2f0",duration:.07},22.78);tl.to("#k26_2",{color:"#fff",duration:.07},23.20);
+tl.fromTo("#cap27",{opacity:0,y:14},{opacity:1,y:0,duration:.14,ease:"power3.out"},23.20);
+tl.fromTo("#k27_0",{opacity:.45,color:"#fff"},{opacity:1,color:"#7db2f0",duration:.07},23.20);tl.to("#k27_0",{color:"#fff",duration:.07},23.69);
+tl.fromTo("#k27_1",{opacity:.45,color:"#fff"},{opacity:1,color:"#7db2f0",duration:.07},23.69);tl.to("#k27_1",{color:"#fff",duration:.07},23.80);
+tl.fromTo("#k27_2",{opacity:.45,color:"#fff"},{opacity:1,color:"#7db2f0",duration:.07},23.80);tl.to("#k27_2",{color:"#fff",duration:.07},24.15);
+tl.fromTo("#cap28",{opacity:0,y:14},{opacity:1,y:0,duration:.14,ease:"power3.out"},24.15);
+tl.fromTo("#k28_0",{opacity:.45,color:"#fff"},{opacity:1,color:"#7db2f0",duration:.07},24.15);tl.to("#k28_0",{color:"#fff",duration:.07},24.17);
+tl.fromTo("#k28_1",{opacity:.45,color:"#fff"},{opacity:1,color:"#7db2f0",duration:.07},24.17);tl.to("#k28_1",{color:"#fff",duration:.07},24.29);
+tl.fromTo("#k28_2",{opacity:.45,color:"#fff"},{opacity:1,color:"#7db2f0",duration:.07},24.29);tl.to("#k28_2",{color:"#fff",duration:.07},24.41);
+tl.fromTo("#cap29",{opacity:0,y:14},{opacity:1,y:0,duration:.14,ease:"power3.out"},24.41);
+tl.fromTo("#k29_0",{opacity:.45,color:"#fff"},{opacity:1,color:"#7db2f0",duration:.07},24.41);tl.to("#k29_0",{color:"#fff",duration:.07},25.00);
+
+window.__timelines["main"]=tl;tl.seek(0);
+</script></body></html>

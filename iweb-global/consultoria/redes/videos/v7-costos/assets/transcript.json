@@ -1,0 +1,428 @@
+[
+  {
+    "text": "¿Cuánto",
+    "start": 0.03,
+    "end": 0.44,
+    "id": "w0"
+  },
+  {
+    "text": "te",
+    "start": 0.54,
+    "end": 0.63,
+    "id": "w1"
+  },
+  {
+    "text": "cuesta",
+    "start": 0.63,
+    "end": 1.05,
+    "id": "w2"
+  },
+  {
+    "text": "realmente",
+    "start": 1.05,
+    "end": 1.69,
+    "id": "w3"
+  },
+  {
+    "text": "vender?",
+    "start": 1.69,
+    "end": 2.16,
+    "id": "w4"
+  },
+  {
+    "text": "Al",
+    "start": 2.39,
+    "end": 2.54,
+    "id": "w5"
+  },
+  {
+    "text": "fijar",
+    "start": 2.61,
+    "end": 3.04,
+    "id": "w6"
+  },
+  {
+    "text": "un",
+    "start": 3.15,
+    "end": 3.26,
+    "id": "w7"
+  },
+  {
+    "text": "precio,",
+    "start": 3.26,
+    "end": 4,
+    "id": "w8"
+  },
+  {
+    "text": "mucha",
+    "start": 4,
+    "end": 4.26,
+    "id": "w9"
+  },
+  {
+    "text": "gente",
+    "start": 4.26,
+    "end": 4.88,
+    "id": "w10"
+  },
+  {
+    "text": "cuenta",
+    "start": 4.88,
+    "end": 5,
+    "id": "w11"
+  },
+  {
+    "text": "solo",
+    "start": 5.08,
+    "end": 5.31,
+    "id": "w12"
+  },
+  {
+    "text": "lo",
+    "start": 5.32,
+    "end": 5.43,
+    "id": "w13"
+  },
+  {
+    "text": "que",
+    "start": 5.43,
+    "end": 5.6,
+    "id": "w14"
+  },
+  {
+    "text": "pagó",
+    "start": 5.6,
+    "end": 5.84,
+    "id": "w15"
+  },
+  {
+    "text": "por",
+    "start": 5.84,
+    "end": 5.93,
+    "id": "w16"
+  },
+  {
+    "text": "el",
+    "start": 5.93,
+    "end": 6.39,
+    "id": "w17"
+  },
+  {
+    "text": "producto",
+    "start": 6.39,
+    "end": 6.64,
+    "id": "w18"
+  },
+  {
+    "text": "o",
+    "start": 6.64,
+    "end": 6.68,
+    "id": "w19"
+  },
+  {
+    "text": "el",
+    "start": 6.77,
+    "end": 6.9,
+    "id": "w20"
+  },
+  {
+    "text": "material.",
+    "start": 6.97,
+    "end": 8,
+    "id": "w21"
+  },
+  {
+    "text": "Pero",
+    "start": 8.03,
+    "end": 8.3,
+    "id": "w22"
+  },
+  {
+    "text": "hay",
+    "start": 8.38,
+    "end": 8.61,
+    "id": "w23"
+  },
+  {
+    "text": "otros",
+    "start": 8.61,
+    "end": 9.05,
+    "id": "w24"
+  },
+  {
+    "text": "costos.",
+    "start": 9.05,
+    "end": 9.64,
+    "id": "w25"
+  },
+  {
+    "text": "Las",
+    "start": 9.67,
+    "end": 9.82,
+    "id": "w26"
+  },
+  {
+    "text": "comisiones",
+    "start": 9.89,
+    "end": 10.59,
+    "id": "w27"
+  },
+  {
+    "text": "de",
+    "start": 10.6,
+    "end": 10.75,
+    "id": "w28"
+  },
+  {
+    "text": "cobro,",
+    "start": 10.75,
+    "end": 11.27,
+    "id": "w29"
+  },
+  {
+    "text": "el",
+    "start": 11.27,
+    "end": 11.42,
+    "id": "w30"
+  },
+  {
+    "text": "envío,",
+    "start": 11.42,
+    "end": 11.81,
+    "id": "w31"
+  },
+  {
+    "text": "los",
+    "start": 12.16,
+    "end": 12.27,
+    "id": "w32"
+  },
+  {
+    "text": "impuestos",
+    "start": 12.27,
+    "end": 13.07,
+    "id": "w33"
+  },
+  {
+    "text": "y",
+    "start": 13.07,
+    "end": 13.15,
+    "id": "w34"
+  },
+  {
+    "text": "tu",
+    "start": 13.15,
+    "end": 13.21,
+    "id": "w35"
+  },
+  {
+    "text": "propio",
+    "start": 13.67,
+    "end": 13.76,
+    "id": "w36"
+  },
+  {
+    "text": "tiempo.",
+    "start": 13.76,
+    "end": 14.48,
+    "id": "w37"
+  },
+  {
+    "text": "Si",
+    "start": 14.51,
+    "end": 14.66,
+    "id": "w38"
+  },
+  {
+    "text": "no",
+    "start": 14.73,
+    "end": 14.92,
+    "id": "w39"
+  },
+  {
+    "text": "lo",
+    "start": 14.92,
+    "end": 15.14,
+    "id": "w40"
+  },
+  {
+    "text": "sumás,",
+    "start": 15.14,
+    "end": 15.96,
+    "id": "w41"
+  },
+  {
+    "text": "el",
+    "start": 15.96,
+    "end": 16.13,
+    "id": "w42"
+  },
+  {
+    "text": "margen",
+    "start": 16.13,
+    "end": 16.65,
+    "id": "w43"
+  },
+  {
+    "text": "que",
+    "start": 16.65,
+    "end": 17,
+    "id": "w44"
+  },
+  {
+    "text": "crees",
+    "start": 17,
+    "end": 17.25,
+    "id": "w45"
+  },
+  {
+    "text": "tener",
+    "start": 17.34,
+    "end": 17.76,
+    "id": "w46"
+  },
+  {
+    "text": "no",
+    "start": 17.77,
+    "end": 17.95,
+    "id": "w47"
+  },
+  {
+    "text": "es",
+    "start": 17.95,
+    "end": 18.05,
+    "id": "w48"
+  },
+  {
+    "text": "el",
+    "start": 18.05,
+    "end": 18.51,
+    "id": "w49"
+  },
+  {
+    "text": "real.",
+    "start": 18.51,
+    "end": 19,
+    "id": "w50"
+  },
+  {
+    "text": "Hace",
+    "start": 19.03,
+    "end": 19.28,
+    "id": "w51"
+  },
+  {
+    "text": "una",
+    "start": 19.28,
+    "end": 19.44,
+    "id": "w52"
+  },
+  {
+    "text": "lista",
+    "start": 19.54,
+    "end": 19.85,
+    "id": "w53"
+  },
+  {
+    "text": "de",
+    "start": 19.85,
+    "end": 19.99,
+    "id": "w54"
+  },
+  {
+    "text": "todo",
+    "start": 19.99,
+    "end": 20.28,
+    "id": "w55"
+  },
+  {
+    "text": "lo",
+    "start": 20.28,
+    "end": 20.4,
+    "id": "w56"
+  },
+  {
+    "text": "que",
+    "start": 20.46,
+    "end": 20.63,
+    "id": "w57"
+  },
+  {
+    "text": "se",
+    "start": 20.63,
+    "end": 20.77,
+    "id": "w58"
+  },
+  {
+    "text": "gasta",
+    "start": 20.77,
+    "end": 20.9,
+    "id": "w59"
+  },
+  {
+    "text": "para",
+    "start": 20.9,
+    "end": 21.52,
+    "id": "w60"
+  },
+  {
+    "text": "vender",
+    "start": 21.52,
+    "end": 21.77,
+    "id": "w61"
+  },
+  {
+    "text": "una",
+    "start": 21.86,
+    "end": 22.06,
+    "id": "w62"
+  },
+  {
+    "text": "unidad.",
+    "start": 22.06,
+    "end": 22.57,
+    "id": "w63"
+  },
+  {
+    "text": "Sumalo",
+    "start": 22.83,
+    "end": 23.24,
+    "id": "w64"
+  },
+  {
+    "text": "y",
+    "start": 23.34,
+    "end": 23.43,
+    "id": "w65"
+  },
+  {
+    "text": "recién",
+    "start": 23.43,
+    "end": 23.98,
+    "id": "w66"
+  },
+  {
+    "text": "ahí",
+    "start": 23.98,
+    "end": 24.2,
+    "id": "w67"
+  },
+  {
+    "text": "fija",
+    "start": 24.26,
+    "end": 24.61,
+    "id": "w68"
+  },
+  {
+    "text": "el",
+    "start": 24.61,
+    "end": 24.7,
+    "id": "w69"
+  },
+  {
+    "text": "precio.",
+    "start": 25.31,
+    "end": 25.68,
+    "id": "w70"
+  }
+]

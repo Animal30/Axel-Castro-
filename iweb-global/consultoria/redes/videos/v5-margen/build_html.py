@@ -1,0 +1,12 @@
+import sys; sys.path.insert(0,'..')
+from reelkit import build
+G=lambda id,l,t,w,h,inner:f'<div id="{id}" class="glass" style="left:{l}px;top:{t}px;width:{w}px;height:{h}px">{inner}</div>'
+S=[]
+S.append((0,2.2,'<div id="a0" class="pill" style="top:340px">Precios</div><div id="a1" class="h" style="top:440px;font-size:120px"><span class="acc">Markup</span><br>o margen</div>',[("a0",.1,"left"),("a1",.2,"up")]))
+S.append((2.0,7.1,'<div id="b0" class="h" style="top:330px;font-size:70px">No son <span class="acc">lo mismo</span></div>'+G("b1",90,500,870,170,'<b>Markup</b><i>cuánto le sumás al costo</i>')+G("b2",90,710,870,170,'<b>Margen</b><i>cuánto te queda del precio</i>'),[("b0",2.1,"up"),("b1",2.5,"right"),("b2",4.8,"right")]))
+S.append((7.0,12.1,'<div id="c0" class="pill" style="top:340px">Ejemplo ilustrativo</div>'+G("c1",90,470,420,170,'<b>Costo</b><i style="font-size:56px;font-weight:900;color:#fff">100</i>')+G("c2",540,470,420,170,'<b>Precio</b><i style="font-size:56px;font-weight:900;color:#fff">150</i>'),[("c0",7.1,"left"),("c1",9.3,"pop"),("c2",10.2,"pop")]))
+S.append((11.9,15.8,'<div id="d0" class="pill" style="top:340px">Markup</div><div id="d1" class="num" style="top:430px">50%</div><div id="d2" class="note" style="top:760px;font-size:38px;color:#fff">Le sumaste 50 al costo</div>',[("d0",12.0,"left"),("d1",13.3,"pop"),("d2",13.4,"fade")]))
+S.append((15.6,20.9,'<div id="e0" class="pill" style="top:340px">Margen</div><div id="e1" class="num" style="top:430px">33%</div><div id="e2" class="note" style="top:760px;font-size:38px;color:#fff">De 150, te quedan 50</div>',[("e0",15.8,"left"),("e1",18.5,"pop"),("e2",18.6,"fade")]))
+S.append((20.7,25.1,'<div id="f0" class="h" style="top:340px;font-size:84px">Si los confundís,<br><span class="acc">tu precio puede<br>no cubrir tus gastos</span></div>',[("f0",20.8,"up")]))
+S.append((24.9,29.1,'<div id="g0" class="h" style="top:340px;font-size:76px">Antes de poner<br>un precio,<br><span class="acc">fijate cuál calculás</span></div>'+G("g1",90,820,870,130,'<b style="font-size:34px">Comentá MARGEN y te mandamos la fórmula</b>')+'<div id="g2" class="note" style="top:990px">Ejemplo ilustrativo. Contenido educativo, no es asesoramiento de inversiones, impositivo, contable ni legal. Voz generada con IA.</div>',[("g0",25.0,"up"),("g1",26.4,"pop"),("g2",27.0,"fade")]))
+build('.',29.1,S,'assets/transcript.json',{"sumas":"sumás","vendeza":"vendés a","ilustrativo.":"ilustrativo:","fíjate":"fijate"})

@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "historyId": "0040dd08-6471-4649-902d-93058508e87d",
+  "currentRevision": "a694dacc-5378-4f97-86b2-826151bfbf16",
+  "pendingChanges": false,
+  "files": {
+    "assets/gsap.min.js": {
+      "hash": "92bb9a96476f983d212a2bc4f54c889039c1696dd4461d40a736860938570fbb",
+      "content": "/root/.cache/hyperframes/history/0040dd08-6471-4649-902d-93058508e87d/blobs/92/92bb9a96476f983d212a2bc4f54c889039c1696dd4461d40a736860938570fbb"
+    },
+    "assets/logo-white.png": {
+      "hash": "7213b9aeb515a7638222d2a72470729e37ebfec1d11b155c8bae2452bb7ac054",
+      "content": "/root/.cache/hyperframes/history/0040dd08-6471-4649-902d-93058508e87d/blobs/72/7213b9aeb515a7638222d2a72470729e37ebfec1d11b155c8bae2452bb7ac054"
+    },
+    "assets/transcript.json": {
+      "hash": "c7cf1aa9034a5b68e636fa5089242ca3a342b5bbcb7fa3db523d6ceef87dbfb2",
+      "content": "/root/.cache/hyperframes/history/0040dd08-6471-4649-902d-93058508e87d/blobs/c7/c7cf1aa9034a5b68e636fa5089242ca3a342b5bbcb7fa3db523d6ceef87dbfb2"
+    },
+    "assets/voz.mp3": {
+      "hash": "7d7f1a410053785d63d21684346033ff652f32ecb4d846e189be8b31c6d13329",
+      "content": "/root/.cache/hyperframes/history/0040dd08-6471-4649-902d-93058508e87d/blobs/7d/7d7f1a410053785d63d21684346033ff652f32ecb4d846e189be8b31c6d13329"
+    },
+    "build_html.py": {
+      "hash": "00cfad51c95ba6c22e92d1755a9cdd17a51e725abac9027da377ff3b7349d0cb",
+      "content": "/root/.cache/hyperframes/history/0040dd08-6471-4649-902d-93058508e87d/blobs/00/00cfad51c95ba6c22e92d1755a9cdd17a51e725abac9027da377ff3b7349d0cb"
+    },
+    "hyperframes.json": {
+      "hash": "ba9a41e389be59570771619d92945422dc0d25e6384cdf0adaf86359ece93c66",
+      "content": "/root/.cache/hyperframes/history/0040dd08-6471-4649-902d-93058508e87d/blobs/ba/ba9a41e389be59570771619d92945422dc0d25e6384cdf0adaf86359ece93c66"
+    },
+    "index.html": {
+      "hash": "5f52d6b533892d256b8cc7dfb22ab0d20fe82895d2a86dace21aee2c54712dae",
+      "content": "/root/.cache/hyperframes/history/0040dd08-6471-4649-902d-93058508e87d/blobs/5f/5f52d6b533892d256b8cc7dfb22ab0d20fe82895d2a86dace21aee2c54712dae"
+    },
+    "package.json": {
+      "hash": "4c86914d4a72e08a6a639f9505e39e1df1a03b63a8fdfd4e1999995c474fd869",
+      "content": "/root/.cache/hyperframes/history/0040dd08-6471-4649-902d-93058508e87d/blobs/4c/4c86914d4a72e08a6a639f9505e39e1df1a03b63a8fdfd4e1999995c474fd869"
+    },
+    "assets/raw.wav": {
+      "hash": "e39efcb9eede93f7723dc427a25c53bbc2bdc5b169ebb44b68e7e3692db89e7c",
+      "content": "/root/.cache/hyperframes/history/0040dd08-6471-4649-902d-93058508e87d/blobs/e3/e39efcb9eede93f7723dc427a25c53bbc2bdc5b169ebb44b68e7e3692db89e7c"
+    }
+  },
+  "revisions": {
+    "a694dacc-5378-4f97-86b2-826151bfbf16": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1797518491842,
+      "endedAt": 1797518491858,
+      "files": {
+        "build_html.py": {
+          "before": "/root/.cache/hyperframes/history/0040dd08-6471-4649-902d-93058508e87d/blobs/3c/3c793037787c066f6883084843502e43d51923046309f5fc4006a73f0b319bb9",
+          "after": "/root/.cache/hyperframes/history/0040dd08-6471-4649-902d-93058508e87d/blobs/00/00cfad51c95ba6c22e92d1755a9cdd17a51e725abac9027da377ff3b7349d0cb"
+        },
+        "index.html": {
+          "before": "/root/.cache/hyperframes/history/0040dd08-6471-4649-902d-93058508e87d/blobs/e2/e256f0ca039345a5ba3dab57ef884d877b8087f836c108f686163c69f9b3c040",
+          "after": "/root/.cache/hyperframes/history/0040dd08-6471-4649-902d-93058508e87d/blobs/5f/5f52d6b533892d256b8cc7dfb22ab0d20fe82895d2a86dace21aee2c54712dae"
+        }
+      }
+    }
+  },
+  "checks": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "snapshots": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "renders": {
+    "latest": {
+      "id": "2fefaea0-acac-44a4-80f1-17355bc3eb80",
+      "completedAt": 1797518593293,
+      "output": "/home/user/Axel-Castro-/iweb-global/consultoria/redes/videos/v7-costos/out/reel7.mp4",
+      "status": "completed",
+      "revision": "a694dacc-5378-4f97-86b2-826151bfbf16"
+    },
+    "retainedRevisions": [
+      "a694dacc-5378-4f97-86b2-826151bfbf16"
+    ]
+  },
+  "pendingArtifactCleanup": []
+}
