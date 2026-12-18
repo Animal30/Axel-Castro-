@@ -132,7 +132,7 @@ Small map of Orlando, FL (Google Maps embed, dark filtered) with a label "Orland
 Logo, short tagline, links, Instagram, © 2026 Coach Jota Valdés. Links to Privacy Policy and Terms (create simple pages).
 
 ### Floating button
-Bottom right: Instagram DM button (gradient circle). WhatsApp is not available yet: build the contact constants in one data file so a WhatsApp number can be added later, and do not show any WhatsApp button until it has a number.
+Bottom right: WhatsApp floating button (+1 689 299 4477, https://wa.me/16892994477, prefilled message in the active language). Instagram DM stays as a secondary link. Email not available yet: keep it as an empty constant in the data file and hide it until filled. No testimonials section: social proof is the athletes' training videos on his Instagram (#JOTACREW links there).
 
 ## Spanish version
 Add a full Spanish version (EN default; detect `navigator.language` es* on first visit; remember choice; EN / ES toggle in the header). Translate all copy into natural, neutral Latin American Spanish using "tú", no em dashes, keeping brand words in English (#JOTACREW, Autopay, Gold / Silver / Basic, NASM, TRX). Prices and fine print must match exactly.
