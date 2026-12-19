@@ -89,10 +89,17 @@ def match_colour(can, r0, r1, ref, amount=0.8):
     can[r0:r1] = np.clip(reg * gain, 0, 255).astype(np.uint8)
 
 
-def grain(can, r0, r1, donor_r0, target=8.0, sig=1.6):
-    """Give rows r0..r1 the fine texture of real photo rows (donor, flipped left-right) up to the target level."""
+def grain(can, r0, r1, donor_r0, target=8.0, sig=1.6, donor_r1=None):
+    """Give rows r0..r1 the fine texture of real photo rows (donor, flipped left-right) up to the target level.
+    With donor_r1 the donor is only rows donor_r0..donor_r1 (pure floor, no car), tiled with alternating flips."""
     reg = can[r0:r1].astype(np.float32)
-    don = can[donor_r0:donor_r0 + (r1 - r0)].astype(np.float32)[:, ::-1]
+    n = r1 - r0
+    if donor_r1 is None:
+        don = can[donor_r0:donor_r0 + n].astype(np.float32)[:, ::-1]
+    else:
+        d = can[donor_r0:donor_r1].astype(np.float32)[:, ::-1]
+        reps = [d if i % 2 == 0 else d[::-1, ::-1] for i in range(n // len(d) + 1)]
+        don = np.concatenate(reps)[:n]
     dhf = don - cv2.GaussianBlur(don, (0, 0), sig)
     have = reg - cv2.GaussianBlur(reg, (0, 0), sig)
     hs = np.sqrt((have ** 2).mean(axis=(1, 2)))
@@ -138,6 +145,39 @@ def floor_strip(ph_arr, B, r=2.6, fade=34):
     return defocus(band, 2.2, wb)
 
 
+def extend(ph_arr, T, fill='lama', band=200, cache=None, floor_base='smooth', donor=None):
+    """Canvas 1080x1920 with the photo (already 1080 wide) at row T and the missing rows filled above and below."""
+    ph = ph_arr.shape[0]; B = H - T - ph
+    assert B > 0, 'photo already taller than the story'
+    if fill == 'lama' and cache and os.path.exists(cache):
+        return np.load(cache)                                          # same photo/top/band: reuse the LaMa fill
+    can = np.zeros((H, W, 3), np.uint8)
+    can[T:T + ph] = ph_arr
+    y = T + ph
+    if fill == 'mirror':
+        if T: can[:T] = ceiling_strip(ph_arr, T)
+        can[y:] = floor_strip(ph_arr, B)
+        return can
+    known = np.zeros((H, W), bool); known[T:y] = True
+    if T:
+        lama_rows(can, known, 0)                                       # ceiling or sky, wall, trees continue upwards
+    fl = floor_strip(ph_arr, B).astype(np.float32)
+    if floor_base == 'smooth':
+        can[y:] = cv2.GaussianBlur(fl, (0, 0), 30).astype(np.uint8)    # smooth floor tone, no mirrored stains
+    else:                                                              # 'raw': even textures (asphalt) keep the mirror
+        can[y:] = fl.astype(np.uint8)
+    known = np.ones((H, W), bool); known[y - 6:y + min(band, B)] = False
+    lama_rows(can, known, H - 512)                                     # LaMa joins photo and floor, no seam
+    match_colour(can, y - 6, H, can[y - 60:y - 6])
+    if donor:                                                          # only the floor rows right above (no car)
+        grain(can, y - 6, H, y - 6 - donor, donor_r1=y - 6)
+    else:
+        grain(can, y - 6, H, y - 6 - (H - y + 6))                     # texture of the floor right above
+    if cache:
+        np.save(cache, can)
+    return can
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('photo'); ap.add_argument('out')
@@ -163,28 +203,9 @@ def main():
     ph = round(im.height * W / im.width)
     im = im.resize((W, ph), Image.LANCZOS).filter(ImageFilter.UnsharpMask(1.2, 60, 2))
     ph_arr = np.array(im)
-    T = a.top; B = H - T - ph
-    assert B > 0, 'photo already taller than the story'
-    can = np.zeros((H, W, 3), np.uint8)
-    can[T:T + ph] = ph_arr
+    T = a.top
+    can = extend(ph_arr, T, a.fill, a.band, a.cache)
     y = T + ph
-    if a.fill == 'mirror':
-        if T: can[:T] = ceiling_strip(ph_arr, T)
-        can[y:] = floor_strip(ph_arr, B)
-    elif a.cache and os.path.exists(a.cache):
-        can = np.load(a.cache)                                         # same photo/top/band: reuse the LaMa fill
-    else:
-        known = np.zeros((H, W), bool); known[T:y] = True
-        if T:
-            lama_rows(can, known, 0)                                   # ceiling, truss, lamp pole, wall
-        fl = floor_strip(ph_arr, B).astype(np.float32)
-        can[y:] = cv2.GaussianBlur(fl, (0, 0), 30).astype(np.uint8)    # smooth floor tone, no mirrored stains
-        known = np.ones((H, W), bool); known[y - 6:y + min(a.band, B)] = False
-        lama_rows(can, known, H - 512)                                 # LaMa joins photo and floor, no seam
-        match_colour(can, y - 6, H, can[y - 60:y - 6])
-        grain(can, y - 6, H, y - 6 - (H - y + 6))                     # texture of the floor right above
-        if a.cache:
-            np.save(a.cache, can)
 
     if a.grade < 1:
         can = grade(can, hi=a.grade, knee=a.knee, detail=a.detail, vib=a.vib, expo=a.expo)
