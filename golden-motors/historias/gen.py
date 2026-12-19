@@ -67,23 +67,26 @@ S=[ # name, bg, y, items
 ('12-nuevo-ingreso-amarok',UP+'79eb02a9-image.jpg',None,'amarok'),
 ('13-encuesta','a1',400,[('g','¿QUÉ AUTO BUSCÁS?'),('w','Contanos y te avisamos cuando entre')]),
 ]
-only=sys.argv[1:]
-for name,src,y,items in S:
-    if only and not any(o in name for o in only): continue
-    b=bg(src)
-    if items in ('logan','amarok'):
-        yy=300; yy=tracked(b,'NUEVO INGRESO',yy,size=50,tr=16,lines=False)
-        brand,model,sub=(('RENAULT','LOGAN','Life 1.6 16V · 2025') if items=='logan' else ('VOLKSWAGEN','AMAROK','Trendline 4x2 · 2021'))
-        lay,bot=title_layer(W,H,brand,model,y=yy+4,size=190,brand_size=60); b.alpha_composite(lay)
-        yy=white(b,sub,bot+26,size=62,weight='SemiBold')
-        pill(b,'Golden Motors · '+ADDR,1560,size=44)
-    else:
-        yy=y
-        for k,t in items:
-            if k=='t': yy=tracked(b,t,yy)
-            elif k=='g': yy=gold(b,t,yy)
-            elif k=='g2': yy=gold(b,t,yy-6,size=150)
-            elif k=='w': yy=white(b,t,yy+6)
-            elif k=='p': yy=pill(b,t,yy+14)
-    b.convert('RGB').save(f'/root/st/out/golden-historia-{name}.png')
-    print(name)
+def main():
+  only=sys.argv[1:]
+  for name,src,y,items in S:
+      if only and not any(o in name for o in only): continue
+      b=bg(src)
+      if items in ('logan','amarok'):
+          yy=300; yy=tracked(b,'NUEVO INGRESO',yy,size=50,tr=16,lines=False)
+          brand,model,sub=(('RENAULT','LOGAN','Life 1.6 16V · 2025') if items=='logan' else ('VOLKSWAGEN','AMAROK','Trendline 4x2 · 2021'))
+          lay,bot=title_layer(W,H,brand,model,y=yy+4,size=190,brand_size=60); b.alpha_composite(lay)
+          yy=white(b,sub,bot+26,size=62,weight='SemiBold')
+          pill(b,'Golden Motors · '+ADDR,1560,size=44)
+      else:
+          yy=y
+          for k,t in items:
+              if k=='t': yy=tracked(b,t,yy)
+              elif k=='g': yy=gold(b,t,yy)
+              elif k=='g2': yy=gold(b,t,yy-6,size=150)
+              elif k=='w': yy=white(b,t,yy+6)
+              elif k=='p': yy=pill(b,t,yy+14)
+      b.convert('RGB').save(f'/root/st/out/golden-historia-{name}.png')
+      print(name)
+
+if __name__ == '__main__': main()
