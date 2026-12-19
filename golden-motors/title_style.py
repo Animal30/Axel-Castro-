@@ -8,17 +8,31 @@ GOLD_TOP, GOLD_BOT = (255, 211, 78), (217, 154, 16)
 
 def _f(name, size): return ImageFont.truetype(os.path.join(FONTS, f'BarlowCondensed-{name}.ttf'), size)
 
-def title_layer(W, H, brand, model, y=300, alpha=1.0, max_w=820, size=205, brand_size=74):
+def title_layer(W, H, brand, model, y=300, alpha=1.0, max_w=820, size=205, brand_size=74, brand_shadow=0.0):
     lay = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
     a = int(255 * alpha)
     # brand: tracked white with thin side lines
     fb = _f('SemiBold', brand_size); tr = 18
-    ws = [d.textlength(c, font=fb) for c in brand]; tw = sum(ws) + tr * (len(brand) - 1); x = W / 2 - tw / 2
+    ws = [d.textlength(c, font=fb) for c in brand]; tw = sum(ws) + tr * (len(brand) - 1)
+    ly = y + int(brand_size * 0.62); gap, ln = 30, 120
+    segs = ((W / 2 - tw / 2 - gap - ln, ly, W / 2 - tw / 2 - gap, ly), (W / 2 + tw / 2 + gap, ly, W / 2 + tw / 2 + gap + ln, ly))
+    def brand_line(dd, fill, stroke=0, sfill=None):
+        x = W / 2 - tw / 2
+        for c, w in zip(brand, ws):
+            dd.text((x, y), c, font=fb, fill=fill, stroke_width=stroke, stroke_fill=sfill); x += w + tr
+        for s in segs:
+            dd.line(s, fill=fill, width=3 + 2 * stroke)
+    if brand_shadow:   # for light backgrounds (white walls): soft dark shadow + thin dark edge under the white letters
+        m = Image.new('L', (W, H), 0); brand_line(ImageDraw.Draw(m), 255, stroke=2, sfill=255)
+        sh = Image.new('RGBA', (W, H), (0, 0, 0, 255))
+        sh.putalpha(m.filter(ImageFilter.GaussianBlur(7)).point(lambda v: int(v * brand_shadow * alpha)))
+        lay.alpha_composite(sh, (0, 3))
+        brand_line(d, (20, 16, 10, int(a * 0.75)), stroke=2, sfill=(20, 16, 10, int(a * 0.75)))
+    x = W / 2 - tw / 2
     for c, w in zip(brand, ws):
         d.text((x, y), c, font=fb, fill=(255, 255, 255, a)); x += w + tr
-    ly = y + int(brand_size * 0.62); gap, ln = 30, 120
-    d.line((W / 2 - tw / 2 - gap - ln, ly, W / 2 - tw / 2 - gap, ly), fill=(255, 255, 255, int(a * 0.85)), width=3)
-    d.line((W / 2 + tw / 2 + gap, ly, W / 2 + tw / 2 + gap + ln, ly), fill=(255, 255, 255, int(a * 0.85)), width=3)
+    for s in segs:
+        d.line(s, fill=(255, 255, 255, int(a * 0.85)), width=3)
     # model: Black with gold gradient
     fm = _f('Black', size)
     while d.textlength(model, font=fm) > max_w: size -= 4; fm = _f('Black', size)

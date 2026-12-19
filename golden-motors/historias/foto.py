@@ -6,7 +6,9 @@ upwards (truss, lamp pole, wall); the floor is a perspective-stretched mirror of
 repainting a wide band under the photo so there is no seam, then colour-matched and given the photo's own fine grain.
 LaMa alone fails on the floor (grey flat band), so the floor needs the mirror underneath.
 --fill mirror: the older photo-only method (mirrored strips, visible symmetry on close look).
-Never blurred bands (Nahuel's rule). Title in the Golden style (title_style.py), version line and address pill (gen.py).
+Then a grade takes the white down (walls to light grey, richer floor and red) without any band or vignette.
+Never blurred bands (Nahuel's rule). Title in the Golden style (title_style.py) with a dark edge on the brand line so it
+reads on the white wall, then the version line (gen.py helpers). No address pill: the account already says it.
 
   python3 foto.py <photo> <out.png> [--top 240] [--fill lama|mirror] [--check]
 2026-12-19: red Sandero Intens 2023 (WhatsApp photo 959x1280, Drive 16kv4IlOcZYOJiuggjJZ2V6OA7jhIuu4e)."""
@@ -28,6 +30,24 @@ def defocus(band, sigma, w):
     """Blend band with a blurred copy; w is a per-row weight (0 sharp .. 1 fully blurred)."""
     bl = cv2.GaussianBlur(band.astype(np.float32), (0, 0), sigma)
     return (band * (1 - w) + bl * w).clip(0, 255).astype(np.uint8)
+
+
+def grade(rgb, hi=0.82, knee=0.45, detail=1.15, vib=0.12, expo=1.0):
+    """Less white without bands: the brightest areas (white walls, light floor) come down towards hi with a soft shoulder
+    above the knee, applied to a smoothed luminance so wall and floor texture stays (and gets a bit more local contrast),
+    plus a little colour (vibrance) so the red car keeps its punch. Nahuel 2026-12-19: 'se ve bastante blanca'."""
+    f = rgb.astype(np.float32) / 255.
+    L = f @ np.array([0.2126, 0.7152, 0.0722], np.float32)
+    base = cv2.ximgproc.guidedFilter(L, L, 16, 1e-3)
+    c = 1 - (hi - knee) / (1 - knee)
+    t = np.clip(base - knee, 0, None) / (1 - knee)
+    nb = np.where(base > knee, knee + (1 - knee) * t * (1 - c * t), base)
+    L2 = (nb + (L - base) * detail) * expo
+    out = f * (L2 / np.maximum(L, 1e-4))[..., None]
+    sat = out.max(-1) - out.min(-1)
+    Lo = out @ np.array([0.2126, 0.7152, 0.0722], np.float32)
+    out = Lo[..., None] + (out - Lo[..., None]) * (1 + vib * (1 - np.clip(sat, 0, 1)))[..., None]
+    return (np.clip(out, 0, 1) * 255 + 0.5).astype(np.uint8)
 
 
 LAMA_URL = 'https://huggingface.co/Carve/LaMa-ONNX/resolve/main/lama_fp32.onnx'
@@ -122,7 +142,13 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('photo'); ap.add_argument('out')
     ap.add_argument('--brand', default='RENAULT'); ap.add_argument('--model', default='SANDERO')
-    ap.add_argument('--sub', default='Intens 1.6 16V · 2023'); ap.add_argument('--pill', default='Golden Motors · ' + ADDR)
+    ap.add_argument('--sub', default='1.6 16V · 2023'); ap.add_argument('--sub-size', type=int, default=64)
+    ap.add_argument('--pill', default='', help="e.g. 'Golden Motors · ' + ADDR (Nahuel 2026-12-19: no address, the account says it)")
+    # grade delivered 2026-12-19 v2 (Nahuel: 'se ve bastante blanca'): white walls to light grey, richer floor and red
+    ap.add_argument('--grade', type=float, default=0.74, help='where pure white ends up (1 = no grade)')
+    ap.add_argument('--knee', type=float, default=0.35); ap.add_argument('--detail', type=float, default=1.3)
+    ap.add_argument('--vib', type=float, default=0.22); ap.add_argument('--expo', type=float, default=0.92)
+    ap.add_argument('--brand-shadow', type=float, default=0.85)
     ap.add_argument('--top', type=int, default=240)
     ap.add_argument('--fill', choices=['lama', 'mirror'], default='lama')
     ap.add_argument('--band', type=int, default=200, help='floor rows under the photo that LaMa repaints')
@@ -130,6 +156,7 @@ def main():
     ap.add_argument('--brand-size', type=int, default=60)
     ap.add_argument('--sub-y', type=int, default=None); ap.add_argument('--pill-y', type=int, default=None)
     ap.add_argument('--check', action='store_true')
+    ap.add_argument('--cache', help='.npy of the filled canvas (LaMa is slow; reuse it while only text or grade change)')
     a = ap.parse_args()
 
     im = Image.open(a.photo).convert('RGB')
@@ -144,6 +171,8 @@ def main():
     if a.fill == 'mirror':
         if T: can[:T] = ceiling_strip(ph_arr, T)
         can[y:] = floor_strip(ph_arr, B)
+    elif a.cache and os.path.exists(a.cache):
+        can = np.load(a.cache)                                         # same photo/top/band: reuse the LaMa fill
     else:
         known = np.zeros((H, W), bool); known[T:y] = True
         if T:
@@ -154,14 +183,18 @@ def main():
         lama_rows(can, known, H - 512)                                 # LaMa joins photo and floor, no seam
         match_colour(can, y - 6, H, can[y - 60:y - 6])
         grain(can, y - 6, H, y - 6 - (H - y + 6))                     # texture of the floor right above
+        if a.cache:
+            np.save(a.cache, can)
 
+    if a.grade < 1:
+        can = grade(can, hi=a.grade, knee=a.knee, detail=a.detail, vib=a.vib, expo=a.expo)
     base = Image.fromarray(can).convert('RGBA')
     ty = a.title_y if a.title_y is not None else T + LAMP[3] + 4          # brand line just under the lamp
-    lay, bot = title_layer(W, H, a.brand, a.model, y=ty, size=a.size, brand_size=a.brand_size)
+    lay, bot = title_layer(W, H, a.brand, a.model, y=ty, size=a.size, brand_size=a.brand_size, brand_shadow=a.brand_shadow)
     base.alpha_composite(lay)
     sub_y = a.sub_y if a.sub_y is not None else T + 1200                    # under the car's shadow
     pill_y = a.pill_y if a.pill_y is not None else sub_y + 92
-    if a.sub: white(base, a.sub, sub_y, size=60, weight='SemiBold')
+    if a.sub: white(base, a.sub, sub_y, size=a.sub_size, weight='SemiBold')
     if a.pill: pill(base, a.pill, pill_y, size=44)
     print(f'photo rows {T}-{T + ph}, title {ty}-{bot}, roof at ~{T + 470}, sub {sub_y}, pill {pill_y}')
     base.convert('RGB').save(a.out)
