@@ -99,14 +99,16 @@ def auto_plan(wav, shots, offset, end, lead=(1.0, 1.9)):
 AB2 = [('0454', 8.0, 9.5), ('0450', 0.0, 2.2), ('0448', 0.0, 1.9), ('0446', 0.0, 3.2), ('0462', 3.5, 8.5),
        ('0461', 0.3, 2.2), ('0453', 6.6, 11.2), ('0448', 4.5, 6.8)]   # v3 (carpeta nueva): portada entera, insignias, rueda sola, interior, cierre con la camioneta entera
 AB2_FULL = {'0454', '0446', '0450', '0452', '0462', '0448', '0453'}      # tomas sin recorte (auto entero / insignias)
-ROT_INTRO = f'{SCRN}/cine/rot/rot_es.mp4'
+ROT_INTRO = os.environ.get('ROT_INTRO', f'{SCRN}/cine/rot/rot_es.mp4')   # 21/12: tambien sirven los 78 cuadros del video entregado
 def rot_wrap(src, dst, intro_s=2.6):
     """video horizontal -> vertical 9:16 girado 90 grados horario (se ve derecho al girar el celular a la izquierda),
     con el reel de 'please rotate your phone' al principio; la musica arranca cuando entra la portada"""
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-t', f'{intro_s}', '-i', ROT_INTRO, '-i', src, '-f', 'lavfi', '-t', f'{intro_s}', '-i', 'anullsrc=r=48000:cl=stereo',
                     '-filter_complex', "[0:v]setsar=1,fps=30,scale=1080:1920,format=yuv420p[a];[1:v]transpose=1,setsar=1,fps=30,scale=1080:1920,format=yuv420p[b];[a][b]concat=n=2:v=1:a=0[v];"
                     "[2:a]aresample=48000,aformat=channel_layouts=stereo[sa];[1:a]aresample=48000,aformat=channel_layouts=stereo[ma];[sa][ma]concat=n=2:v=0:a=1[a]",
-                    '-map', '[v]', '-map', '[a]', '-c:v', 'libx264', '-crf', '17', '-preset', 'slow', '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709',
+                    '-map', '[v]', '-map', '[a]', '-c:v', 'libx264', '-crf', '17'] +
+                   (['-maxrate', os.environ['MAXRATE'], '-bufsize', os.environ.get('BUFSIZE', '20M')] if os.environ.get('MAXRATE') else []) +   # tope para que entre en la carpeta
+                   ['-preset', 'slow', '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709',
                     '-color_trc', 'bt709', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', dst], check=True)
 def assign(car):
     if car in PLANS: return PLANS[car]['cuts'], PLANS[car]['end']
@@ -168,7 +170,7 @@ def build(car):
     total = sum(p[2] for p in P); fo = max(0.3, P[0][2] - 0.45)
     vf = f"[1:v]format=rgba,fade=t=out:st={fo:.2f}:d=0.35:alpha=1[t];[0:v][t]overlay=0:0:eof_action=pass,format=yuv420p[v]"
     for music in (True, False):
-        aud = (['-ss', f'{PLANS[car]["offset"]}', '-i', PLANS[car]['wav']] if car in PLANS else ['-i', f'{LONG}/{c["song"]}.wav'], f";[2:a]atrim=0:{total:.3f},asetpts=PTS-STARTPTS,afade=t=out:st={total - 0.8:.3f}:d=0.8,"
+        aud = (['-ss', f'{PLANS[car]["offset"]}', '-i', PLANS[car]['wav']] if car in PLANS else ['-i', f'{LONG}/{c["song"]}.wav'], f";[2:a]atrim=0:{total:.3f},asetpts=PTS-STARTPTS,afade=t=in:d=0.02,afade=t=out:st={total - 0.8:.3f}:d=0.8,"
                "aresample=48000,loudnorm=I=-14:TP=-1.5,aresample=48000[a]") if music else \
               (['-f', 'lavfi', '-t', f'{total:.3f}', '-i', 'anullsrc=r=48000:cl=stereo'], ';[2:a]anull[a]')
         subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', 'body.mp4', '-loop', '1', '-t', f'{total:.3f}', '-i', 'title.png'] + aud[0] +
