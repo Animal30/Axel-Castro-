@@ -18,7 +18,9 @@ from title_style import title_layer
 
 RAW = os.environ.get('RAW', os.path.join(HERE, 'raw'))
 OUT = os.environ.get('OUT', os.path.join(HERE, 'v3'))
-OLD = os.environ.get('OLD', '/mnt/project-files/golden-motors/renault-sandero/sandero-showcase.mp4')  # v2: the only copy of its song
+# the Dec 1 showcase (only copy of the song) was deleted 2026-12-21 with Nahuel's OK; the song now lives only in
+# sandero-showcase-v2.mp4 (from 0.5 s, already lengthened to 19.5 s): to rebuild, take that audio as music.wav and skip 'music'
+OLD = os.environ.get('OLD', '/mnt/project-files/golden-motors/renault-sandero/sandero-showcase.mp4')
 W, H, FPS = 1080, 1920, 30
 BEAT = 0.5                      # the song is 120 BPM; in the old file its beats fall at 0.514 + 0.5 n
 MUS0 = 0.51                     # body music starts here in the old file (0.5 s silent cover before it)
