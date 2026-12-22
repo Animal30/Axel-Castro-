@@ -86,14 +86,15 @@ VIDEOS = {
             ('154602', 0.24, 2.82, [T(2.58)]),                                   # a falta de una, tenemos dos Audi Q3
             ('154602', 3.14, 6.44, [T(3.30)]),                                   # si te gusto la marca siempre, toda tu vida, y quisiste tener una SUV
             ('154602', 7.06, 7.60, [T(0.54)]),                                   # alemana
-            ('154602', 8.42, 10.62, [T(2.20)]),                                  # aca tenemos hoy dos para presentarte
+            ('154602', 8.42, 9.48, [T(1.06)]),                                   # aca tenemos hoy dos
+            ('154602', 9.76, 10.62, [T(0.86)]),                                  # para presentarte (Nahuel 12-22: no pause after "dos", 0.28 s cut)
             ('154602', 11.94, 15.30, [T(1.24), B('153600', 0.3, 1.0), T(1.12)]),  # blanco cremita, es | caja manual con | un monton de opcionales
             ('154602', 16.06, 19.86, [B('153620', 1.2, 0.74), B('153702', 2.1, 1.10), B('153424', 0.3, 1.96)]),  # Alcantara | doble techo de vidrio | full LED, bixenon
             ('154602', 20.26, 22.40, [T(1.00), B('155312', 0.3, 1.14)]),         # y esta que tiene | caja automatica
             ('154602', 22.80, 25.24, [B('155632', 2.45, 1.20, 1.0), T(1.24)]),     # es la blanca tiza y | tiene el equipamiento estandar (blanca backing in, Nahuel's pick 12-14)
             ('154602', 25.50, 28.80, [T(3.30)]),                                 # super equipadas las dos de fabrica, o sea, son autos que no vienen base
         ],
-        cards=lambda st, tot: [(*ADDR, icon_pin, st[9] + 0.1, tot - 0.05)],
+        cards=lambda st, tot: [(*ADDR, icon_pin, st[10] + 0.1, tot - 0.05)],
         cover=('154602', 10.0, 'A FALTA DE UNA', 'DOS AUDI Q3', None, 330),
         music=('dreamin.wav', 0.0, 0.24)),
 }
