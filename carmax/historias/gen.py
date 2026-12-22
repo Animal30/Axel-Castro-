@@ -10,7 +10,7 @@ FD = os.path.join(HERE, '..', '..', 'golden-motors', 'fonts') + '/'
 W, H = 1080, 1920
 ORA1, ORA2 = np.array([255, 150, 52], np.float32), np.array([226, 98, 6], np.float32)
 ORANGE = (238, 120, 14)
-SRC, OUT = sys.argv[1], sys.argv[2]
+SRC, OUT = (sys.argv[1], sys.argv[2]) if len(sys.argv) > 2 else ('.', '.')
 ONLY = sys.argv[3:]
 
 def F(w, s): return ImageFont.truetype(f'{FD}BarlowCondensed-{w}.ttf', s)
@@ -287,10 +287,11 @@ S = {
  '14-buen-finde':      story(C4b, y=225, small='¡BUEN', big='FINDE!', line='El lunes te esperamos desde las 9 hs', hs=165, ss=78, ls=56),
 }
 
-os.makedirs(OUT, exist_ok=True)
-for k, build in S.items():
-    if ONLY and not any(o in k for o in ONLY): continue
-    build(False).convert('RGB').save(f'{OUT}/carmax-historia-{k}.jpg', quality=95, subsampling=0)
-    if k in ('12-que-auto-buscas', '13-del-1-al-10'):
-        build(True).convert('RGB').save(f'{OUT}/guia-sticker-{k}.jpg', quality=90)
-    print(k)
+if __name__ == '__main__':
+    os.makedirs(OUT, exist_ok=True)
+    for k, build in S.items():
+        if ONLY and not any(o in k for o in ONLY): continue
+        build(False).convert('RGB').save(f'{OUT}/carmax-historia-{k}.jpg', quality=95, subsampling=0)
+        if k in ('12-que-auto-buscas', '13-del-1-al-10'):
+            build(True).convert('RGB').save(f'{OUT}/guia-sticker-{k}.jpg', quality=90)
+        print(k)
