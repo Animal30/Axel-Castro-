@@ -2,6 +2,8 @@
 
 - Benelli Cruiser 502 con el formato del reel de la Voge (réplica del Honda CBR, 60 fps): `python3 rp2.py bncbr`
   -> /mnt/project-files/isa-franco/benelli-cruiser-502/benelli-cruiser-502-reel-formato-voge.mp4 (16.1 s).
+  2026-12-23: la primera versión tenía 3 cuadros de la toma anterior a los 4.6 s y a los 5.9 s (cache de cuadros
+  compartido entre tomas). Corregida en benelli-cruiser-502-reel-formato-voge-corregido.mp4 (mismo audio).
   Música = la del reel de la Voge (voge-650-dsx/reel-cinematico/audio.py). Color `grade_dusk_bn.py`
   (atardecer de la Voge adaptado a moto negra con sol fuerte).
 - Voge 650 DSX con el formato del reel de la Benelli (estilo Lamborghini, 30 fps): `python3 rp2.py vglam`
