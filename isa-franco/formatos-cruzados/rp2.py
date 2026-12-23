@@ -109,6 +109,7 @@ def shot_span(sh, n):
     return float(np.interp(n / FPS, ts, u))
 
 def render_shot(sh, n, enc):
+    _rc.clear(); _fc.clear()   # los caches van por indice de cuadro: limpiarlos en cada toma (si no, mezcla tomas)
     ts, u = speed_table(sh['sp'], n)
     U = lambda t: float(np.interp(t, ts, u))
     SF = sh.get('sfps', CFG.SFPS)

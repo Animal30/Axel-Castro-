@@ -88,6 +88,7 @@ def prescaled(img, idx, p):
     return _rc[key]
 
 def render_shot(sh, n, enc):
+    _rc.clear()   # los caches van por indice de cuadro: limpiarlos en cada toma
     ts, u = speed_table(sh['sp'], n)
     U = lambda t: float(np.interp(t, ts, u))
     umax = U(n / FPS) + 0.1
