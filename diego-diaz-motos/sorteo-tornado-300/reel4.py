@@ -1,0 +1,41 @@
+import sys; sys.path.insert(0, '/root/ddm/scripts')
+from eng import *
+def S(c, a, b, **k): return dict(c=c, a=a, b=b, **k)
+segs = [
+    S('0009', 8.24, 9.98, z=1.1, ay=0.32),          # si no tenes sueños no tenes vida
+    S('0009', 10.38, 11.46, z=1.0, ay=0.34),        # siempre hay que soñar a lo grande
+    S('0009', 14.98, 17.28, z=1.12, ay=0.32),       # cuando uno sueña los sueños se hacen realidad
+    S('0009', 17.60, 21.54, z=1.0, ay=0.34),        # y yo creo que el ganador ... porque tambien soño
+    S('0009', 32.00, 33.96, tr='whip', z=1.08, ay=0.33),   # Papa Noel le llega andando a la casa
+    S('0009', 34.60, 35.76, z=1.18, ay=0.32),       # va a terminar el año
+    S('0009', 36.24, 37.74, z=1.08, ay=0.33),       # feliz y contento
+    S('0009', 37.74, 39.44, z=1.18, ay=0.32),       # creo que va a ser la frutilla del postre
+    S('0008', 47.44, 48.74, tr='whip', ay=0.33),             # una vez entregamos una moto
+    S('0008', 49.20, 50.30, z=1.12, ay=0.31),                # en Centenario
+    S('0008', 50.40, 51.32, ay=0.33, brk=True),                        # y le pregunte a Ariel
+    S('0008', 54.56, 55.36, z=1.12, ay=0.31),                # y le dije Ariel
+    S('0008', 55.82, 56.70, ay=0.33),                        # como te sentis hoy
+    S('0008', 56.80, 58.48, z=1.12, ay=0.31),                # feliz Diego me dice feliz
+    S('0008', 59.18, 61.84, ay=0.33),                        # creo que la persona que recibe la moto tambien me va a decir lo mismo
+    S('0008', 62.20, 62.74, z=1.15, ay=0.31),                # feliz
+    S('0009', 479.84, 481.58, tr='whip', ay=0.35),           # hoy sorteamos la Tornado 300
+    S('0009', 482.22, 483.48, v=('0009', 145.6), z=(1.04, 1.1), ay=0.45),              # y tu numero salio ganador
+    S('0009', 484.70, 486.00, ay=0.35),                      # Jodeme
+    S('0009', 513.50, 514.22, z=1.12, ay=0.33),              # no te puedo creer
+    S('0009', 626.82, 628.40, z=1.08, ay=0.35),      # feliz feliz feliz feliz
+    S('0009', 628.40, 629.66, z=1.18, ay=0.33),      # disfrutala porque creo que
+    S('0009', 630.38, 631.74, z=1.08, ay=0.35),      # lo terminaste trayendo vos
+    S('0009', 680.22, 682.88, tr='whip', z=1.12, ay=0.33),   # felices fiestas para todos y un prospero año nuevo
+    dict(c='0005', a=19.0, b=21.0, mute=True, z=(1.0, 1.05), ay=0.55, tr='whip', labels=[('DIEGO DÍAZ MOTOS', 300, 66)]),
+]
+spec = dict(
+    cover=dict(clip='0009', t=11.0, z=1.0, ay=0.34, labels=[('SIEMPRE HAY QUE', 1170, 66), ('SOÑAR A LO GRANDE', 1285, 66)]),
+    segs=segs,
+    fix={('0009', 8.76): 'sueños,'},
+    music=dict(path='/root/ddm/mus/dreamin.wav', offset=6.0, db=-25, lift=6),
+    sfx=[dict(path='/home/user/Axel-Castro-/sounds/video/whoosh_2.wav', t=0.38, db=-16)],
+    autox=True,
+)
+if __name__ == '__main__':
+    out = sys.argv[1] if len(sys.argv) > 1 else '/root/ddm/out/reel4.mp4'
+    render(spec, out, preview=('caps' if 'caps' in sys.argv else None))
