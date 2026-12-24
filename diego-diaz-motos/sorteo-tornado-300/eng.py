@@ -145,9 +145,13 @@ def clean_word(t):
     return t.upper()
 
 def build_captions(wl, maxw=3, maxc=17, repl=None):
-    """wl: list of (text, t0, t1) in output time. returns list of caps: dict(words=[(txt,t0,t1)], t0, t1)"""
+    """wl: list of (text, t0, t1, brk[, alt]) in output time. returns list of caps: dict(words=[(txt,t0,t1)], t0, t1, alt)"""
+    wl = [w if len(w) == 5 else tuple(w) + (False,) for w in wl]
+    alts = {}
     caps = []; cur = []
-    for i, (tx, a, b, brk) in enumerate(wl):
+    for i, (tx, a, b, brk, alt) in enumerate(wl):
+        if cur and alt != alts[id(cur)]:
+            brk = True
         tx = clean_word(tx)
         if repl:
             tx = repl.get(tx, tx)
@@ -160,20 +164,33 @@ def build_captions(wl, maxw=3, maxc=17, repl=None):
             if len(cur) >= maxw or chars > maxc or gap > 0.45 or endp or brk:
                 caps.append(cur); cur = []
         raw = wl[i][0]
-        cur.append((tx, a, b, bool(re.search(r'[.,?!:;]$', raw)), brk))
+        if not cur:
+            alts[id(cur)] = alt
+        cur.append((tx, a, b, bool(re.search(r'[.,?!:;]$', raw)), brk, alt))
     if cur:
         caps.append(cur)
     WEAK = {'Y', 'QUE', 'LA', 'EL', 'DE', 'A', 'TE', 'POR', 'PARA', 'UNA', 'UN', 'LO', 'LOS', 'LAS', 'EN', 'CON', 'ME', 'SE', 'MI', 'TU', 'SU', 'DEL', 'AL', 'NO', 'ES', 'LE', 'LES', 'NOS'}
     for i in range(len(caps) - 1):
-        if len(caps[i]) > 1 and caps[i][-1][0] in WEAK and len(caps[i + 1]) < 4 and caps[i + 1][0][1] - caps[i][-1][2] < 0.35 and not caps[i + 1][0][4]:
+        if len(caps[i]) > 1 and caps[i][-1][0] in WEAK and len(caps[i + 1]) < 4 and caps[i + 1][0][1] - caps[i][-1][2] < 0.35 and not caps[i + 1][0][4] and caps[i][-1][5] == caps[i + 1][0][5]:
             caps[i + 1].insert(0, caps[i].pop())
     i = 0
     while i < len(caps) - 1:
-        if len(caps[i]) == 1 and caps[i][0][0] in WEAK and not caps[i + 1][0][4]:
+        if len(caps[i]) == 1 and caps[i][0][0] in WEAK and not caps[i + 1][0][4] and caps[i][0][5] == caps[i + 1][0][5]:
             caps[i + 1] = caps[i] + caps[i + 1]; caps.pop(i)
         else:
             i += 1
     caps = [c for c in caps if c]
+    # the same single word twice in a row (feliz feliz) shows as one caption
+    i = 0
+    while i < len(caps) - 1:
+        a_, b_ = caps[i], caps[i + 1]
+        same = [w[0] for w in a_] == [w[0] for w in b_] and a_[0][5] == b_[0][5] and b_[0][1] - a_[-1][2] < 0.6
+        if same and len(a_) == 1:
+            caps[i] = a_ + b_; caps.pop(i + 1); i = max(0, i - 1)
+        elif same:
+            caps.pop(i + 1); i = max(0, i - 1)  # 'FELIZ FELIZ' twice in a row: keep one on screen
+        else:
+            i += 1
     out = []
     for i, c in enumerate(caps):
         t0 = c[0][1]
@@ -190,12 +207,12 @@ def build_captions(wl, maxw=3, maxc=17, repl=None):
             ws = [(w[0].replace('¡', ''), w[1], w[2]) for w in ws]
         if '!' in joined and '¡' not in joined:
             ws = [(w[0].replace('!', ''), w[1], w[2]) for w in ws]
-        out.append(dict(words=ws, t0=t0, t1=t1))
+        out.append(dict(words=ws, t0=t0, t1=t1, alt=bool(c[0][5])))
     return out
 
 _capcache = {}
-def caption_img(words_, active, size=84):
-    key = (tuple(w[0] for w in words_), active, size)
+def caption_img(words_, active, size=84, alt=False):
+    key = (tuple(w[0] for w in words_), active, size, alt)
     if key in _capcache:
         return _capcache[key]
     f = font(FONT_SUB, size)
@@ -234,12 +251,13 @@ def caption_img(words_, active, size=84):
         lwid = sum(widths[i] for i in ln) + space * (len(ln) - 1)
         x = (W - lwid) // 2
         for i in ln:
-            dt.text((x - sizes[i][0], y), toks[i], font=f, fill=(255, 255, 255, 255))
+            col = NAVY + (255,) if (alt and i == active) else (255, 255, 255, 255)
+            dt.text((x - sizes[i][0], y), toks[i], font=f, fill=col)
             x += widths[i] + space
         y += lh + gap
     base = Image.new('RGBA', im.size, (0, 0, 0, 0)); db = ImageDraw.Draw(base)
     for bx in boxes:
-        db.rounded_rectangle(bx, radius=int(size * 0.12), fill=BLUE + (255,))
+        db.rounded_rectangle(bx, radius=int(size * 0.12), fill=((255, 255, 255) if alt else BLUE) + (255,))
     comp = Image.alpha_composite(base, txt)
     comp, pad = shadowed(comp, 9, 170, (0, 4))
     arr = np.array(comp)
@@ -248,14 +266,23 @@ def caption_img(words_, active, size=84):
 
 # ---------------- audio ----------------
 _wav = {}
-def wav(clip):
-    if clip not in _wav:
+ENH_AF = ('highpass=f=170,lowpass=f=6800,afftdn=nr=16:nf=-42:tn=1,'
+          'equalizer=f=2800:t=q:w=1.2:g=4,equalizer=f=260:t=q:w=1:g=-2,'
+          'acompressor=threshold=-32dB:ratio=3:attack=5:release=90:makeup=6')
+def wav(clip, enh=False):
+    key = (clip, enh)
+    if key not in _wav:
         p = f'{ROOT}/mz/c{clip}.wav'
         if not os.path.exists(p):
             subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f'{ROOT}/raw/c{clip}.mp4', '-map', '0:a:0', '-ac', '2', '-ar', '48000', p], check=True)
-        a, sr = sf.read(p, dtype='float32')
-        _wav[clip] = a
-    return _wav[clip]
+        if enh:
+            pe = f'{ROOT}/mz/c{clip}_enh.wav'
+            if not os.path.exists(pe):
+                subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', p, '-af', ENH_AF, '-ar', '48000', '-ac', '2', pe], check=True)
+            p = pe
+        a, sr = sf.read(p, dtype='float32', always_2d=True)
+        _wav[key] = a
+    return _wav[key]
 
 def rms_db(x):
     if len(x) == 0:
@@ -279,11 +306,75 @@ def load_sfx(path, gain_db):
         a = np.repeat(a, 2, 1)
     return a * 10 ** (gain_db / 20)
 
+# ---------------- beat snapping ----------------
+def snap_cuts(spec, maxd=0.24):
+    """Move each picture cut onto the nearest beat of the music (output time) when the audio allows it:
+    a contiguous split just slides; a real cut grows/shrinks the tail of the outgoing segment inside its pause."""
+    mu = spec.get('music') or {}
+    beats = [b - mu.get('offset', 0) for b in spec.get('beats', [])]
+    if not beats:
+        return
+    beats = np.array(beats)
+    segs = spec['segs']
+    cover = spec.get('cover_frames', 12) / FPS
+    t = cover
+    moved = []
+    for i in range(len(segs) - 1):
+        s, n = segs[i], segs[i + 1]
+        t_cut = t + (s['b'] - s['a'])
+        if s.get('nosnap') or n.get('nosnap'):
+            t = t_cut; continue
+        bt = beats[np.argmin(np.abs(beats - t_cut))]
+        if n.get('drop') is not None:
+            # this cut must land exactly on the song's drop (bed time); the outgoing segment's pause absorbs the drift
+            bt = n['drop'] - mu.get('offset', 0)
+        d = float(bt - t_cut)
+        ok = False
+        if n.get('drop') is not None:
+            spec['_drop_t'] = t_cut
+            ws = [w for w in words(s['c']) if s['a'] <= w['start'] < s['b'] and not w['text'].startswith('[')]
+            lend = max([w['end'] for w in ws], default=s['a'])
+            if s['b'] + d >= lend + 0.03:
+                s['b'] += d; ok = True
+            print('drop cut at', round(bt, 3), 'moved', round(d, 3) if ok else 'NO')
+        elif abs(d) < 0.02 or abs(d) > maxd:
+            ok = abs(d) < 0.02
+        elif n['c'] == s['c'] and abs(n['a'] - s['b']) < 1e-6 and not s.get('mute'):
+            # continuous audio: slide the cut point, but never across the start of a word
+            lo, hi = min(s['b'], s['b'] + d) - 0.03, max(s['b'], s['b'] + d) + 0.03
+            if not [w for w in words(s['c']) if lo <= w['start'] <= hi and not w['text'].startswith('[')]:
+                s['b'] += d; n['a'] += d; ok = True
+        elif not s.get('mute'):
+            ws = [w for w in words(s['c']) if not w['text'].startswith('[')]
+            if d > 0:
+                clash = [w for w in ws if s['b'] - 0.02 <= w['start'] < s['b'] + d + 0.06]
+                if not clash:
+                    s['b'] += d; ok = True
+            else:
+                last = [w for w in ws if s['a'] <= w['start'] < s['b']]
+                lend = max([w['end'] for w in last], default=s['a'])
+                if lend <= s['b'] + d - 0.03:
+                    s['b'] += d; ok = True
+        elif s.get('mute'):
+            s['b'] += d; ok = True
+        moved.append((round(t_cut, 2), round(d, 3) if ok else None))
+        t = t + (s['b'] - s['a'])
+    print('snap', ' '.join(f"{c}:{'x' if d is None else d}" for c, d in moved))
+
+def nominal_start(spec, idx):
+    """output time (s) where segment idx starts, before any beat snapping"""
+    t = spec.get('cover_frames', 12)
+    for s in spec['segs'][:idx]:
+        t += fidx(s['b']) - fidx(s['a'])
+    return t / FPS
+
 # ---------------- main render ----------------
 def render(spec, out_path, preview=None):
     """spec: dict(cover=dict(clip,t,label,label_y), segs=[...], music=dict(path, offset, db), overlays=[...], repl={})
     seg: dict(c, a, b, v=(clip,t) optional, z=1.0 or (z0,z1), ax, ay, tr=None|'whip'|'flash', sub=True)
     """
+    if spec.get('beats') and not spec.get('_snapped'):
+        snap_cuts(spec); spec['_snapped'] = True
     segs = spec['segs']
     tag = os.path.splitext(os.path.basename(out_path))[0]
     TV, TM = f'{ROOT}/tmp_{tag}_v.mp4', f'{ROOT}/tmp_{tag}_m.wav'
@@ -313,123 +404,131 @@ def render(spec, out_path, preview=None):
                 o = s['o0'] / FPS + (w['start'] - a)
                 o1 = s['o0'] / FPS + (min(w['end'], b) - a)
                 txt = spec.get('fix', {}).get((s['c'], round(w['start'], 2)), w['text'])
-                wl.append((txt, max(o, s['o0'] / FPS), o1, first and bool(s.get('tr') or s.get('brk'))))
+                alt = (s['c'], w.get('speaker_id')) in spec.get('alt_spk', set())
+                wl.append((txt, max(o, s['o0'] / FPS), o1, first and bool(s.get('tr') or s.get('brk')), alt))
                 first = False
     caps = build_captions(wl, repl=spec.get('repl'), maxw=spec.get('maxw', 3), maxc=spec.get('maxc', 17))
+    # a caption never hangs over a silent shot (end card): cut it where the mute segment starts
+    mute_starts = [s['o0'] / FPS for s in segs if s.get('mute')]
     for c in caps:
-        print(f"{c['t0']:6.2f}-{c['t1']:6.2f} " + ' '.join(w[0] for w in c['words']))
+        for ms in mute_starts:
+            if c['t0'] < ms < c['t1']:
+                c['t1'] = ms
+    for c in caps:
+        print(f"{c['t0']:6.2f}-{c['t1']:6.2f} {'J' if c.get('alt') else ' '} " + ' '.join(w[0] for w in c['words']))
     if preview == 'caps':
         return caps
     # render video
-    enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', '24000/1001', '-i', '-',
-                            '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '12', '-pix_fmt', 'yuv420p', TV], stdin=subprocess.PIPE)
-    sub_y = spec.get('sub_y', 1290)
-    # cover
-    cv = spec['cover']
-    cfr = still(cv['clip'], cv['t'])
-    if cv.get('z', 1) != 1:
-        cfr = zoom(cfr, cv['z'], cv.get('ax', 0.5), cv.get('ay', 0.4))
-    cfr = cfr.copy()
-    for (txt, y, size) in cv['labels']:
-        im, pad = label_img(txt, size)
-        blend(cfr, im, (W - im.shape[1]) // 2, y - pad)
-    first_seg_frame = None
-    for i in range(cover_n):
-        enc.stdin.write(cfr.tobytes())
-    overlays = spec.get('overlays', [])
-    ov_imgs = []
-    for ov in overlays:
-        im, pad = label_img(ov['text'], ov.get('size', 54))
-        ov_imgs.append((im, pad))
-    fo = cover_n
-    prev_tail = None
-    for si, s in enumerate(segs):
-        path = seg_file(s['vc'], s['vf0'], s['n'])
-        z = s.get('z', 1.0)
-        if spec.get('autox') and s.get('ax') is None and not s.get('mute'):
-            fx = face_x(path, s['n'])
-            if fx is not None:
-                s['ax'] = min(0.8, max(0.2, fx))
-                print('autox', s['c'], s['a'], round(fx, 2))
-        z0, z1 = (z if isinstance(z, tuple) else (z, z))
-        nxt = segs[si + 1] if si + 1 < len(segs) else None
-        tr_out = nxt.get('tr') if nxt else None
-        for k, fr in enumerate(read_frames(path, s['n'])):
-            if s['vc'] == '0009' and 139.5 * FPS <= s['vf0'] + k <= 151 * FPS:
-                fr = redact(fr)
-            p = k / max(1, s['n'] - 1)
-            zz = z0 + (z1 - z0) * p
-            extra_blur = 0
-            # incoming transition
-            if s.get('tr') == 'whip' and k < 6:
-                q = 1 - ease_out((k + 1) / 6)
-                zz *= 1 + 0.22 * q; extra_blur = q
-            if tr_out == 'whip' and k >= s['n'] - 4:
-                q = ease_in((k - (s['n'] - 4) + 1) / 4)
-                zz *= 1 + 0.22 * q; extra_blur = max(extra_blur, q)
-            img = zoom(fr, zz, s.get('ax', 0.5), s.get('ay', 0.4))
-            if extra_blur:
-                img = zoom_blur(img, extra_blur)
-            else:
-                img = img.copy()
-            if s.get('tr') == 'flash' and k < 4:
-                a = 0.55 * (1 - k / 4)
-                img = (img.astype(np.float32) * (1 - a) + 255 * a).astype(np.uint8)
-            if 'grade' in s:
-                img = s['grade'](img)
-            tsec = fo / FPS
-            # overlays (labels)
-            for ov, (im, pad) in zip(overlays, ov_imgs):
-                if ov['t0'] <= tsec < ov['t1']:
-                    a_in = min(1, (tsec - ov['t0']) / 0.18); a_out = min(1, (ov['t1'] - tsec) / 0.18)
-                    al = min(a_in, a_out)
-                    dy = int((1 - ease_out(min(1, a_in))) * 30)
-                    x = ov.get('x', (W - im.shape[1]) // 2 + pad) - pad
-                    if ov.get('x') is None:
-                        x = (W - im.shape[1]) // 2
-                    blend(img, im, x, ov['y'] - pad + dy, al)
-            # per-segment labels (client style), fade/slide in
-            for li, (ltxt, ly, lsz) in enumerate(s.get('labels', [])):
-                key = ('lab', ltxt, lsz)
-                if key not in _capcache:
-                    _capcache[key] = label_img(ltxt, lsz)
-                im, pad = _capcache[key]
-                age = (k - li * 4) / FPS
-                if age < 0:
-                    continue
-                a_in = min(1, age / 0.2)
-                dy = int((1 - ease_out(a_in)) * 40)
-                blend(img, im, (W - im.shape[1]) // 2, ly - pad + dy, a_in)
-            # live clock (real time of day of the footage)
-            if 'clk' in s and 'clock' in spec:
-                ck = spec['clock']
-                secs = int(s['clk'] + k / FPS) if not s.get('clk_hold') else int(s['clk'])
-                txt = f"{secs // 3600:02d}:{(secs // 60) % 60:02d}:{secs % 60:02d} HS"
-                key = ('clk', txt)
-                if key not in _capcache:
-                    _capcache[key] = label_img(txt, ck.get('size', 50), bg=ck.get('bg', BLUE))
-                im, pad = _capcache[key]
-                blend(img, im, (W - im.shape[1]) // 2, ck['y'] - pad)
-            # captions
-            for c in caps:
-                if c['t0'] <= tsec < c['t1']:
-                    act = 0
-                    for j, w in enumerate(c['words']):
-                        if tsec >= w[1] - 0.03:
-                            act = j
-                    arr, pad = caption_img(c['words'], act)
-                    age = tsec - c['t0']
-                    sc = 0.9 + 0.1 * ease_out(min(1, age / 0.12))
-                    if sc < 0.999:
-                        hh, ww = arr.shape[:2]
-                        arr2 = cv2.resize(arr, (int(ww * sc), int(hh * sc)), interpolation=cv2.INTER_LINEAR)
-                        blend(img, arr2, (W - arr2.shape[1]) // 2, sub_y - arr2.shape[0] // 2)
-                    else:
-                        blend(img, arr, (W - arr.shape[1]) // 2, sub_y - arr.shape[0] // 2)
-                    break
-            enc.stdin.write(img.tobytes())
-            fo += 1
-    enc.stdin.close(); enc.wait()
+    if not (preview == 'audio' and os.path.exists(TV)):  # 'audio': remix the sound over the last render's picture
+        enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', '24000/1001', '-i', '-',
+                                '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '12', '-pix_fmt', 'yuv420p', TV], stdin=subprocess.PIPE)
+        sub_y = spec.get('sub_y', 1290)
+        # cover
+        cv = spec['cover']
+        cfr = still(cv['clip'], cv['t'])
+        if cv.get('z', 1) != 1:
+            cfr = zoom(cfr, cv['z'], cv.get('ax', 0.5), cv.get('ay', 0.4))
+        cfr = cfr.copy()
+        for (txt, y, size) in cv['labels']:
+            im, pad = label_img(txt, size)
+            blend(cfr, im, (W - im.shape[1]) // 2, y - pad)
+        first_seg_frame = None
+        for i in range(cover_n):
+            enc.stdin.write(cfr.tobytes())
+        overlays = spec.get('overlays', [])
+        ov_imgs = []
+        for ov in overlays:
+            im, pad = label_img(ov['text'], ov.get('size', 54))
+            ov_imgs.append((im, pad))
+        fo = cover_n
+        prev_tail = None
+        for si, s in enumerate(segs):
+            path = seg_file(s['vc'], s['vf0'], s['n'])
+            z = s.get('z', 1.0)
+            if spec.get('autox') and s.get('ax') is None and not s.get('mute'):
+                fx = face_x(path, s['n'])
+                if fx is not None:
+                    s['ax'] = min(0.8, max(0.2, fx))
+                    print('autox', s['c'], s['a'], round(fx, 2))
+            z0, z1 = (z if isinstance(z, tuple) else (z, z))
+            nxt = segs[si + 1] if si + 1 < len(segs) else None
+            tr_out = nxt.get('tr') if nxt else None
+            for k, fr in enumerate(read_frames(path, s['n'])):
+                if s['vc'] == '0009' and 139.5 * FPS <= s['vf0'] + k <= 151 * FPS:
+                    fr = redact(fr)
+                p = k / max(1, s['n'] - 1)
+                zz = z0 + (z1 - z0) * p
+                extra_blur = 0
+                # incoming transition
+                if s.get('tr') == 'whip' and k < 6:
+                    q = 1 - ease_out((k + 1) / 6)
+                    zz *= 1 + 0.22 * q; extra_blur = q
+                if tr_out == 'whip' and k >= s['n'] - 4:
+                    q = ease_in((k - (s['n'] - 4) + 1) / 4)
+                    zz *= 1 + 0.22 * q; extra_blur = max(extra_blur, q)
+                img = zoom(fr, zz, s.get('ax', 0.5), s.get('ay', 0.4))
+                if extra_blur:
+                    img = zoom_blur(img, extra_blur)
+                else:
+                    img = img.copy()
+                if s.get('tr') == 'flash' and k < 4:
+                    a = 0.55 * (1 - k / 4)
+                    img = (img.astype(np.float32) * (1 - a) + 255 * a).astype(np.uint8)
+                if 'grade' in s:
+                    img = s['grade'](img)
+                tsec = fo / FPS
+                # overlays (labels)
+                for ov, (im, pad) in zip(overlays, ov_imgs):
+                    if ov['t0'] <= tsec < ov['t1']:
+                        a_in = min(1, (tsec - ov['t0']) / 0.18); a_out = min(1, (ov['t1'] - tsec) / 0.18)
+                        al = min(a_in, a_out)
+                        dy = int((1 - ease_out(min(1, a_in))) * 30)
+                        x = ov.get('x', (W - im.shape[1]) // 2 + pad) - pad
+                        if ov.get('x') is None:
+                            x = (W - im.shape[1]) // 2
+                        blend(img, im, x, ov['y'] - pad + dy, al)
+                # per-segment labels (client style), fade/slide in
+                for li, (ltxt, ly, lsz) in enumerate(s.get('labels', [])):
+                    key = ('lab', ltxt, lsz)
+                    if key not in _capcache:
+                        _capcache[key] = label_img(ltxt, lsz)
+                    im, pad = _capcache[key]
+                    age = (k - li * 4) / FPS
+                    if age < 0:
+                        continue
+                    a_in = min(1, age / 0.2)
+                    dy = int((1 - ease_out(a_in)) * 40)
+                    blend(img, im, (W - im.shape[1]) // 2, ly - pad + dy, a_in)
+                # live clock (real time of day of the footage)
+                if 'clk' in s and 'clock' in spec:
+                    ck = spec['clock']
+                    secs = int(s['clk'] + k / FPS) if not s.get('clk_hold') else int(s['clk'])
+                    txt = f"{secs // 3600:02d}:{(secs // 60) % 60:02d}:{secs % 60:02d} HS"
+                    key = ('clk', txt)
+                    if key not in _capcache:
+                        _capcache[key] = label_img(txt, ck.get('size', 50), bg=ck.get('bg', BLUE))
+                    im, pad = _capcache[key]
+                    blend(img, im, (W - im.shape[1]) // 2, ck['y'] - pad)
+                # captions
+                for c in caps:
+                    if c['t0'] <= tsec < c['t1']:
+                        act = 0
+                        for j, w in enumerate(c['words']):
+                            if tsec >= w[1] - 0.03:
+                                act = j
+                        arr, pad = caption_img(c['words'], act, alt=c.get('alt', False))
+                        age = tsec - c['t0']
+                        sc = 0.9 + 0.1 * ease_out(min(1, age / 0.12))
+                        if sc < 0.999:
+                            hh, ww = arr.shape[:2]
+                            arr2 = cv2.resize(arr, (int(ww * sc), int(hh * sc)), interpolation=cv2.INTER_LINEAR)
+                            blend(img, arr2, (W - arr2.shape[1]) // 2, sub_y - arr2.shape[0] // 2)
+                        else:
+                            blend(img, arr, (W - arr.shape[1]) // 2, sub_y - arr.shape[0] // 2)
+                        break
+                enc.stdin.write(img.tobytes())
+                fo += 1
+        enc.stdin.close(); enc.wait()
     # ---------------- audio ----------------
     N = total * SPF
     voice = np.zeros((N, 2), np.float32)
@@ -437,11 +536,11 @@ def render(spec, out_path, preview=None):
     for s in segs:
         if s.get('mute'):
             continue
-        a = wav(s['c'])[s['af0'] * SPF:(s['af0'] + s['n']) * SPF].copy()
+        a = wav(s['c'], s.get('enh', False))[s['af0'] * SPF:(s['af0'] + s['n']) * SPF].copy()
         if len(a) < s['n'] * SPF:
             a = np.pad(a, ((0, s['n'] * SPF - len(a)), (0, 0)))
         g = target - rms_db(a) + s.get('gain', 0)
-        g = max(-6, min(12, g))
+        g = max(-6, min(s.get('gmax', 12), g))
         a *= 10 ** (g / 20)
         fl = 240
         ramp = np.linspace(0, 1, fl, dtype=np.float32)[:, None]
@@ -457,15 +556,37 @@ def render(spec, out_path, preview=None):
         m = m[st:st + N]
         if len(m) < N:
             m = np.pad(m, ((0, N - len(m)), (0, 0)))
+        if mu.get('norm') is not None:
+            m *= 10 ** ((mu['norm'] - rms_db(m)) / 20)
         env = np.sqrt(np.convolve((voice.mean(1)) ** 2, np.ones(4800) / 4800, mode='same'))
         talk = (env > 10 ** (-38 / 20)).astype(np.float32)
         talk = np.convolve(talk, np.ones(9600) / 9600, mode='same')  # smooth 200 ms
+        if mu.get('carve'):
+            # scoop the song's vocal band while someone talks, so the words stay clear
+            tmp_in, tmp_out = f'{ROOT}/tmp_{tag}_mc_in.wav', f'{ROOT}/tmp_{tag}_mc_out.wav'
+            sf.write(tmp_in, m, 48000, subtype='FLOAT')
+            subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', tmp_in, '-af',
+                            'equalizer=f=2200:t=o:w=1.6:g=-7,equalizer=f=500:t=o:w=1:g=-3', '-c:a', 'pcm_f32le', tmp_out], check=True)
+            mc, _ = sf.read(tmp_out, dtype='float32', always_2d=True)
+            mc = mc[:N] if len(mc) >= N else np.pad(mc, ((0, N - len(mc)), (0, 0)))
+            if mu['carve'] == 'always':
+                m = mc  # same EQ all the time: the music never changes when someone stops talking
+            else:
+                m = m * (1 - talk)[:, None] + mc * talk[:, None]
         gdb = mu['db'] + (1 - talk) * mu.get('lift', 6)
+        for (t0, t1, extra) in mu.get('boost', []):
+            # music swells (drop / hit) in chosen moments, only where nobody talks
+            i0, i1 = int(t0 * 48000), int(t1 * 48000)
+            gdb[i0:i1] += extra * (1 - talk[i0:i1])
         m *= (10 ** (gdb / 20))[:, None]
         fade = int(0.6 * 48000)
         m[-fade:] *= np.linspace(1, 0, fade)[:, None]
         fin = int(0.15 * 48000); m[:fin] *= np.linspace(0, 1, fin)[:, None]
         mix += m
+    for s in segs:
+        ts = spec.get('tr_sfx', {}).get(s.get('tr'))
+        if ts:
+            spec.setdefault('sfx', []).append(dict(path=ts[0], t=max(0, s['o0'] / FPS - ts[2]), db=ts[1]))
     for sx in spec.get('sfx', []):
         a = load_sfx(sx['path'], sx.get('db', -14))
         o = int(sx['t'] * 48000)

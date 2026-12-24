@@ -1,9 +1,11 @@
 import sys; sys.path.insert(0, '/root/ddm/scripts')
 from eng import *
+import json
+MB = json.load(open('/root/ddm/mus2/scm_bed.json'))
 def S(c, a, b, **k): return dict(c=c, a=a, b=b, **k)
 Z1 = dict(z=1.0, ay=0.32); Z2 = dict(z=1.14, ay=0.3)
 segs = [
-    S('0006', 103.98, 107.04, **Z2),                       # el exito de DDM depende del exito de cada persona
+    S('0006', 103.98, 108.05, **Z2),                       # el exito de DDM depende del exito de cada persona que tiene con nosotros (whole sentence, Nahuel 24/12)
     S('0006', 59.74, 60.48, tr='whip', **Z1),              # estamos terminando un
     S('0006', 61.36, 62.52, **Z1),                         # año de mucha satisfaccion
     S('0006', 62.78, 65.10, **Z2),                         # hemos entregado motos a lo largo de todo el pais
@@ -36,10 +38,11 @@ spec = dict(
     segs=segs,
     fix={('0006', 104.88): 'Motos', ('0006', 9.32): 'no', ('0006', 11.9): '0KM', ('0006', 12.1): ''},
     repl={'CINCO': '5'},
-    music=dict(path='/root/ddm/mus/unhinged.wav', offset=21.0, db=-25, lift=6),
+    music=dict(path='/root/ddm/mus2/scm_bed.wav', offset=MB['beats'][4] - 0.5, norm=-16, db=-17, lift=0, carve='always'),   # Guns N' Roses - Sweet Child O' Mine
+    beats=MB['beats'],
     sfx=[dict(path='/home/user/Axel-Castro-/sounds/video/whoosh_2.wav', t=0.38, db=-16)],
     autox=True,
 )
 if __name__ == '__main__':
     out = sys.argv[1] if len(sys.argv) > 1 else '/root/ddm/out/reel3.mp4'
-    render(spec, out, preview=('caps' if 'caps' in sys.argv else None))
+    render(spec, out, preview=next((p for p in ('caps', 'audio') if p in sys.argv), None))
