@@ -5,8 +5,9 @@ MB = json.load(open('/root/ddm/mus2/jar_bed.json'))
 J = dict(enh=True, gmax=20)
 def S(c, a, b, **k): return dict(c=c, a=a, b=b, **k)
 segs = [
-    S('0009', 8.24, 9.98, z=1.1, ay=0.32),          # si no tenes sueños no tenes vida
-    S('0009', 10.38, 11.46, z=1.0, ay=0.34),        # siempre hay que soñar a lo grande
+    # 0:01-0:03.5 the moto mirror sits on Diego's face in the raw (Nahuel 24/12): his voice over Diego presenting the moto (0001, wide, camera moving in; 0005 22-24 starts with Diego cut at the edge)
+    S('0009', 8.24, 9.98, v=('0001', 9.6), z=(1.0, 1.03), ax=0.5, ay=0.5),          # si no tenes sueños no tenes vida
+    S('0009', 10.38, 11.46, v=('0001', 11.34), z=(1.03, 1.05), ax=0.5, ay=0.5),     # siempre hay que soñar a lo grande
     S('0009', 14.98, 17.28, z=1.12, ay=0.32),       # cuando uno sueña los sueños se hacen realidad
     S('0009', 17.60, 21.54, z=1.0, ay=0.34),        # y yo creo que el ganador ... porque tambien soño
     S('0009', 32.00, 33.96, tr='whip', z=1.08, ay=0.33),   # Papa Noel le llega andando a la casa
