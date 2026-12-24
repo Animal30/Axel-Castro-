@@ -1,6 +1,7 @@
 # Historia "ESTA NAVIDAD / LLEVATE TU MOTO" + tarjeta "HOY 24 DE DICIEMBRE / te esperamos hasta las 14 hs" (1080x1920).
 # Estilo pedido por Nahuel (video de referencia: moto envuelta en papel madera, moños rojos y duendes, texto blanco italico).
-# Uso: python3 navidad_14hs.py SCENE.png LOGO.png OUT.jpg
+# Uso: python3 navidad_14hs.py SCENE.png LOGO.png OUT.jpg [--solo-logo]
+#   --solo-logo: version que pidio Nahuel el 24/12 a la tarde: arriba "EN ESTAS FIESTAS / LLEVATE TU MOTO" y abajo solo el logo, sin horario.
 #   SCENE.png = escena 1080x1920: Keller Crono 110 REAL (ultimo cuadro del clip DJI 0551 del Drive de Navidad, recortada)
 #   pegada encima de la escena de regalo generada en Higgsfield (seedream, edicion de la composicion con la moto real),
 #   alineada con ECC para que la moto real tape exactamente a la que dibujo la IA.
@@ -13,6 +14,7 @@ W, H = 1080, 1920
 RED1, RED2 = np.array([255, 74, 61], np.float32), np.array([184, 16, 26], np.float32)
 DARK = (36, 29, 29)
 SCENE, LOGO, OUT = sys.argv[1:4]
+SOLO_LOGO = '--solo-logo' in sys.argv
 
 def russo(s): return ImageFont.truetype(FD + 'RussoOne-Regular.ttf', s)
 def barlow(w, s): return ImageFont.truetype(FD + f'barlow-condensed-{w}.ttf', s)
@@ -63,10 +65,24 @@ img = Image.open(SCENE).convert('RGBA')
 
 # ---- titulo arriba (zona vacia del estudio) ----
 SH = 0.18   # cursiva como el video de referencia
-y = place(img, text_mask('ESTA NAVIDAD', russo(62), tr=6, shear=SH), W / 2, 250, (255, 255, 255), shadow=0.6, blur=10, off=(0, 4))
+y = place(img, text_mask('EN ESTAS FIESTAS' if SOLO_LOGO else 'ESTA NAVIDAD', russo(62), tr=6, shear=SH), W / 2, 250, (255, 255, 255), shadow=0.6, blur=10, off=(0, 4))
 y = place(img, text_mask('LLEVATE', russo(150), tr=2, shear=SH), W / 2, y + 30, 'red', outline=3, shadow=0.35, blur=16)
 y = place(img, text_mask('TU MOTO', russo(150), tr=2, shear=SH), W / 2, y + 22, 'red', outline=3, shadow=0.35, blur=16)
 print('fin del titulo', y)
+
+if SOLO_LOGO:
+    # ---- solo el logo abajo, centrado, con sombra suave ----
+    logo = Image.open(LOGO).convert('RGBA'); logo = logo.crop(logo.getbbox())
+    lw = 400; logo = logo.resize((lw, round(logo.height * lw / logo.width)), Image.LANCZOS)
+    lx, ly = (W - lw) // 2, 1795 - logo.height
+    a = logo.split()[-1]; pad = 40
+    big = Image.new('L', (logo.width + 2 * pad, logo.height + 2 * pad), 0); big.paste(a, (pad, pad))
+    sh = big.filter(ImageFilter.GaussianBlur(14)).point(lambda p: int(p * 0.35))
+    img.alpha_composite(Image.merge('RGBA', [Image.new('L', big.size, 20)] * 3 + [sh]), (lx - pad, ly - pad + 6))
+    img.alpha_composite(logo, (lx, ly))
+    print('logo', lx, ly, lw, logo.height)
+    img.convert('RGB').save(OUT, quality=95, subsampling=0)
+    print('ok', OUT); sys.exit(0)
 
 # ---- tarjeta de horario con logo ----
 cx0, cy0, cx1, cy1 = 60, 1650, 1020, 1780
