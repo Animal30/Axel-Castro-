@@ -34,12 +34,15 @@ segs = [
     # 'gracias por elegirnos': Nahuel 24/12 wants a different closing line in each reel
     S('0006', 82.86, 83.97, tr='whip', z=1.0, ay=0.32),        # muy agradecido con toda
     S('0006', 84.34, 88.56, z=1.12, ay=0.3),                   # (la,) la gente de la provincia de Neuquen que realmente tienen un cariño y un aprecio por nosotros
+    # the Neuquen line sounds unfinished as a last line (Nahuel 24/12): close on dreaming bigger, the reel's theme
+    S('0007', 69.56, 73.58, z=(1.0, 1.045), ax=0.45, ay=0.35),          # quien dice que en el futuro tal vez logremos sortear una moto similar
+    S('0007', 73.58, 74.95, z=(1.045, 1.06), ax=0.45, ay=0.35, brk=True, nosnap=True),   # o tal vez mas grande que esta (same take; split only so 'tal vez' stays together on screen)
     dict(c='0008', a=44.0, b=46.2, mute=True, z=(1.0, 1.05), ay=0.55, tr='whip', labels=[('DIEGO DÍAZ MOTOS', 300, 66)]),
 ]
 spec = dict(
     cover=dict(clip='0009', t=11.0, z=1.0, ay=0.34, labels=[('SIEMPRE HAY QUE', 1170, 66), ('SOÑAR A LO GRANDE', 1285, 66)]),
     segs=segs,
-    fix={('0009', 8.76): 'sueños,', ('0006', 83.98): ''},
+    fix={('0009', 8.76): 'sueños,', ('0006', 83.98): '', ('0007', 71.54): ''},
     music=dict(path='/root/ddm/mus2/jar_bed.wav', offset=11.2747 - 9.56, norm=-16, db=-17, lift=0, carve='always'),   # Roze - Tu jardin con enanitos (preview from 0:48); the beat kicks in on the first whip
     beats=MB['beats'],
     alt_spk={('0009', 'speaker_2')},

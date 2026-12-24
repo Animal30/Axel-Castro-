@@ -34,7 +34,10 @@ segs = [
     S(626.80, 627.86, z=1.08, ay=0.35),                                   # feliz feliz
     S(641.42, 642.20, z=1.04, ay=0.33, **J),                              # listo muchas gracias
     S(649.92, 650.66, z=1.08, ay=0.35),                                   # un abrazo Jorge
-    S(655.14, 657.00, z=1.06, ay=0.4),                                    # bueno tenemos el ganador ya
+    # 'tenemos el ganador ya' left the ending hanging (Nahuel 24/12): close on two complete sentences
+    S(661.04, 662.62, z=1.06, ay=0.4),                                    # ahora ya tenemos el ganador de la moto
+    S(675.64, 677.40, tr='whip', z=1.06, ay=0.36),                        # y proximamente vamos a estar largando
+    S(678.16, 679.00, z=1.14, ay=0.34),                                   # (eh,) un nuevo sorteo
     dict(c='0006', a=0.4, b=2.6, mute=True, z=(1.0, 1.05), ax=0.5, ay=0.5, tr='whip',
          labels=[('DIEGO DÍAZ MOTOS', 300, 66), ('SEGUINOS PARA EL PRÓXIMO SORTEO', 428, 46)]),
 ]
