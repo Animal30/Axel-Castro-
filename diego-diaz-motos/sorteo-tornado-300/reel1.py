@@ -19,8 +19,9 @@ segs = [
     S(625.76, 626.50, z=1.08, ax=0.6, ay=0.35),
     S(628.40, 629.66, z=1.18, ax=0.6, ay=0.33),
     S(630.38, 631.72, z=1.08, ax=0.6, ay=0.35),
-    S(642.70, 647.05, z=(1.08, 1.15), ax=0.6, ay=0.35),
-    dict(c='0005', a=19.0, b=21.2, mute=True, z=(1.0, 1.05), ay=0.55, tr='whip', labels=[('DIEGO DÍAZ MOTOS', 300, 66), ('SEGUINOS PARA EL PRÓXIMO SORTEO', 428, 46)]),
+    S(642.70, 644.92, v=('0005', 33.1), z=(1.0, 1.05), ax=0.5, ay=0.55),             # gracias por elegirnos -> Diego walks to the moto (raw framing cuts his face here)
+    S(644.92, 647.05, z=(1.08, 1.13), ax=0.66, ay=0.35),
+    dict(c='0008', a=44.0, b=46.2, mute=True, z=(1.0, 1.05), ay=0.55, tr='whip', labels=[('DIEGO DÍAZ MOTOS', 300, 66), ('SEGUINOS PARA EL PRÓXIMO SORTEO', 428, 46)]),
 ]
 spec = dict(
     cover=dict(clip='0009', t=488.8, labels=[('LO LLAMAMOS EN VIVO', 1140, 66), ('Y SE GANÓ UNA MOTO 0KM', 1255, 66)]),

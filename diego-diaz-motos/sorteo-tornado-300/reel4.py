@@ -16,7 +16,8 @@ segs = [
     S('0008', 54.56, 55.36, z=1.12, ay=0.31),                # y le dije Ariel
     S('0008', 55.82, 56.70, ay=0.33),                        # como te sentis hoy
     S('0008', 56.80, 58.48, z=1.12, ay=0.31),                # feliz Diego me dice feliz
-    S('0008', 59.18, 61.84, ay=0.33),                        # creo que la persona que recibe la moto tambien me va a decir lo mismo
+    S('0008', 59.18, 59.70, ay=0.33),
+    S('0008', 59.70, 61.84, v=('0005', 18.0), z=(1.0, 1.06), ax=0.5, ay=0.5),   # la persona que recibe la moto -> the Tornado (raw pans off Diego with a phone in frame)                        # creo que la persona que recibe la moto tambien me va a decir lo mismo
     S('0008', 62.20, 62.74, z=1.15, ay=0.31),                # feliz
     S('0009', 479.84, 481.58, tr='whip', ay=0.35),           # hoy sorteamos la Tornado 300
     S('0009', 482.22, 483.48, v=('0009', 145.6), z=(1.04, 1.1), ay=0.45),              # y tu numero salio ganador
@@ -26,7 +27,7 @@ segs = [
     S('0009', 628.40, 629.66, z=1.18, ay=0.33),      # disfrutala porque creo que
     S('0009', 630.38, 631.74, z=1.08, ay=0.35),      # lo terminaste trayendo vos
     S('0009', 680.22, 682.88, tr='whip', z=1.12, ay=0.33),   # felices fiestas para todos y un prospero año nuevo
-    dict(c='0005', a=19.0, b=21.0, mute=True, z=(1.0, 1.05), ay=0.55, tr='whip', labels=[('DIEGO DÍAZ MOTOS', 300, 66)]),
+    dict(c='0008', a=44.0, b=46.2, mute=True, z=(1.0, 1.05), ay=0.55, tr='whip', labels=[('DIEGO DÍAZ MOTOS', 300, 66)]),
 ]
 spec = dict(
     cover=dict(clip='0009', t=11.0, z=1.0, ay=0.34, labels=[('SIEMPRE HAY QUE', 1170, 66), ('SOÑAR A LO GRANDE', 1285, 66)]),

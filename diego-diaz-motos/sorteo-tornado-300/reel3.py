@@ -23,9 +23,10 @@ segs = [
     S('0008', 16.34, 19.00, z=1.12, ay=0.3),               # y que lo hacemos de una manera responsable y con excelencia
     S('0006', 7.44, 8.68, tr='whip', **Z1),                # hay mucha gente que de pronto
     S('0006', 9.32, 12.64, **Z2),                          # no tiene las condiciones economicas de poder comprarse una moto 0km
-    S('0006', 13.10, 15.36, **Z1),                         # y de pronto aparecer nosotros con esta propuesta
-    S('0006', 19.02, 19.98, **Z2),                         # es algo que realmente
-    S('0006', 20.58, 21.76, **Z2),                         # llena de mucha satisfaccion
+    S('0006', 13.10, 14.38, **Z1),
+    S('0006', 14.38, 15.36, v=('0009', 529.40), z=1.08, ax=0.5, ay=0.35),   # con esta propuesta -> Diego on the call with the winner (moto mirror covers his face in the raw)                         # y de pronto aparecer nosotros con esta propuesta
+    S('0006', 19.02, 19.98, v=('0009', 530.38), z=1.08, ax=0.5, ay=0.35),                         # es algo que realmente
+    S('0006', 20.58, 21.76, v=('0009', 531.34), z=1.08, ax=0.5, ay=0.35),                         # llena de mucha satisfaccion
     S('0009', 673.62, 675.32, tr='whip', z=1.08, ax=0.55, ay=0.35),   # gracias a todos los que participaron
     S('0009', 680.22, 682.88, z=1.16, ax=0.55, ay=0.33),   # felices fiestas para todos y un prospero año nuevo
     dict(c='0005', a=19.0, b=21.0, mute=True, z=(1.0, 1.05), ay=0.55, tr='whip', labels=[('DIEGO DÍAZ MOTOS', 300, 66), ('MOTOS 0KM · ENVÍOS A TODO EL PAÍS', 428, 44)]),
