@@ -27,8 +27,23 @@ CAPEX = table(["Rubro", "Costo en AED", "Qué tan firme es"], [
     ["Licencia comercial, primer año", "15.000-44.000", "Consultoras; Sharjah arranca cerca de 17.000"],
     ["Visa de inversor", "3.000-9.000", "Consultoras"],
     ["Taquillas, estructura del cartel, bloque sanitario", "Sin cifra", "No se encontró precio confiable"],
-    ["<b>Total con cargadores propios</b>", "<b>2.400.000-5.200.000</b>", "<b>USD 650.000-1.400.000</b>"],
-    ["<b>Total sin cargadores</b>", "<b>750.000-1.450.000</b>", "<b>USD 205.000-395.000</b>"],
+    ["<b>Puesta en marcha, sin terreno</b>", "<b>2.400.000-5.200.000</b>", "<b>USD 650.000-1.400.000</b>"],
+    ["Terreno de 50.000 pies² en Dubái, primer año", "900.000-2.000.000", "Anuncios de inmobiliarias"],
+    ["Terreno de 50.000 pies² en Sharjah, primer año", "250.000-1.000.000", "Anuncios de inmobiliarias"],
+    ["<b>Total en Dubái</b>", "<b>3.300.000-7.200.000</b>", "<b>USD 900.000-2.000.000</b>"],
+    ["<b>Total en Sharjah</b>", "<b>2.650.000-6.200.000</b>", "<b>USD 700.000-1.700.000</b>"],
+], "capex")
+OPT2 = table(["Rubro", "Costo en AED", "Qué tan firme es"], [
+    ["Cafetería chica en lugar de diner", "100.000-200.000", "Blogs de contratistas de Dubái"],
+    ["Módulos prefabricados para duchas y oficina", "60.000-155.000", "Proveedor; sin plomería"],
+    ["Pavimento solo en la zona de clientes", "50.000-150.000", "Estimación propia sobre precios de proveedores"],
+    ["5 máquinas expendedoras", "50.000-90.000", "Guías y anuncios"],
+    ["Licencia comercial y visa de inversor", "20.000-55.000", "Consultoras"],
+    ["<b>Puesta en marcha, sin terreno</b>", "<b>280.000-650.000</b>", "<b>USD 75.000-175.000</b>"],
+    ["Terreno de 20.000 pies² en Dubái, primer año", "360.000-800.000", "AED 18-40 por pie², anuncios"],
+    ["Terreno de 20.000 pies² en Sharjah, primer año", "220.000-400.000", "AED 11-20 por pie², anuncios"],
+    ["<b>Total en Dubái</b>", "<b>640.000-1.450.000</b>", "<b>USD 175.000-395.000</b>"],
+    ["<b>Total en Sharjah</b>", "<b>500.000-1.050.000</b>", "<b>USD 135.000-285.000</b>"],
 ], "capex")
 LINES = table(["Línea de ingreso", "Situación en Emiratos", "Estado"], [
     ["Carga rápida de autos eléctricos", "Requiere licencia de operador. Precio fijado por ley: AED 1,20 por kWh. Margen cercano a AED 0,75 por kWh (cálculo propio).", "Regulada"],
@@ -76,11 +91,14 @@ p{{margin-bottom:3mm}} .mut{{color:#5B6676;font-size:9.2pt}}
 .big{{display:grid;grid-template-columns:1fr 1fr;gap:6mm;margin:5mm 0 6mm}}
 .big div{{border-top:2px solid #B8935A;padding-top:3.5mm}}
 .big b{{display:block;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:21pt;line-height:1.1}}
-.big span{{font-size:9.2pt;color:#5B6676}}
+.big span{{font-size:9.2pt;color:#5B6676;display:block;margin-bottom:2.5mm}}
+.big .opt{{font-size:7.6pt;letter-spacing:.16em;text-transform:uppercase;color:#7F6030;font-weight:600;margin-bottom:3mm}}
 table{{width:100%;border-collapse:collapse;font-size:9.1pt;margin:2mm 0 3mm}}
 th{{text-align:left;font-size:7.4pt;letter-spacing:.14em;text-transform:uppercase;color:#5B6676;font-weight:600;padding:2.2mm 2.5mm 2.2mm 0;border-bottom:1px solid #101B2D}}
 td{{padding:2.4mm 2.5mm 2.4mm 0;border-bottom:1px solid rgba(16,27,45,.13);vertical-align:top}}
 tr{{page-break-inside:avoid}}
+.capex td{{padding-top:1.55mm;padding-bottom:1.55mm}}
+.o1 .box{{padding:4.5mm 6mm;margin:3mm 0 0}} .o1 .box p{{margin-bottom:2mm}} .o1{{padding-top:16mm}}
 .capex td:nth-child(2),.capex th:nth-child(2){{white-space:nowrap}}
 .lines td:first-child{{font-weight:600;width:30%}} .lines td:last-child{{white-space:nowrap;color:#7F6030;font-weight:600}}
 ul,ol{{padding-left:5mm;margin-bottom:3mm}} li{{margin-bottom:1.8mm}}
@@ -98,25 +116,27 @@ ul,ol{{padding-left:5mm;margin-bottom:3mm}} li{{margin-bottom:1.8mm}}
 
 <section>
 <div class="lab">01 — Resumen</div>
-<h2>La idea funciona mejor en Sharjah, sin comprar los cargadores.</h2>
+<h2>Dos formas de hacerlo: completa o chica.</h2>
 <p>La idea viene de un reel: alquilar un terreno junto a la autovía y cobrar por siete cosas a la vez. Carga rápida de autos eléctricos, diner, parking nocturno de camiones, duchas, máquinas expendedoras, taquillas de paquetes y un cartel publicitario. El argumento es que el negocio no es la luz, es la espera.</p>
 <div class="big">
-<div><b>AED 2,4-5,2 millones</b><span>Puesta en marcha completa con 6 cargadores propios (USD 650.000-1.400.000), más el alquiler del terreno.</span></div>
-<div><b>USD 270.000-490.000</b><span>Versión recomendada en Sharjah: sin cargadores propios, incluido el primer año de alquiler.</span></div>
+<div><span class="opt">Opción 1 · Completa, con cargadores propios</span><b>USD 900 mil-2 millones</b><span>en Dubái</span><b>USD 700 mil-1,7 millones</b><span>en Sharjah</span></div>
+<div><span class="opt">Opción 2 · Chica, sin cargadores propios</span><b>USD 175-395 mil</b><span>en Dubái</span><b>USD 135-285 mil</b><span>en Sharjah</span></div>
 </div>
+<p class="mut">Los totales incluyen la puesta en marcha y el primer año de alquiler del terreno.</p>
 <p>En Emiratos el modelo no se puede copiar tal cual. Cuatro de las siete líneas están reguladas, concesionadas o compiten con el Estado: la carga eléctrica, el parking de camiones, el cartel y el propio terreno con frente a la autovía.</p>
-<p class="note">Supuestos del cálculo: terreno de 50.000 pies² (unos 4.650 m²), 6 cargadores de 120 kW y un diner de 1.000 pies². Tipo de cambio: AED 3,67 por dólar.</p>
+<p class="note">Supuestos. Opción 1: terreno de 50.000 pies² (unos 4.650 m²), 6 cargadores de 120 kW y un diner de 1.000 pies². Opción 2: terreno de 20.000 pies² (unos 1.860 m²), cafetería chica y cargadores a cargo de un operador externo. Tipo de cambio: AED 3,67 por dólar.</p>
 
 <h3>Alquiler del terreno, por año</h3>
 {LAND}
-<p class="mut">Son precios de anuncios de inmobiliarias, no operaciones cerradas. Son lotes dentro de zonas industriales, no con frente directo a la autovía.</p>
+<p class="mut">Son precios de anuncios de inmobiliarias, no operaciones cerradas. Son lotes dentro de zonas industriales, no con frente directo a la autovía. La opción 2 usa un terreno de 20.000 pies², que cuesta el 40% de estos valores.</p>
 </section>
 
-<section class="pb">
-<div class="lab">02 — Inversión inicial</div>
-<h2>Más de la mitad de la inversión son los cargadores.</h2>
+<section class="pb o1">
+<div class="lab">02 — Opción 1</div>
+<h2>Completa, con cargadores propios.</h2>
+<p>Es la versión del reel: las siete líneas de ingreso, con seis cargadores rápidos comprados e instalados por nosotros. Más de la mitad de la inversión son los cargadores.</p>
 {CAPEX}
-<p class="mut">Los totales no incluyen el terreno ni los tres rubros sin cifra. La tercera columna indica de dónde sale cada número; ninguno es un presupuesto de obra.</p>
+<p class="mut">Los totales no incluyen los tres rubros sin cifra. La tercera columna indica de dónde sale cada número; ninguno es un presupuesto de obra.</p>
 <div class="box"><h3>Por qué la carga eléctrica no paga la inversión</h3>
 <p>El precio de venta está fijado por ley en AED 1,20 por kWh. Descontando la electricidad quedan unos AED 0,75 por kWh.</p>
 <p><b>Ejemplo ilustrativo:</b> un cargador que venda 200 kWh por día deja unos AED 55.000 al año. El equipo solo cuesta entre AED 210.000 y 385.000, sin instalación.</p>
@@ -124,7 +144,21 @@ ul,ol{{padding-left:5mm;margin-bottom:3mm}} li{{margin-bottom:1.8mm}}
 </section>
 
 <section class="pb">
-<div class="lab">03 — Regulación</div>
+<div class="lab">03 — Opción 2</div>
+<h2>Chica, sin cargadores propios.</h2>
+<p>Una versión para probar el modelo con menos capital. Los cargadores los instala y opera un tercero: hay operadores que lo hacen sin costo si se aporta el terreno y la potencia eléctrica. Nosotros hacemos cafetería, duchas y máquinas expendedoras, en un terreno más chico.</p>
+{OPT2}
+<p class="mut">Los valores de esta opción son una estimación propia armada con las mismas fuentes que la opción 1. Ninguno es un presupuesto de obra.</p>
+<div class="box"><h3>Qué se resigna frente a la opción 1</h3>
+<ul style="margin:0">
+<li><b>El ingreso de la carga eléctrica.</b> Queda para el operador externo; a nosotros nos trae clientes que esperan.</li>
+<li><b>El parking de camiones.</b> En un terreno de 20.000 pies² entran pocos, así que deja de ser un ingreso fuerte.</li>
+<li><b>El cartel publicitario.</b> No está incluido; depende de un permiso que no está garantizado.</li>
+</ul></div>
+</section>
+
+<section class="pb">
+<div class="lab">04 — Regulación</div>
 <h2>Qué se puede hacer y qué depende de un permiso.</h2>
 {LINES}
 <h3>Diferencias entre Dubái y Sharjah</h3>
@@ -136,18 +170,14 @@ ul,ol{{padding-left:5mm;margin-bottom:3mm}} li{{margin-bottom:1.8mm}}
 </section>
 
 <section class="pb">
-<div class="lab">04 — Recomendación</div>
+<div class="lab">05 — Recomendación</div>
 <h2>Cómo lo haríamos.</h2>
 <ol>
-<li><b>Ubicarlo en Sharjah, zona de Al Sajaa.</b> El terreno cuesta entre un tercio y la mitad que en Dubái.</li>
-<li><b>No comprar los cargadores.</b> Hay operadores que los instalan sin costo si se aporta el terreno y la potencia eléctrica. Ahorra entre AED 1,7 y 3,7 millones.</li>
-<li><b>Hacer del servicio a camiones el negocio principal.</b> Comida, duchas, parking y expendedoras son las líneas sin trabas regulatorias.</li>
+<li><b>Empezar por la opción 2 en Sharjah, zona de Al Sajaa.</b> Es la entrada más barata (USD 135.000-285.000) y usa solo las líneas sin trabas regulatorias.</li>
+<li><b>No comprar los cargadores al inicio.</b> Con un operador externo se evita invertir entre AED 1,7 y 3,7 millones en un mercado de autos eléctricos todavía chico.</li>
+<li><b>Pasar a la opción 1 solo con datos propios.</b> Si el lugar funciona y la carga tiene demanda, se amplía el terreno y se evalúan cargadores propios.</li>
 <li><b>Tratar el cartel como un extra.</b> No contar con ese ingreso hasta tener el permiso.</li>
 </ol>
-<div class="big">
-<div><b>AED 750.000-1.450.000</b><span>Puesta en marcha de la versión recomendada, sin terreno.</span></div>
-<div><b>AED 250.000-350.000</b><span>Primer año de alquiler en Al Sajaa con contrato largo.</span></div>
-</div>
 <h3>Lo que falta averiguar antes de invertir</h3>
 <ul>
 <li>Si se puede alquilar un terreno con acceso directo desde la autovía, y con qué autoridad.</li>
@@ -161,7 +191,7 @@ ul,ol{{padding-left:5mm;margin-bottom:3mm}} li{{margin-bottom:1.8mm}}
 </section>
 
 <section class="pb">
-<div class="lab">05 — Fuentes</div>
+<div class="lab">06 — Fuentes</div>
 <h2>De dónde salen las cifras.</h2>
 <ol class="src">{SRC}</ol>
 </section>
