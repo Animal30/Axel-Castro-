@@ -1,7 +1,7 @@
 """Toyota Corolla presentando v2 (2026-12-28, pedido de Nahuel):
 - sin el precio ("Por 23 millones y medio,"): la ultima unidad arranca en "Este auto puede ser tuyo".
-- sin "estan bastante bien para tener el kilometraje que tiene. Tiene": queda "Como veran, los asientos de cuero, controles al volante,
-  aire acondicionado y transmision automatica" (pausa de lista con aire de la misma toma, k21 8.34-8.58).
+- sin "para tener el kilometraje que tiene": queda "Como veran, los asientos de cuero estan bastante bien. Tiene controles al volante,
+  aire acondicionado y transmision automatica" (v2b: Nahuel pidio que siga hasta "estan bastante bien"; corte en el cierre de la /p/ de "para").
 - "aire acondicionado" sobre el panel delantero (k12 desde 4.0 s: pantalla + climatizador) y "transmision" sobre la palanca (k12 desde 0.3 s).
 - subtitulos con el voseo bien escrito: comprás, sabés, enviame.
 Musica: el 505 original no esta guardado. Hasta el empalme S (pausa entre "cuidado." y "Como") va el audio del video entregado; desde ahi,
@@ -21,12 +21,16 @@ from common import FPS, OUTRO, RAW
 U = C.U
 OLD = list(C.UNITS)
 NEW = [OLD[0], OLD[1],
-  U([('k21', 0.30, 4.34), ('k21', 4.38, 5.74), ('k21', 8.34, 8.58), ('k21', 8.83, 12.49)],
-    [('k21F', 0.30, 4.04, 1.0, 0.03), ('k11F', 0.0, 47 / 30, 1.0, 0.02), ('k07F', 3.0, 40 / 30, 1.0, 0.02),
-     ('k12F', 4.0, 29 / 30, 1.0, 0.02), ('k12F', 0.3, 42 / 30, 1.0, 0.02)]),   # 180.000 km, cuero, volante, panel (aire), palanca (transmision)
+  U([('k21', 0.30, 4.34), ('k21', 4.38, 6.76), ('k21', 8.42, 12.50)],
+    [('k21F', 0.30, 4.04, 1.0, 0.03), ('k11F', 0.0, 42 / 30, 1.0, 0.02), ('k08F', 1.0, 35 / 30, 1.0, 0.02),
+     ('k08F', 6.3, 45 / 30, 1.0, 0.02), ('k12F', 4.0, 33 / 30, 1.0, 0.02), ('k12F', 0.3, 39 / 30, 1.0, 0.02)]),
+  # los cortes a k08 (puerta) y a la palanca caen en el cuadro en que cambia el subtitulo (563 y 676 del video final)
+  # 180.000 km (Nahuel) | "como veran, los asientos de cuero" k11 (antes de 1.55 entra una moto por el parabrisas)
+  # | "estan bastante bien" k08 puerta y asiento del acompanante (gente en 0.2-0.8 y 4.6-5.6) | "tiene controles al volante"
+  # k08 6.3-7.8 (k07 tiene dedos en el hueco del volante y rodillas de quien filmo) | panel (aire) | palanca (transmision)
   U([('k23', 1.4733, 4.64)], [('k23F', 1.4733, 95 / 30, 1.0, 0.03)]),          # "Este auto puede ser tuyo. Enviame un mensaje y vení a verlo."
 ]
-C.FIX.update({'compras': 'comprás', 'sabes': 'sabés', 'Envíame': 'Enviame', 'cuero': 'cuero,'})
+C.FIX.update({'compras': 'comprás', 'sabes': 'sabés', 'Envíame': 'Enviame', 'cuero': 'cuero,', 'bien': 'bien.'})   # cuero, y bien.: solo para cortar los subtitulos (no se ven)
 S = 17.39            # empalme viejo -> nuevo (s del video final): pausa entre "cuidado." y "Como"
 XF = 0.04            # cruce del empalme
 def run(cmd): subprocess.run(cmd, check=True)
