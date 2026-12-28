@@ -21,17 +21,23 @@ def tint(img, poly, k=0.36):
     return (a * (1 - m) + cv2.GaussianBlur(a, (0, 0), 20) * k * m).clip(0, 255).astype(np.uint8)
 
 
-def main():
-    ap = argparse.ArgumentParser(); ap.add_argument('clip'); ap.add_argument('out')
-    ap.add_argument('--t', type=float, default=3.4); ap.add_argument('--sub', default='')   # 2026-12-28 Nahuel: no "Estás a tiempo"
-    a = ap.parse_args()
-    raw = subprocess.check_output(['ffmpeg', '-loglevel', 'error', '-ss', str(a.t), '-i', a.clip, '-frames:v', '1',
+def background(clip, t=3.4):
+    """The clean frame (no text): graded, windshield tinted, the plate inside the shop painted out."""
+    raw = subprocess.check_output(['ffmpeg', '-loglevel', 'error', '-ss', str(t), '-i', clip, '-frames:v', '1',
                                    '-vf', f'scale={W}:{H}:flags=lanczos,eq=contrast=1.05:saturation=1.06,unsharp=5:5:0.6',
                                    '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'])
     img = tint(np.frombuffer(raw, np.uint8).reshape(H, W, 3), WINDSHIELD, k=0.45)
     x0, y0, x1, y1 = PLATE_BEHIND
     hole = np.zeros(img.shape[:2], np.uint8); hole[y0:y1, x0:x1] = 255
     img = cv2.inpaint(img, hole, 6, cv2.INPAINT_TELEA)
+    return img
+
+
+def main():
+    ap = argparse.ArgumentParser(); ap.add_argument('clip'); ap.add_argument('out')
+    ap.add_argument('--t', type=float, default=3.4); ap.add_argument('--sub', default='')   # 2026-12-28 Nahuel: no "Estás a tiempo"
+    a = ap.parse_args()
+    img = background(a.clip, a.t)
     base = Image.fromarray(img).convert('RGBA')
     y = white(base, 'SE TERMINA EL AÑO', 330, size=92)     # Nahuel: no opening ¿, block moved down towards the car
     y = gold(base, 'Y TODAVÍA NO', y + 4, size=160, maxw=900)
