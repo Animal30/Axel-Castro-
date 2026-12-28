@@ -3,7 +3,7 @@ Background: a real frame of the white Audi Q3 driving out of the shop, front on,
 3.4 s, Drive 1AFwLqsNrGV4WVmQGGJry9oKI9spYdjRH). The windshield is tinted so the driver is hidden. Text on the dark facade
 above the car, nothing over it; no dark bands or vignette.
 
-  python3 fin_ano.py <153350.mp4> <out.png> [--t 3.4] [--sub "Estás a tiempo"]"""
+  python3 fin_ano.py <153350.mp4> <out.png> [--t 3.4] [--sub "..."]"""
 import argparse, os, subprocess, sys
 import numpy as np, cv2
 from PIL import Image
@@ -23,7 +23,7 @@ def tint(img, poly, k=0.36):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('clip'); ap.add_argument('out')
-    ap.add_argument('--t', type=float, default=3.4); ap.add_argument('--sub', default='Estás a tiempo')
+    ap.add_argument('--t', type=float, default=3.4); ap.add_argument('--sub', default='')   # 2026-12-28 Nahuel: no "Estás a tiempo"
     a = ap.parse_args()
     raw = subprocess.check_output(['ffmpeg', '-loglevel', 'error', '-ss', str(a.t), '-i', a.clip, '-frames:v', '1',
                                    '-vf', f'scale={W}:{H}:flags=lanczos,eq=contrast=1.05:saturation=1.06,unsharp=5:5:0.6',
@@ -33,7 +33,7 @@ def main():
     hole = np.zeros(img.shape[:2], np.uint8); hole[y0:y1, x0:x1] = 255
     img = cv2.inpaint(img, hole, 6, cv2.INPAINT_TELEA)
     base = Image.fromarray(img).convert('RGBA')
-    y = white(base, '¿SE TERMINA EL AÑO', 286, size=92)
+    y = white(base, 'SE TERMINA EL AÑO', 330, size=92)     # Nahuel: no opening ¿, block moved down towards the car
     y = gold(base, 'Y TODAVÍA NO', y + 4, size=160, maxw=900)
     y = gold(base, 'TENÉS TU AUTO?', y - 8, size=160, maxw=900)
     if a.sub:
