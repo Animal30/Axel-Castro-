@@ -1,0 +1,124 @@
+"""Toyota Corolla presentando v2 (2026-12-28, pedido de Nahuel):
+- sin el precio ("Por 23 millones y medio,"): la ultima unidad arranca en "Este auto puede ser tuyo".
+- sin "estan bastante bien para tener el kilometraje que tiene. Tiene": queda "Como veran, los asientos de cuero, controles al volante,
+  aire acondicionado y transmision automatica" (pausa de lista con aire de la misma toma, k21 8.34-8.58).
+- "aire acondicionado" sobre el panel delantero (k12 desde 4.0 s: pantalla + climatizador) y "transmision" sobre la palanca (k12 desde 0.3 s).
+- subtitulos con el voseo bien escrito: comprás, sabés, enviame.
+Musica: el 505 original no esta guardado. Hasta el empalme S (pausa entre "cuidado." y "Como") va el audio del video entregado; desde ahi,
+mezcla nueva con la misma cadena de cor_talk.final(): voz de los clips + preview de Deezer del 505 (pista 14633829, misma grabacion,
+cubre el video desde el segundo ~12.24). Ganancia y desfasaje fino se miden contra el audio entregado (paso fit).
+Clips: carpeta de Drive 1fu5VapNH3LjkC7RsZBkrYJEp8sWAwQPD ordenada por nombre = k01..k23 (k01-k16 tomas, k17-k23 Nahuel hablando).
+La voz original iba con DN=1: kXX_dn.wav = noisereduce.reduce_noise(stationary=False, prop_decrease=0.8) del audio 48 kHz de cada toma
+(k17, k18, k21, k23). Con eso la voz reconstruida coincide con la entregada (desfasaje 0) y el preview queda en 12.24106 s con -15.16 dB
+(residuo -52 dB): el empalme no se nota.
+uso: DN=1 RAW=<clips> TX=<json scribe> WORK=<dir> python3 cor_v2.py cut | render | words
+     ... fit OLD.mp4 PREVIEW.mp3 PORTADA.png      (deja cover.mp4 y old_final.wav en WORK)
+     ... final OLD.mp4 PREVIEW.mp3 SALIDA.mp4 12.24106 -15.16
+"""
+import os, sys, json, subprocess, numpy as np, soundfile as sf
+import cor_talk as C
+from common import FPS, OUTRO, RAW
+U = C.U
+OLD = list(C.UNITS)
+NEW = [OLD[0], OLD[1],
+  U([('k21', 0.30, 4.34), ('k21', 4.38, 5.74), ('k21', 8.34, 8.58), ('k21', 8.83, 12.49)],
+    [('k21F', 0.30, 4.04, 1.0, 0.03), ('k11F', 0.0, 47 / 30, 1.0, 0.02), ('k07F', 3.0, 40 / 30, 1.0, 0.02),
+     ('k12F', 4.0, 29 / 30, 1.0, 0.02), ('k12F', 0.3, 42 / 30, 1.0, 0.02)]),   # 180.000 km, cuero, volante, panel (aire), palanca (transmision)
+  U([('k23', 1.4733, 4.64)], [('k23F', 1.4733, 95 / 30, 1.0, 0.03)]),          # "Este auto puede ser tuyo. Enviame un mensaje y vení a verlo."
+]
+C.FIX.update({'compras': 'comprás', 'sabes': 'sabés', 'Envíame': 'Enviame', 'cuero': 'cuero,'})
+S = 17.39            # empalme viejo -> nuevo (s del video final): pausa entre "cuidado." y "Como"
+XF = 0.04            # cruce del empalme
+def run(cmd): subprocess.run(cmd, check=True)
+def body_audio(units, out, tmp):
+    """la parte de audio de cor_talk.make_cut(), sin renderizar video"""
+    os.makedirs(tmp, exist_ok=True); al = []
+    for ui, u in enumerate(units):
+        dur = sum(round(p[2] * FPS) for p in u['vid']) / FPS; parts = []
+        for si, (c, a, b) in enumerate(u['aud']):
+            o = f'{tmp}/a{ui:02d}_{si}.wav'; parts.append(o); n = b - a
+            dn = f'{RAW}/{c}_dn.wav'; asrc = dn if (os.environ.get('DN') == '1' and os.path.exists(dn)) else f'{RAW}/{c}.mp4'
+            run(['ffmpeg', '-y', '-loglevel', 'error', '-i', asrc, '-map', '0:a:0', '-af',
+                 f'atrim={a}:{b},asetpts=PTS-STARTPTS,highpass=f=80,afade=t=in:d=0.02,afade=t=out:st={n - 0.04:.3f}:d=0.04',
+                 '-ar', '48000', '-ac', '2', '-c:a', 'pcm_s24le', o])
+        open(f'{tmp}/a{ui:02d}.txt', 'w').write(''.join(f"file '{os.path.abspath(p)}'\n" for p in parts))
+        run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', f'{tmp}/a{ui:02d}.txt', '-af', f'apad,atrim=0:{dur}',
+             '-ar', '48000', '-c:a', 'pcm_s24le', f'{tmp}/ac{ui:02d}.wav'])
+        al.append(f'{tmp}/ac{ui:02d}.wav')
+    open(f'{tmp}/a.txt', 'w').write(''.join(f"file '{os.path.abspath(p)}'\n" for p in al))
+    run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', f'{tmp}/a.txt', '-c:a', 'pcm_s16le', out])
+def total(units): return sum(sum(round(p[2] * FPS) for p in u['vid']) for u in units) / FPS
+def cover_mp4(png):
+    run(['ffmpeg', '-y', '-loglevel', 'error', '-loop', '1', '-i', png, '-f', 'lavfi', '-i', 'anullsrc=r=48000:cl=stereo',
+         '-t', '0.5', '-r', str(FPS), '-c:v', 'libx264', '-crf', '14', '-pix_fmt', 'yuv420p', '-c:a', 'aac', 'cover.mp4'])
+VX = ('[0:a]aresample=48000,aformat=channel_layouts=stereo[ca];[1:a]aresample=48000,aformat=channel_layouts=stereo[ba];'
+      '[ca][ba]concat=n=2:v=0:a=1,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[vx];')
+def mix(body_wav, preview, out, body, at, gain_db, music=True, outro=True):
+    """la cadena de audio de cor_talk.final() con el preview como musica, puesto en el segundo `at` del video"""
+    ns = max(0, int(round(at * 48000)))
+    fc = VX + (f'[2:a]aresample=48000,aformat=channel_layouts=stereo,adelay=delays={ns}S:all=1,volume={gain_db:.3f}dB,'
+               f'afade=t=out:st={body - 0.7:.2f}:d=0.7,apad,atrim=0:{body + 1:.2f}[m];'
+               '[vx]asplit=2[v0][vv];[m][v0]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=350[md];'
+               + ('[md][vv]amix=inputs=2:normalize=0[mix];' if music else '[md]volume=0[mz];[mz][vv]amix=inputs=2:normalize=0[mix];'))
+    if outro: fc += '[3:a]aresample=48000,aformat=channel_layouts=stereo,loudnorm=I=-14:TP=-1.5,aresample=48000[oa];[mix][oa]concat=n=2:v=0:a=1[a]'
+    else: fc += '[mix]anull[a]'
+    run(['ffmpeg', '-y', '-loglevel', 'error', '-i', 'cover.mp4', '-i', body_wav, '-i', preview, '-i', OUTRO, '-filter_complex', fc,
+         '-map', '[a]', '-c:a', 'pcm_f32le', '-ar', '48000', out])
+def music_only(body_wav, preview, out, body, at):
+    """musica ducked (ganancia 0 dB) sin la voz: para medir contra el audio entregado"""
+    ns = max(0, int(round(at * 48000)))
+    fc = VX + (f'[2:a]aresample=48000,aformat=channel_layouts=stereo,adelay=delays={ns}S:all=1,'
+               f'afade=t=out:st={body - 0.7:.2f}:d=0.7,apad,atrim=0:{body + 1:.2f}[m];'
+               '[m][vx]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=350[a]')
+    run(['ffmpeg', '-y', '-loglevel', 'error', '-i', 'cover.mp4', '-i', body_wav, '-i', preview, '-filter_complex', fc,
+         '-map', '[a]', '-c:a', 'pcm_f32le', '-ar', '48000', out])
+def voice_only(body_wav, out):
+    run(['ffmpeg', '-y', '-loglevel', 'error', '-i', 'cover.mp4', '-i', body_wav, '-filter_complex', VX + '[vx]anull[a]',
+         '-map', '[a]', '-c:a', 'pcm_f32le', '-ar', '48000', out])
+def rd(p):
+    a, sr = sf.read(p, dtype='float64'); return a if a.ndim == 2 else a[:, None].repeat(2, 1)
+def shift(x, lag, n):
+    """y[t] = x[t + lag] (relleno con ceros), largo n"""
+    y = np.zeros((n, 2))
+    if lag >= 0: k = max(0, min(n, len(x) - lag)); y[:k] = x[lag:lag + k]
+    else: k = max(0, min(n + lag, len(x))); y[-lag:-lag + k] = x[:k]
+    return y
+def best_lag(x, y, a0, a1, maxlag):
+    """lag que maximiza la correlacion de x[t] con y[t + lag] en la ventana a0..a1 (FFT)"""
+    seg = x[a0:a1, 0]; ref = y[a0 - maxlag:a1 + maxlag, 0]; n = 1
+    while n < len(seg) + len(ref): n *= 2
+    c = np.fft.irfft(np.conj(np.fft.rfft(seg, n)) * np.fft.rfft(ref, n), n)[:2 * maxlag + 1]
+    return int(np.argmax(c)) - maxlag
+def fit(old_mp4, preview, cover_png, at0=12.241):
+    """mide el desfasaje fino y la ganancia del preview contra el audio entregado (antes del primer cambio)"""
+    cover_mp4(cover_png); body_audio(OLD, 'old_body.wav', 'old_pieces'); T = 0.5 + total(OLD)
+    voice_only('old_body.wav', 'vx_old.wav'); music_only('old_body.wav', preview, 'md_old.wav', T, at0)
+    run(['ffmpeg', '-y', '-loglevel', 'error', '-i', old_mp4, '-map', '0:a:0', '-c:a', 'pcm_f32le', '-ar', '48000', 'old_final.wav'])
+    o, v, m = rd('old_final.wav'), rd('vx_old.wav'), rd('md_old.wav'); sr = 48000; N = len(o)
+    a0, a1 = int(13.0 * sr), int(18.6 * sr)                  # ventana comun (antes del primer cambio)
+    lv = best_lag(o, v, a0, a1, 2400); vv = shift(v, lv, N)
+    r = o - vv                                               # = musica ducked del entregado + ruido AAC
+    lm = best_lag(r, m, a0, a1, 4800); mm = shift(m, lm, N)
+    x, y = r[a0:a1].ravel(), mm[a0:a1].ravel(); g = float((x * y).sum() / (y * y).sum()); res = x - g * y
+    db = lambda s: 10 * np.log10((s ** 2).mean() + 1e-20)
+    print(json.dumps(dict(voice_lag=lv, music_lag=lm, at=round(at0 - lm / sr, 5), gain_db=round(20 * np.log10(abs(g)), 2), g_sign=float(np.sign(g)),
+                          old_db=round(db(o[a0:a1].ravel()), 1), voice_db=round(db(vv[a0:a1].ravel()), 1), music_db=round(db(x), 1), residual_db=round(db(res), 1))))
+def final(old_mp4, preview, out, at, gain_db):
+    T = 0.5 + total(NEW)
+    body_audio(NEW, 'new_body.wav', 'new_pieces')
+    mix('new_body.wav', preview, 'new_mix.wav', T, at, gain_db)
+    o, n = rd('old_final.wav'), rd('new_mix.wav'); sr = 48000
+    s = int(S * sr); L = int(XF * sr); w = np.linspace(0, np.pi / 2, L)[:, None]
+    a = np.concatenate([o[:s - L // 2], o[s - L // 2:s - L // 2 + L] * np.cos(w) + n[s - L // 2:s - L // 2 + L] * np.sin(w), n[s - L // 2 + L:]])
+    sf.write('a_v2.wav', a.astype(np.float32), sr, subtype='FLOAT')
+    fc = ('[0:v]setsar=1[c];[1:v]setsar=1[b];[2:v]setsar=1,fps=30,format=yuv420p[o];[c][b]concat=n=2:v=1:a=0[cb];[cb][o]concat=n=2:v=1:a=0[v]')
+    run(['ffmpeg', '-y', '-loglevel', 'error', '-i', 'cover.mp4', '-i', 'body.mp4', '-i', OUTRO, '-i', 'a_v2.wav', '-filter_complex', fc,
+         '-map', '[v]', '-map', '3:a', '-c:v', 'libx264', '-crf', '17', '-preset', 'slow', '-pix_fmt', 'yuv420p', '-colorspace', 'bt709',
+         '-color_primaries', 'bt709', '-color_trc', 'bt709', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-movflags', '+faststart', out])
+if __name__ == '__main__':
+    os.chdir(os.environ['WORK']); s = sys.argv[1]
+    if s == 'cut': C.UNITS[:] = NEW; C.make_cut()
+    elif s == 'render': C.UNITS[:] = NEW; C.render()
+    elif s == 'words': C.UNITS[:] = NEW; print(' | '.join(f'{w[2]}@{w[0]:.2f}' for w in C.caption_words()), total(NEW))
+    elif s == 'fit': fit(*sys.argv[2:5])
+    elif s == 'final': final(sys.argv[2], sys.argv[3], sys.argv[4], float(sys.argv[5]), float(sys.argv[6]))
