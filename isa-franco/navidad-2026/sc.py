@@ -33,7 +33,11 @@ S = {
       ('0577', 3.20, 4),   # frente entero, final
   ]),
   # Wizards in Winter (Trans-Siberian Orchestra, Deezer 14615485): entra la banda en 2.43 s
-  'quasar': dict(song='wizards', first=2.43, title=('KELLER', 'QUASAR 250'), hero=('0593', 5.2, 345), shots=[
+  # portada (28/12, Nahuel): la de 0593 5.2 cortaba la rueda delantera en el borde derecho, y ningun cuadro de 0593 con ese 3/4 la
+  # muestra entera. 0581 9.875: 3/4 de frente con la moto entera y centrada (x 44-1022, y 228-1680), sin gente (detector 9.5-10.5).
+  # Se baja 165 px y arriba se completa solo cielo (el borde de arriba es cielo liso) para que el titulo no tape el espejo.
+  # En el borde izquierdo asoma la punta de la zapatilla del camarografo (x 0-26, y 1415-1470): se borra con LaMa (solo asfalto).
+  'quasar': dict(song='wizards', first=2.43, title=('KELLER', 'QUASAR 250'), hero=('0581', 9.875, 330, 165, [(0, 1405, 33, 1478)]), shots=[
       ('0593', 0.00, 4),   # frente
       ('0593', 3.20, 4),   # gira a 3/4 frente
       ('0585', 18.30, 2),  # disco delantero
@@ -41,12 +45,44 @@ S = {
       ('0593', 9.30, 2),   # motor Keller
       ('0594', 0.00, 2),   # calco 250TR y escape
       ('0595', 0.40, 4),   # giro frente a la vidriera con arbolito
-      ('0581', 9.60, 2),   # 3/4 frente con el baul
+      ('0581', 8.83, 2),   # 3/4 frente con el baul (antes 9.60: desde 9.68 asoma la zapatilla del camarografo al lado de la rueda)
       ('0593', 12.90, 2),  # disco trasero
       ('0593', 14.45, 2),  # baul trasero
       ('0595', 5.00, 4),   # 3/4 frente, final
   ]),
 }
+def erase_rects(path, rects, model=os.environ.get('LAMA_ONNX', f'{N}/lama_fp32.onnx')):
+    """borra objetos chicos (rectangulos x0,y0,x1,y1) con LaMa ONNX (entrada 512x512) y pega solo el hueco con borde suave"""
+    import cv2, onnxruntime as ort
+    sess = ort.InferenceSession(model, providers=['CPUExecutionProvider'])
+    im = cv2.cvtColor(cv2.imread(path), cv2.COLOR_BGR2RGB).astype(np.float32); H, W = im.shape[:2]
+    for x0, y0, x1, y1 in rects:
+        m = np.zeros((H, W), np.uint8); m[y0:y1, x0:x1] = 1
+        cx, cy = (x0 + x1) // 2, (y0 + y1) // 2
+        wx = int(np.clip(cx - 256, 0, W - 512)); wy = int(np.clip(cy - 256, 0, H - 512))
+        crop = im[wy:wy + 512, wx:wx + 512]; mm = m[wy:wy + 512, wx:wx + 512].astype(np.float32)
+        x = (crop * (1 - mm[..., None])).transpose(2, 0, 1)[None] / 255
+        out = sess.run(None, {'image': x.astype(np.float32), 'mask': mm[None, None]})[0][0].transpose(1, 2, 0)
+        a = cv2.GaussianBlur(cv2.dilate(mm, np.ones((5, 5), np.uint8)), (0, 0), 2)[..., None]
+        a = np.maximum(a, mm[..., None])
+        im[wy:wy + 512, wx:wx + 512] = crop * (1 - a) + np.clip(out, 0, 255) * a
+    cv2.imwrite(path, cv2.cvtColor(np.clip(im, 0, 255).astype(np.uint8), cv2.COLOR_RGB2BGR))
+
+def sky_shift(path, dy):
+    """baja el cuadro dy px y completa arriba con cielo: color de las primeras filas (suavizado a lo ancho), su degrade vertical y grano"""
+    import cv2
+    im = cv2.imread(path).astype(np.float32); H, W = im.shape[:2]
+    top = cv2.GaussianBlur(im[:16].mean(0, keepdims=True), (0, 0), sigmaX=25, sigmaY=0.1)       # 1 x W x 3
+    lo = cv2.GaussianBlur(im[60:76].mean(0, keepdims=True), (0, 0), sigmaX=25, sigmaY=0.1)
+    grad = np.clip((top - lo) / 60, -0.08, 0.08)                                                 # por px hacia arriba
+    k = np.arange(dy, 0, -1, dtype=np.float32)[:, None, None]                                    # distancia al borde real
+    band = top + grad * k
+    hp = im[:120] - cv2.GaussianBlur(im[:120], (0, 0), 1.5); sd = float(np.median(np.abs(hp)) * 1.48)
+    rng = np.random.default_rng(581); n = cv2.GaussianBlur(rng.normal(0, 1, (dy, W)).astype(np.float32), (0, 0), 0.6)
+    band = band + (n / n.std() * sd)[..., None]
+    out = np.concatenate([band, im[:H - dy]], 0)
+    cv2.imwrite(path, np.clip(out, 0, 255).astype(np.uint8))
+
 def build(key, out):
     c = S[key]; tmp = f'{N}/ts_{key}'; os.makedirs(tmp, exist_ok=True)
     B = json.load(open(f'{N}/mus/sbeats.json'))[c['song']]; beats = np.array(B['beats'])
@@ -64,8 +100,10 @@ def build(key, out):
         f = f'{N}/cache/' + hashlib.md5(cmd.encode()).hexdigest()[:16] + '.mp4'
         if not os.path.exists(f): nv.sh(f'ffmpeg -nostdin -v error -y {cmd} {f}.tmp.mp4 && mv {f}.tmp.mp4 {f}')
         parts.append(f)
-    hc, ht, cy = c['hero']
+    hc, ht, cy = c['hero'][:3]
     nv.sh(f'ffmpeg -nostdin -v error -y -ss {ht} -i {N}/raw/{hc}.mp4 -frames:v 1 -vf "scale=1080:1920:flags=lanczos,{nv.GRADE}" {tmp}/cover_raw.png')
+    if len(c['hero']) > 4: erase_rects(f'{tmp}/cover_raw.png', c['hero'][4])
+    if len(c['hero']) > 3: sky_shift(f'{tmp}/cover_raw.png', c['hero'][3])
     nv.title_img(Image.open(f'{tmp}/cover_raw.png'), cy, *c['title']).save(f'{tmp}/cover.png')
     nv.sh(f'ffmpeg -nostdin -v error -y -loop 1 -framerate 24000/1001 -i {tmp}/cover.png -frames:v {nv.COVER_F} -c:v libx264 -crf 12 -pix_fmt yuv420p {tmp}/cover.mp4')
     nv.endcard(tmp)
