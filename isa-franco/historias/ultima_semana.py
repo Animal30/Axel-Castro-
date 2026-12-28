@@ -21,11 +21,18 @@ M = np.load(MASK).astype(np.float32)
 ys, xs = np.where(M > 0.5); bx0, bx1, by0, by1 = xs.min(), xs.max(), ys.min(), ys.max()
 BW = 900                                    # ancho de la moto en la historia: 90 px de aire a cada lado
 s = BW / (bx1 - bx0)
-BOT = 1585                                  # donde apoyan las ruedas
+BOT = 1660                                  # donde apoyan las ruedas
 ox = W / 2 - (bx0 + bx1) / 2 * s; oy = BOT - by1 * s
 A = np.float32([[s, 0, ox], [0, s, oy]])
 # el cuadro no llega a cubrir toda la historia: se rellena con espejo (despues va desenfocado)
 big = cv2.warpAffine(fr, A, (W, H), flags=cv2.INTER_AREA, borderMode=cv2.BORDER_REFLECT_101)
+# placa de fondo SIN la moto (inpaint a baja resolucion): de ahi salen el relleno de los bordes y los desenfoques
+sm = cv2.resize(fr, (540, 960), interpolation=cv2.INTER_AREA).astype(np.uint8)
+hole = (cv2.resize(M, (540, 960)) > 0.05).astype(np.uint8)
+hole = cv2.dilate(hole, np.ones((7, 7), np.uint8))
+plate = cv2.inpaint(sm, hole, 9, cv2.INPAINT_TELEA)
+plate = cv2.resize(plate, (fr.shape[1], fr.shape[0]), interpolation=cv2.INTER_CUBIC).astype(np.float32)
+pbig = cv2.warpAffine(plate, A, (W, H), flags=cv2.INTER_AREA, borderMode=cv2.BORDER_REFLECT_101)
 m = cv2.warpAffine(M, A, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=0)
 m = np.clip(m, 0, 1)
 # borde 1 px hacia adentro: sin el filete claro del asfalto que quedaba en el contorno
@@ -36,11 +43,15 @@ dist = nd.distance_transform_edt(m < 0.5)
 # desenfoque "normalizado" sin la moto: asi el rojo de la moto no se derrama sobre el fondo (sin aureola de recorte)
 inv = 1 - np.clip(cv2.dilate(m, np.ones((5, 5), np.uint8)), 0, 1)
 def nblur(sig):
-    num = cv2.GaussianBlur(big * inv[..., None], (0, 0), sig); den = cv2.GaussianBlur(inv, (0, 0), sig)[..., None]
-    return num / np.maximum(den, 1e-3)
-b1 = nblur(4); b2 = nblur(16)
-k1 = np.clip(dist / 25, 0, 1)[..., None]; k2 = np.clip((dist - 40) / 160, 0, 1)[..., None]
-bg = big * (1 - k1) + b1 * k1; bg = bg * (1 - k2) + b2 * k2
+    return cv2.GaussianBlur(pbig, (0, 0), sig)
+b1 = nblur(3); b2 = nblur(10)   # 28/12 Nahuel: un punto menos de desenfoque (antes 4 y 16)
+k1 = np.clip(dist / 30, 0, 1)[..., None]; k2 = np.clip((dist - 60) / 220, 0, 1)[..., None]
+inside = cv2.warpAffine(np.ones(M.shape, np.float32), A, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=0)[..., None]
+base = big * inside + pbig * (1 - inside)
+bg = base * (1 - k1) + b1 * k1; bg = bg * (1 - k2) + b2 * k2
+# lo que queda fuera del cuadro original (relleno en espejo) va mas desenfocado, asi no se leen formas invertidas
+far = 1 - cv2.GaussianBlur(inside[..., 0], (0, 0), 30)[..., None]
+bg = bg * (1 - far) + cv2.GaussianBlur(pbig, (0, 0), 26) * far
 # fondo: mas oscuro y menos saturado para que manden la moto y el texto (parejo, sin bandas)
 lum = bg @ np.array([0.299, 0.587, 0.114], np.float32)
 bg = lum[..., None] + (bg - lum[..., None]) * 0.75
@@ -104,27 +115,6 @@ for a_, b_ in ((W / 2 - mk.width / 2 - 100, W / 2 - mk.width / 2 - 26), (W / 2 +
 y = put(img, text_mask('¿Y TODAVÍA NO TENÉS', F('Bold', 104), tr=1), W / 2, y + mk.height + 34, (255, 255, 255), shadow=0.8, blur=12)
 y = put(img, text_mask('TU MOTO?', F('Black', 250), tr=2), W / 2, y + 22, 'red', outline=3, shadow=0.7, blur=18)
 print('fin titulo', y)
-
-# ---------- dias que quedan del año: 28 al 31, el 31 en rojo ----------
-days = [('LUN', '28'), ('MAR', '29'), ('MIÉ', '30'), ('JUE', '31')]
-cw, ch, gap = 168, 132, 22
-tot = len(days) * cw + (len(days) - 1) * gap
-x0 = (W - tot) // 2; y0 = 1625
-shl = Image.new('L', (W, H), 0); ds = ImageDraw.Draw(shl)
-for i in range(len(days)):
-    x = x0 + i * (cw + gap); ds.rounded_rectangle((x, y0 + 8, x + cw, y0 + ch + 8), 22, fill=150)
-img.alpha_composite(Image.merge('RGBA', [Image.new('L', (W, H), 0)] * 3 + [shl.filter(ImageFilter.GaussianBlur(14))]))
-d = ImageDraw.Draw(img)
-fd, fn = F('SemiBold', 34), F('Black', 80)
-for i, (dn, num) in enumerate(days):
-    x = x0 + i * (cw + gap); last = i == len(days) - 1
-    fill = (214, 29, 34, 255) if last else (255, 255, 255, 240)
-    d.rounded_rectangle((x, y0, x + cw, y0 + ch), 22, fill=fill)
-    tc = (255, 255, 255) if last else (150, 20, 26)
-    nc = (255, 255, 255) if last else (30, 24, 24)
-    wdn = spaced_w(d, dn, fd, 4); xx_ = x + cw / 2 - wdn / 2
-    for c in dn: d.text((xx_, y0 + 10), c, font=fd, fill=tc); xx_ += d.textlength(c, font=fd) + 4
-    d.text((x + cw / 2 - d.textlength(num, font=fn) / 2, y0 + 30), num, font=fn, fill=nc)
 
 img.convert('RGB').save(OUT, quality=95, subsampling=0)
 print('ok', OUT)
