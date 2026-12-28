@@ -38,6 +38,8 @@ S = {
   # Se baja 165 px y arriba se completa solo cielo (el borde de arriba es cielo liso) para que el titulo no tape el espejo.
   # En el borde izquierdo asoma la punta de la zapatilla del camarografo (x 0-26, y 1415-1470): se borra con LaMa (solo asfalto).
   'quasar': dict(song='wizards', first=2.43, title=('KELLER', 'QUASAR 250'), hero=('0581', 9.875, 330, 165, [(0, 1405, 33, 1478)]), shots=[
+      # regla de Nahuel (28/12): la primera toma despues de la portada es la misma toma de la que sale la portada
+      ('0581', 8.83, 2),   # 3/4 frente con el baul, la toma de la portada (antes 9.60: desde 9.68 asoma la zapatilla del camarografo)
       ('0593', 0.00, 4),   # frente
       ('0593', 3.20, 4),   # gira a 3/4 frente
       ('0585', 18.30, 2),  # disco delantero
@@ -45,7 +47,6 @@ S = {
       ('0593', 9.30, 2),   # motor Keller
       ('0594', 0.00, 2),   # calco 250TR y escape
       ('0595', 0.40, 4),   # giro frente a la vidriera con arbolito
-      ('0581', 8.83, 2),   # 3/4 frente con el baul (antes 9.60: desde 9.68 asoma la zapatilla del camarografo al lado de la rueda)
       ('0593', 12.90, 2),  # disco trasero
       ('0593', 14.45, 2),  # baul trasero
       ('0595', 5.00, 4),   # 3/4 frente, final
