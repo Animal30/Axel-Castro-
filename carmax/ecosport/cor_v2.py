@@ -14,6 +14,8 @@ La voz original iba con DN=1: kXX_dn.wav = noisereduce.reduce_noise(stationary=F
 uso: DN=1 RAW=<clips> TX=<json scribe> WORK=<dir> python3 cor_v2.py cut | render | words
      ... fit OLD.mp4 PREVIEW.mp3 PORTADA.png      (deja cover.mp4 y old_final.wav en WORK)
      ... final OLD.mp4 PREVIEW.mp3 SALIDA.mp4 12.24106 -15.16
+     ... portada k20 242 358 0.88 PORTADA.png   (v3, 2026-12-28: Nahuel al lado del auto en una toma sin usar; rehace cover.mp4.
+         La portada vieja era el mismo cuadro que la del showcase. Titulo al 88 %: entre el cartel y la cabeza de Nahuel)
 """
 import os, sys, json, subprocess, numpy as np, soundfile as sf
 import cor_talk as C
@@ -52,6 +54,19 @@ def body_audio(units, out, tmp):
     open(f'{tmp}/a.txt', 'w').write(''.join(f"file '{os.path.abspath(p)}'\n" for p in al))
     run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', f'{tmp}/a.txt', '-c:a', 'pcm_s16le', out])
 def total(units): return sum(sum(round(p[2] * FPS) for p in u['vid']) for u in units) / FPS
+def portada(clip, n, top, sc, out):
+    """portada desde el cuadro n (30 fps) de una toma, con el grade del video y TOYOTA / COROLLA a escala sc;
+    top = arriba de las letras (sin la sombra)"""
+    from PIL import Image
+    from common import W, H, GRADE
+    import car_show
+    raw = subprocess.check_output(['ffmpeg', '-loglevel', 'error', '-i', f'{RAW}/{clip}.mp4', '-vf',
+                                   f'select=eq(n\\,{n}),scale={W}:{H}:flags=lanczos,{GRADE}', '-frames:v', '1', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'])
+    img = Image.frombytes('RGB', (W, H), raw).convert('RGBA')
+    layer = Image.new('RGBA', (W, H), (0, 0, 0, 0)); car_show.refined_title(layer, 'TOYOTA', 'COROLLA', 200)   # letras desde y=220
+    bb = layer.getbbox(); t = layer.crop(bb); t = t.resize((round(t.width * sc), round(t.height * sc)), Image.LANCZOS)
+    img.alpha_composite(t, (round(W / 2 - t.width / 2), top - round((220 - bb[1]) * sc)))
+    img.convert('RGB').save(out)
 def cover_mp4(png):
     run(['ffmpeg', '-y', '-loglevel', 'error', '-loop', '1', '-i', png, '-f', 'lavfi', '-i', 'anullsrc=r=48000:cl=stereo',
          '-t', '0.5', '-r', str(FPS), '-c:v', 'libx264', '-crf', '14', '-pix_fmt', 'yuv420p', '-c:a', 'aac', 'cover.mp4'])
@@ -125,4 +140,5 @@ if __name__ == '__main__':
     elif s == 'render': C.UNITS[:] = NEW; C.render()
     elif s == 'words': C.UNITS[:] = NEW; print(' | '.join(f'{w[2]}@{w[0]:.2f}' for w in C.caption_words()), total(NEW))
     elif s == 'fit': fit(*sys.argv[2:5])
+    elif s == 'portada': portada(sys.argv[2], int(sys.argv[3]), int(sys.argv[4]), float(sys.argv[5]), sys.argv[6]); cover_mp4(sys.argv[6])
     elif s == 'final': final(sys.argv[2], sys.argv[3], sys.argv[4], float(sys.argv[5]), float(sys.argv[6]))
