@@ -16,10 +16,12 @@ uso: DN=1 RAW=<clips> TX=<json scribe> WORK=<dir> python3 cor_v2.py cut | render
      ... final OLD.mp4 PREVIEW.mp3 SALIDA.mp4 12.24106 -15.16
      ... portada k20 242 358 0.88 PORTADA.png   (v3, 2026-12-28: Nahuel al lado del auto en una toma sin usar; rehace cover.mp4.
          La portada vieja era el mismo cuadro que la del showcase. Titulo al 88 %: entre el cartel y la cabeza de Nahuel)
+     v4 (2026-12-29, asientos de cuero): V=4 ... piece 2 1 pieces/v02_1s.mp4, cut.mov con esa pieza en lugar de v02_1 + v02_2,
+         V=4 ... render, ... mux SALIDA.mp4 (desde cero: V=4 ... cut, render y final como arriba)
 """
 import os, sys, json, subprocess, numpy as np, soundfile as sf
 import cor_talk as C
-from common import FPS, OUTRO, RAW
+from common import FPS, OUTRO, RAW, GRADE
 U = C.U
 OLD = list(C.UNITS)
 NEW = [OLD[0], OLD[1],
@@ -33,6 +35,22 @@ NEW = [OLD[0], OLD[1],
   U([('k23', 1.4733, 4.64)], [('k23F', 1.4733, 95 / 30, 1.0, 0.03)]),          # "Este auto puede ser tuyo. Enviame un mensaje y vení a verlo."
 ]
 C.FIX.update({'compras': 'comprás', 'sabes': 'sabés', 'Envíame': 'Enviame', 'cuero': 'cuero,', 'bien': 'bien.'})   # cuero, y bien.: solo para cortar los subtitulos (no se ven)
+# v4 (2026-12-29, Nahuel): en "Como verán, los asientos de cuero están bastante bien" se veía el tablero (k11 entero) y después
+# la puerta (k08). "Cuando hablo de un lugar específico del auto, se tiene que mostrar esa parte": ahora va una sola toma de los
+# asientos de cuero, k11 recortado al asiento del conductor (ventana 864x1536 de la mitad de abajo del 4K: deja afuera el parabrisas,
+# por donde pasa gente), 77 cuadros = 42 + 35 de antes, así todo lo demás (tiempos, subtítulos, audio) queda igual. V=4 lo activa.
+CROP = {'k11S': ('k11', 864, 1536, 448, 2304)}     # nombre: (toma, ancho, alto, x, y) en la fuente 2160x3840
+def piece_crop(out, name, ss, d, speed=1.0, push=0.02):
+    clip, w, h, x, y = CROP[name]; nf = round(d * FPS); D = nf / FPS
+    vf = (f"trim={ss}:{ss + d * speed + 0.3},setpts=(PTS-STARTPTS)/{speed},fps={FPS},crop={w}:{h}:{x}:{y},scale=1080:1920:flags=lanczos,"
+          f"unsharp=5:5:0.4:5:5:0,scale=w='trunc(1080*(1+{push}*min(t/{D},1))/2)*2':h=-2:eval=frame:flags=bicubic,crop=1080:1920,"
+          f"{GRADE},format=yuv420p")
+    run(['ffmpeg', '-y', '-loglevel', 'error', '-i', f'{RAW}/{clip}.mp4', '-map', '0:v:0', '-vf', vf, '-an', '-frames:v', str(nf),
+         '-c:v', 'libx264', '-crf', '12', '-preset', 'fast', '-r', str(FPS), out])
+_piece = C.piece
+C.piece = lambda out, clip, ss, d, speed=1.0, push=0.05: (piece_crop if clip in CROP else _piece)(out, clip, ss, d, speed, push)
+NEW4 = [NEW[0], NEW[1], U(NEW[2]['aud'], [NEW[2]['vid'][0], ('k11S', 0.30, 77 / 30, 1.0, 0.02)] + NEW[2]['vid'][3:]), NEW[3]]
+if os.environ.get('V') == '4': NEW = NEW4
 S = 17.39            # empalme viejo -> nuevo (s del video final): pausa entre "cuidado." y "Como"
 XF = 0.04            # cruce del empalme
 def run(cmd): subprocess.run(cmd, check=True)
@@ -142,3 +160,11 @@ if __name__ == '__main__':
     elif s == 'fit': fit(*sys.argv[2:5])
     elif s == 'portada': portada(sys.argv[2], int(sys.argv[3]), int(sys.argv[4]), float(sys.argv[5]), sys.argv[6]); cover_mp4(sys.argv[6])
     elif s == 'final': final(sys.argv[2], sys.argv[3], sys.argv[4], float(sys.argv[5]), float(sys.argv[6]))
+    elif s == 'piece':   # una sola pieza de NEW: piece UNIDAD INDICE SALIDA (v4: solo la de los asientos, el resto queda como estaba)
+        c, ss, d, sp, pu = NEW[int(sys.argv[2])]['vid'][int(sys.argv[3])]
+        (C.piece_full(sys.argv[4], c[:-1], ss, d, sp, pu) if c.endswith('F') else C.piece(sys.argv[4], c, ss, d, sp, pu))
+    elif s == 'mux':     # mux OUT: portada + cuerpo + logo con el a_v2.wav ya hecho (v4: el audio no cambia)
+        fc = '[0:v]setsar=1[c];[1:v]setsar=1[b];[2:v]setsar=1,fps=30,format=yuv420p[o];[c][b]concat=n=2:v=1:a=0[cb];[cb][o]concat=n=2:v=1:a=0[v]'
+        run(['ffmpeg', '-y', '-loglevel', 'error', '-i', 'cover.mp4', '-i', 'body.mp4', '-i', OUTRO, '-i', 'a_v2.wav', '-filter_complex', fc,
+             '-map', '[v]', '-map', '3:a', '-c:v', 'libx264', '-crf', '17', '-preset', 'slow', '-pix_fmt', 'yuv420p', '-colorspace', 'bt709',
+             '-color_primaries', 'bt709', '-color_trc', 'bt709', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-movflags', '+faststart', sys.argv[2]])
