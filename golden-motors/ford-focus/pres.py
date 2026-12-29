@@ -31,7 +31,8 @@ SEGS = [
     ('163740', 7.18, 11.10, [T(3.92)]),                                                  # Y tenes un auto para entregar? No queres financiar una parte? Bueno, llegate y lo charlamos
 ]
 REPL = {'163254': [(['que', 'mejor'], ['Qué', 'mejor']), (['un', 'terrible'], ['una', 'terrible'])],
-        '163740': [(['102', '000', 'kilómetros'], ['102.000', 'km']), (['llégate'], ['llegate']), (['y', 'tiene'], ['tiene'])],
+        '163740': [(['102', '000', 'kilómetros'], ['102.000', 'km']), (['llégate'], ['llegate']), (['y', 'tiene'], ['tiene']),
+                   (['no', 'querés'], ['¿Querés'])],          # Nahuel 12-29: he says "¿Querés financiar una parte?", not "¿No querés"
         '163530': [(['super'], ['Súper']), (['esta', 'pisado'], ['tapizado']), (['freno', 'disc', 'con'], ['freno', 'a', 'disco', 'en']),
                    (['bisona'], ['bizona']), (['gps'], ['GPS'])],
         '163406': [(['cada', 'enero'], ['a', 'cadena,'])]}
