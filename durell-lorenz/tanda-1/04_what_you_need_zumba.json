@@ -1,0 +1,206 @@
+{
+ "name": "04_what_you_need_zumba",
+ "out_dir": "/root/durell/out/batch",
+ "out_name": "04_what_you_need_zumba",
+ "reuse": true,
+ "audio": {
+  "src": "/root/durell/mus/uptownfunk.mp3",
+  "start": 0.09,
+  "fade_out": 1.0
+ },
+ "shots": [
+  {
+   "src": "IMG_2806.MOV",
+   "ss": 130,
+   "zoom": 1.2,
+   "dur": 3.0667
+  },
+  {
+   "src": "IMG_2806.MOV",
+   "ss": 44,
+   "dur": 2.5667
+  },
+  {
+   "src": "IMG_7724.MOV",
+   "ss": 120,
+   "hlg": false,
+   "dur": 2.5667
+  },
+  {
+   "src": "IMG_1575.MOV",
+   "ss": 75,
+   "cx": 0.5,
+   "dur": 2.5667
+  },
+  {
+   "src": "IMG_2805.MOV",
+   "ss": 86,
+   "cx": 0.5,
+   "dur": 3.0667
+  },
+  {
+   "src": "IMG_2806.MOV",
+   "ss": 175,
+   "dur": 3.0667
+  },
+  {
+   "src": "IMG_2805.MOV",
+   "ss": 70,
+   "cx": 0.5,
+   "dur": 3.0667
+  }
+ ],
+ "texts": [
+  {
+   "t0": 0.0,
+   "t1": 3.067,
+   "y": 1230,
+   "lines": [
+    {
+     "text": "What you need",
+     "font": "mont",
+     "size": 88,
+     "color": "#FFFFFF"
+    },
+    {
+     "text": "for my",
+     "font": "mont",
+     "size": 88,
+     "color": "#FFFFFF"
+    },
+    {
+     "text": "Zumba class",
+     "font": "mont",
+     "size": 110,
+     "color": "#FF2E88"
+    }
+   ]
+  },
+  {
+   "t0": 3.067,
+   "t1": 5.633,
+   "y": 1230,
+   "lines": [
+    {
+     "text": "1",
+     "font": "anton",
+     "size": 170,
+     "color": "#FF2E88",
+     "gap": 10
+    },
+    {
+     "text": "Sneakers",
+     "font": "mont",
+     "size": 88,
+     "color": "#FFFFFF"
+    }
+   ]
+  },
+  {
+   "t0": 5.633,
+   "t1": 8.2,
+   "y": 1230,
+   "lines": [
+    {
+     "text": "2",
+     "font": "anton",
+     "size": 170,
+     "color": "#FF2E88",
+     "gap": 10
+    },
+    {
+     "text": "Water",
+     "font": "mont",
+     "size": 88,
+     "color": "#FFFFFF"
+    }
+   ]
+  },
+  {
+   "t0": 8.2,
+   "t1": 10.767,
+   "y": 1230,
+   "lines": [
+    {
+     "text": "3",
+     "font": "anton",
+     "size": 170,
+     "color": "#FF2E88",
+     "gap": 10
+    },
+    {
+     "text": "The will to show up",
+     "font": "mont",
+     "size": 88,
+     "color": "#FFFFFF"
+    }
+   ]
+  },
+  {
+   "t0": 10.767,
+   "t1": 13.834,
+   "y": 1230,
+   "lines": [
+    {
+     "text": "No dance experience",
+     "font": "mont",
+     "size": 88,
+     "color": "#FFFFFF"
+    },
+    {
+     "text": "No fitness level",
+     "font": "mont",
+     "size": 88,
+     "color": "#FFFFFF"
+    },
+    {
+     "text": "That's it",
+     "font": "mont",
+     "size": 96,
+     "color": "#FF2E88"
+    }
+   ]
+  },
+  {
+   "t0": 13.834,
+   "t1": 16.9,
+   "y": 1230,
+   "lines": [
+    {
+     "text": "Tampa's most",
+     "font": "mont",
+     "size": 88,
+     "color": "#FFFFFF"
+    },
+    {
+     "text": "FUN WORKOUT",
+     "font": "anton",
+     "size": 150,
+     "color": "#FF2E88",
+     "gap": 10
+    }
+   ]
+  },
+  {
+   "t0": 16.9,
+   "t1": 19.967,
+   "y": 1230,
+   "lines": [
+    {
+     "text": "See you on the floor",
+     "font": "mont",
+     "size": 88,
+     "color": "#FFFFFF"
+    },
+    {
+     "text": "DM ME ZUMBA",
+     "font": "anton",
+     "size": 150,
+     "color": "#FF2E88",
+     "gap": 10
+    }
+   ]
+  }
+ ],
+ "total": 19.97
+}

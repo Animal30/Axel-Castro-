@@ -1,0 +1,165 @@
+{
+ "name": "08_why_people_quit",
+ "out_dir": "/root/durell/out/batch",
+ "out_name": "08_why_people_quit",
+ "reuse": true,
+ "audio": {
+  "src": "/root/durell/mus/goodfeeling.mp3",
+  "start": 0.07,
+  "fade_out": 1.0
+ },
+ "shots": [
+  {
+   "src": "IMG_6289.MOV",
+   "ss": 28,
+   "zoom": 1.2,
+   "cx": 0.6,
+   "dur": 3.2667
+  },
+  {
+   "src": "IMG_2156.MOV",
+   "ss": 13,
+   "dur": 2.8
+  },
+  {
+   "src": "IMG_6402.MOV",
+   "ss": 1.5,
+   "dur": 2.8
+  },
+  {
+   "src": "IMG_5756.MOV",
+   "ss": 10,
+   "dur": 2.8
+  },
+  {
+   "src": "IMG_6289.MOV",
+   "ss": 85.5,
+   "zoom": 1.2,
+   "cx": 0.6,
+   "dur": 2.8
+  },
+  {
+   "src": "IMG_2263.MOV",
+   "ss": 7,
+   "dur": 3.7
+  }
+ ],
+ "texts": [
+  {
+   "t0": 0.0,
+   "t1": 3.267,
+   "y": 1440,
+   "lines": [
+    {
+     "text": "Most people quit",
+     "font": "mont",
+     "size": 88,
+     "color": "#FFFFFF"
+    },
+    {
+     "text": "by February",
+     "font": "mont",
+     "size": 110,
+     "color": "#FF2E88"
+    }
+   ]
+  },
+  {
+   "t0": 3.267,
+   "t1": 6.067,
+   "y": 1230,
+   "lines": [
+    {
+     "text": "Not because",
+     "font": "mont",
+     "size": 88,
+     "color": "#FFFFFF"
+    },
+    {
+     "text": "they're lazy",
+     "font": "mont",
+     "size": 88,
+     "color": "#FFFFFF"
+    }
+   ]
+  },
+  {
+   "t0": 6.067,
+   "t1": 8.867,
+   "y": 1230,
+   "lines": [
+    {
+     "text": "Because they",
+     "font": "mont",
+     "size": 88,
+     "color": "#FFFFFF"
+    },
+    {
+     "text": "train alone",
+     "font": "mont",
+     "size": 96,
+     "color": "#FF2E88"
+    }
+   ]
+  },
+  {
+   "t0": 8.867,
+   "t1": 11.667,
+   "y": 1230,
+   "lines": [
+    {
+     "text": "No plan",
+     "font": "mont",
+     "size": 88,
+     "color": "#FFFFFF"
+    },
+    {
+     "text": "No one checking in",
+     "font": "mont",
+     "size": 88,
+     "color": "#FFFFFF"
+    }
+   ]
+  },
+  {
+   "t0": 11.667,
+   "t1": 14.467,
+   "y": 1230,
+   "lines": [
+    {
+     "text": "Get someone",
+     "font": "mont",
+     "size": 88,
+     "color": "#FFFFFF"
+    },
+    {
+     "text": "in your corner",
+     "font": "mont",
+     "size": 96,
+     "color": "#FF2E88"
+    }
+   ]
+  },
+  {
+   "t0": 14.467,
+   "t1": 18.167,
+   "y": 1230,
+   "lines": [
+    {
+     "text": "1-1 training in Tampa",
+     "font": "mont",
+     "size": 88,
+     "color": "#FFFFFF"
+    },
+    {
+     "text": "DM ME TRAIN",
+     "font": "anton",
+     "size": 150,
+     "color": "#FF2E88",
+     "gap": 10
+    }
+   ]
+  }
+ ],
+ "total": 18.17
+}

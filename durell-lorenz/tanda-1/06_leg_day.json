@@ -1,0 +1,189 @@
+{
+ "name": "06_leg_day",
+ "out_dir": "/root/durell/out/batch",
+ "out_name": "06_leg_day",
+ "reuse": true,
+ "audio": {
+  "src": "/root/durell/mus/remember.mp3",
+  "start": 0.09,
+  "fade_out": 1.0
+ },
+ "shots": [
+  {
+   "src": "IMG_6041.MOV",
+   "ss": 2.5,
+   "dur": 3.2
+  },
+  {
+   "src": "IMG_5543.MOV",
+   "ss": 8,
+   "dur": 2.6667
+  },
+  {
+   "src": "IMG_1554.MOV",
+   "ss": 25,
+   "dur": 2.6667
+  },
+  {
+   "src": "IMG_0118.MOV",
+   "ss": 6,
+   "dur": 2.6667
+  },
+  {
+   "src": "IMG_3115.MOV",
+   "ss": 35,
+   "dur": 2.6667
+  },
+  {
+   "src": "IMG_6042.MOV",
+   "ss": 1,
+   "dur": 2.6667
+  },
+  {
+   "src": "IMG_0681.MOV",
+   "ss": 26,
+   "dur": 2.6667
+  }
+ ],
+ "texts": [
+  {
+   "t0": 0.0,
+   "t1": 3.2,
+   "y": 1230,
+   "lines": [
+    {
+     "text": "My leg day",
+     "font": "mont",
+     "size": 88,
+     "color": "#FFFFFF"
+    },
+    {
+     "text": "in 5 moves",
+     "font": "mont",
+     "size": 96,
+     "color": "#FF2E88"
+    }
+   ]
+  },
+  {
+   "t0": 3.2,
+   "t1": 5.867,
+   "y": 1230,
+   "lines": [
+    {
+     "text": "LEG PRESS",
+     "font": "anton",
+     "size": 170,
+     "color": "#FF2E88",
+     "gap": 10
+    },
+    {
+     "text": "4 x 10",
+     "font": "mont",
+     "size": 72,
+     "color": "#FFFFFF"
+    }
+   ]
+  },
+  {
+   "t0": 5.867,
+   "t1": 8.533,
+   "y": 1230,
+   "lines": [
+    {
+     "text": "DB LUNGES",
+     "font": "anton",
+     "size": 170,
+     "color": "#FF2E88",
+     "gap": 10
+    },
+    {
+     "text": "3 x 12 each leg",
+     "font": "mont",
+     "size": 72,
+     "color": "#FFFFFF"
+    }
+   ]
+  },
+  {
+   "t0": 8.533,
+   "t1": 11.2,
+   "y": 1230,
+   "lines": [
+    {
+     "text": "LEG EXTENSION",
+     "font": "anton",
+     "size": 150,
+     "color": "#FF2E88",
+     "gap": 10
+    },
+    {
+     "text": "3 x 15",
+     "font": "mont",
+     "size": 72,
+     "color": "#FFFFFF"
+    }
+   ]
+  },
+  {
+   "t0": 11.2,
+   "t1": 13.867,
+   "y": 1230,
+   "lines": [
+    {
+     "text": "DB RDL",
+     "font": "anton",
+     "size": 170,
+     "color": "#FF2E88",
+     "gap": 10
+    },
+    {
+     "text": "3 x 10 slow down",
+     "font": "mont",
+     "size": 72,
+     "color": "#FFFFFF"
+    }
+   ]
+  },
+  {
+   "t0": 13.867,
+   "t1": 16.534,
+   "y": 1520,
+   "lines": [
+    {
+     "text": "HACK SQUAT",
+     "font": "anton",
+     "size": 170,
+     "color": "#FF2E88",
+     "gap": 10
+    },
+    {
+     "text": "4 x 8",
+     "font": "mont",
+     "size": 72,
+     "color": "#FFFFFF"
+    }
+   ]
+  },
+  {
+   "t0": 16.534,
+   "t1": 19.2,
+   "y": 1230,
+   "lines": [
+    {
+     "text": "Save this",
+     "font": "mont",
+     "size": 88,
+     "color": "#FFFFFF"
+    },
+    {
+     "text": "for leg day",
+     "font": "mont",
+     "size": 96,
+     "color": "#FF2E88"
+    }
+   ]
+  }
+ ],
+ "total": 19.2
+}

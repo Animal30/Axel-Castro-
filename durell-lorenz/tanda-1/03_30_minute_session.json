@@ -1,0 +1,195 @@
+{
+ "name": "03_30_minute_session",
+ "out_dir": "/root/durell/out/batch",
+ "out_name": "03_30_minute_session",
+ "reuse": true,
+ "audio": {
+  "src": "/root/durell/mus/believer.mp3",
+  "start": 0.07,
+  "fade_out": 1.0
+ },
+ "shots": [
+  {
+   "src": "IMG_1756.MOV",
+   "ss": 15,
+   "dur": 2.9333
+  },
+  {
+   "src": "IMG_1113.MOV",
+   "ss": 10,
+   "dur": 2.4333
+  },
+  {
+   "src": "IMG_5551.MOV",
+   "ss": 15,
+   "dur": 2.4333
+  },
+  {
+   "src": "IMG_5742.MOV",
+   "ss": 10,
+   "dur": 2.4333
+  },
+  {
+   "src": "IMG_2457.MOV",
+   "ss": 14,
+   "dur": 2.4333
+  },
+  {
+   "src": "IMG_5584.MOV",
+   "ss": 15,
+   "dur": 2.9333
+  },
+  {
+   "src": "IMG_0757.MOV",
+   "ss": 25.7,
+   "dur": 2.4333
+  }
+ ],
+ "texts": [
+  {
+   "t0": 0.0,
+   "t1": 2.933,
+   "y": 1230,
+   "lines": [
+    {
+     "text": "No time for",
+     "font": "mont",
+     "size": 88,
+     "color": "#FFFFFF"
+    },
+    {
+     "text": "1-hour workouts?",
+     "font": "mont",
+     "size": 96,
+     "color": "#FF2E88"
+    }
+   ]
+  },
+  {
+   "t0": 2.933,
+   "t1": 5.367,
+   "y": 1230,
+   "lines": [
+    {
+     "text": "Try 30 minutes",
+     "font": "mont",
+     "size": 72,
+     "color": "#FFFFFF"
+    },
+    {
+     "text": "SQUAT JUMPS",
+     "font": "anton",
+     "size": 160,
+     "color": "#FF2E88",
+     "gap": 10
+    },
+    {
+     "text": "3 x 12",
+     "font": "mont",
+     "size": 72,
+     "color": "#FFFFFF"
+    }
+   ]
+  },
+  {
+   "t0": 5.367,
+   "t1": 7.8,
+   "y": 1230,
+   "lines": [
+    {
+     "text": "LUNGES",
+     "font": "anton",
+     "size": 170,
+     "color": "#FF2E88",
+     "gap": 10
+    },
+    {
+     "text": "3 x 10 each leg",
+     "font": "mont",
+     "size": 72,
+     "color": "#FFFFFF"
+    }
+   ]
+  },
+  {
+   "t0": 7.8,
+   "t1": 10.233,
+   "y": 1230,
+   "lines": [
+    {
+     "text": "SHOULDER PRESS",
+     "font": "anton",
+     "size": 150,
+     "color": "#FF2E88",
+     "gap": 10
+    },
+    {
+     "text": "3 x 10",
+     "font": "mont",
+     "size": 72,
+     "color": "#FFFFFF"
+    }
+   ]
+  },
+  {
+   "t0": 10.233,
+   "t1": 12.666,
+   "y": 1230,
+   "lines": [
+    {
+     "text": "FINISHER",
+     "font": "anton",
+     "size": 170,
+     "color": "#FF2E88",
+     "gap": 10
+    },
+    {
+     "text": "until the timer stops",
+     "font": "mont",
+     "size": 72,
+     "color": "#FFFFFF"
+    }
+   ]
+  },
+  {
+   "t0": 12.666,
+   "t1": 15.6,
+   "y": 1230,
+   "lines": [
+    {
+     "text": "2 to 3 times a week",
+     "font": "mont",
+     "size": 88,
+     "color": "#FFFFFF"
+    },
+    {
+     "text": "is enough to get stronger",
+     "font": "mont",
+     "size": 88,
+     "color": "#FF2E88"
+    }
+   ]
+  },
+  {
+   "t0": 15.6,
+   "t1": 18.033,
+   "y": 1230,
+   "lines": [
+    {
+     "text": "In person in Tampa",
+     "font": "mont",
+     "size": 88,
+     "color": "#FFFFFF"
+    },
+    {
+     "text": "DM ME START",
+     "font": "anton",
+     "size": 150,
+     "color": "#FF2E88",
+     "gap": 10
+    }
+   ]
+  }
+ ],
+ "total": 18.03
+}

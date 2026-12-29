@@ -1,0 +1,151 @@
+{
+ "name": "09_bring_a_friend",
+ "out_dir": "/root/durell/out/batch",
+ "out_name": "09_bring_a_friend",
+ "reuse": true,
+ "audio": {
+  "src": "/root/durell/mus/gottafeeling.mp3",
+  "start": 0.07,
+  "fade_out": 1.0
+ },
+ "shots": [
+  {
+   "src": "IMG_4639.MOV",
+   "ss": 0.5,
+   "dur": 3.2667
+  },
+  {
+   "src": "IMG_7724.MOV",
+   "ss": 95,
+   "hlg": false,
+   "dur": 2.3333
+  },
+  {
+   "src": "IMG_7724.MOV",
+   "ss": 30,
+   "hlg": false,
+   "dur": 2.3333
+  },
+  {
+   "src": "IMG_2806.MOV",
+   "ss": 60,
+   "zoom": 1.2,
+   "dur": 2.3333
+  },
+  {
+   "src": "IMG_2806.MOV",
+   "ss": 160,
+   "dur": 2.3333
+  },
+  {
+   "src": "IMG_1798.MOV",
+   "ss": 0,
+   "cx": 0.4,
+   "dur": 3.7
+  }
+ ],
+ "texts": [
+  {
+   "t0": 0.0,
+   "t1": 3.267,
+   "y": 1230,
+   "lines": [
+    {
+     "text": "Tag the friend",
+     "font": "mont",
+     "size": 88,
+     "color": "#FFFFFF"
+    },
+    {
+     "text": "who's coming with you",
+     "font": "mont",
+     "size": 84,
+     "color": "#FF2E88"
+    }
+   ]
+  },
+  {
+   "t0": 3.267,
+   "t1": 5.6,
+   "y": 1230,
+   "lines": [
+    {
+     "text": "MOMS NIGHT OUT",
+     "font": "anton",
+     "size": 150,
+     "color": "#FFFFFF",
+     "gap": 10
+    }
+   ]
+  },
+  {
+   "t0": 5.6,
+   "t1": 7.933,
+   "y": 1230,
+   "lines": [
+    {
+     "text": "COUPLES",
+     "font": "anton",
+     "size": 170,
+     "color": "#FFFFFF",
+     "gap": 10
+    }
+   ]
+  },
+  {
+   "t0": 7.933,
+   "t1": 10.267,
+   "y": 1230,
+   "lines": [
+    {
+     "text": "COWORKERS",
+     "font": "anton",
+     "size": 170,
+     "color": "#FFFFFF",
+     "gap": 10
+    }
+   ]
+  },
+  {
+   "t0": 10.267,
+   "t1": 12.6,
+   "y": 1230,
+   "lines": [
+    {
+     "text": "THE WHOLE",
+     "font": "anton",
+     "size": 150,
+     "color": "#FFFFFF",
+     "gap": 10
+    },
+    {
+     "text": "GROUP CHAT",
+     "font": "anton",
+     "size": 150,
+     "color": "#FF2E88",
+     "gap": 10
+    }
+   ]
+  },
+  {
+   "t0": 12.6,
+   "t1": 16.3,
+   "y": 300,
+   "lines": [
+    {
+     "text": "Sweat together",
+     "font": "mont",
+     "size": 88,
+     "color": "#FFFFFF"
+    },
+    {
+     "text": "laugh together",
+     "font": "mont",
+     "size": 96,
+     "color": "#FF2E88"
+    }
+   ]
+  }
+ ],
+ "total": 16.3
+}
