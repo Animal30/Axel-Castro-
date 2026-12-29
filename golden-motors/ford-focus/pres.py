@@ -40,7 +40,9 @@ COH.update({('ford', 'focus'), ('102.000', 'km'), ('segunda', 'mano'), ('freno',
             ('y', 'medio'), ('base', 'de'), ('de', 'volvo'), ('correa', 'de'), ('de', 'distribución'), ('terrible', 'nave'), ('a', 'cadena'), ('tapizado', 'de'), ('de', 'cuero'), ('un', 'auto')})
 # cover 2026-12-29 (Nahuel picked the exact moment): price take 163718 at 10.03 s, the body frame 747 ("de pesos")
 COVER = ('163718', 10.03, ['AÑO NUEVO', 'AUTO NUEVO'], 'FORD FOCUS', 300)
-MUSIC = ('/root/focus/mus/innerbloom.wav', 62.90)       # RUFUS DU SOL Innerbloom (Nahuel's upload ea66fe5b), kick lands when the body starts
+# 2026-12-29 Nahuel: no music in this one (the car is running in every take and the song fought with the engine and the voice);
+# only Alejandro's take audio with the natural engine sound. v1 used RUFUS DU SOL Innerbloom from 62.90 s (upload ea66fe5b).
+MUSIC = None
 
 def check():
     for c, a, b, ps in SEGS: assert abs(sum(p[2] for p in ps) - (b - a)) < 0.02, (c, a, b, sum(p[2] for p in ps))
@@ -122,7 +124,14 @@ def cover():
 
 def mix():
     """voice as recorded (static gain per take) + music at one constant level (no ducking, no swells), whole thing to -14 LUFS."""
-    v, sr = sf.read('voice.wav'); mf, m0 = MUSIC
+    v, sr = sf.read('voice.wav')
+    if MUSIC is None:                                       # voice only (with the take's own engine sound), cover silent
+        y = np.concatenate([np.zeros((int(0.5 * sr), v.shape[1])), v])
+        sf.write('mix_raw.wav', y, sr, subtype='PCM_24'); li, tp = lufs('mix_raw.wav')
+        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', 'mix_raw.wav', '-af', f'volume={-14.0 - li:.2f}dB,alimiter=limit=0.89:level=disabled:attack=2:release=60',
+                        '-ar', '48000', '-c:a', 'pcm_s24le', 'mix.wav'], check=True)
+        print('voice only', li, tp, '->', lufs('mix.wav')); return
+    mf, m0 = MUSIC
     m, msr = sf.read(mf); assert msr == sr
     cov = 0.5; n = len(v) + int(cov * sr)
     mm = m[int(m0 * sr):int(m0 * sr) + n]
