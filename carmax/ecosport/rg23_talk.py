@@ -35,9 +35,10 @@ UNITS = [
     [('r14', 25 / 24, 66, 1.0, 1.0, 1.0, 0.5, 0.5), ('r14', 91 / 24, 31, 1.0, 1.12, 1.14, 0.56, 0.36)],
     [6, 4, 3, 3]),            # Tu amigo se compra una chata | y la vive presumiendo? | (Bueno, sin subtitulo) Mira con esta | le podes competir
   U(('r15', 16 / 24, 5.66),
-    [('r15', 16 / 24, 71, 1.0, 1.0, 1.04, 0.5, 0.4), ('r13', 0.0, 27, 0.75, 1.0, 1.06, 0.5, 0.5, 'interp'),
+    [('r15', 16 / 24, 71, 1.0, 1.0, 1.04, 0.5, 0.4), ('r13', 0.0, 27, 0.51, 1.0, 1.06, 0.5, 0.5, 'interp'),
      ('p03', 0, 22, 1.0, 1.45, 1.58, 0.58, 0.80)],
     [6, 5, 3]),               # Esta Ranger es del ano 2023 | tiene un motor 2.2 turbo | y es automatica
+                              # r13 solo hasta 0.58 s: desde el cuadro 15 (0.625 s) la puerta refleja una persona (cabeza + remera a rayas)
   U(('r16', 17 / 24, 4.80),
     [('r10', 0.30, 32, 1.0, 1.0, 1.05, 0.5, 0.6), ('r07', 0.0, 17, 1.0, 1.0, 1.04, 0.5, 0.5),
      ('p08', 0, 15, 1.0, 1.55, 1.66, 0.38, 0.44), ('r16', 81 / 24, 34, 1.0, 1.0, 1.03, 0.5, 0.35)],

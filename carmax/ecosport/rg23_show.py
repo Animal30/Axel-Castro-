@@ -2,13 +2,14 @@
 Mismo look que el showcase de la Nivus (nivus_music.py): grade cine, flash en el primer corte, cortes en los golpes de cada cancion.
 Portada (12 cuadros): el final de r08 (frente 3/4 entero bajo el cartel de CarMax, solo la camioneta) con FORD / RANGER abajo, sobre
 la vereda; el cuerpo arranca con esa misma toma y termina en el cuadro de la portada (feedback-cover-first-shot).
-Orden: frente, rueda, insignia 2.2, costado, estribo, volante, asientos traseros y la cola al final. La toma de la pantalla (r02)
-no va: el tablero queda casi negro (la camara expuso para el parabrisas) y la pantalla refleja la silueta del que filma (3.4-4.4 s).
+Orden: frente, rueda, insignia 2.2, estribo, volante, asientos traseros y la cola al final. No van: la pantalla (r02: el tablero
+queda casi negro y la pantalla refleja la silueta del que filma, 3.4-4.4 s) ni el costado (r12 5-7.4: la ventanilla delantera
+refleja la cara del que filma 5.3-6.0 s y del otro lado de la calle hay gente chiquita, una detras del auto naranja desde 7.1 s).
 Clips: Drive 1z8SJvtNYIjgQe9Q7-Xlkt-Rgww51uh4K (ids en rg23_ids.txt), 2160x3840 a 24 fps: el video sale a 24 fps; las tomas que
 necesitan camara lenta (insignia, cola) van con cuadros interpolados (minterpolate).
 Personas (detector cada 0.1 s + a ojo, 28/12): r12 tiene una moto con dos personas en el borde izquierdo (1.5-2.0 s), gente lejos en
-la vereda (3.2-4.3, 7.5-8.8 s) -> solo 0-1.35 y 5.0-7.4; r11 refleja al que filma en el portón hasta 2.1 s (no se usa); r13 refleja
-algo en la puerta desde 0.9 s -> solo 0-0.84; r09 refleja la mano y el celular en el cromado (no se usa); r05 tiene gente afuera
+la vereda (3.2-4.3, 7.5-8.8 s) -> solo 0-1.35 y 5.0-7.4; r11 refleja al que filma en el portón hasta 2.1 s (no se usa); r13: desde 0.625 s la puerta
+refleja a una persona (cabeza y remera a rayas) -> solo 0-0.58; r09 refleja la mano y el celular en el cromado (no se usa); r05 tiene gente afuera
 (no se usa). r08 0-0.9 marca el reflejo del espejo en el guardabarros (no es una persona).
   RAW=<r01..r17.mp4> MUS=<thunder.mp3 seven.mp3 devil.mp3> WORK=<dir> python3 rg23_show.py <thunder|seven|devil> all|cover|cut|final|info [salida.mp4]
 """
@@ -24,7 +25,7 @@ CY = int(os.environ.get('CY', 1330))       # titulo abajo, sobre la vereda
 SHOT = {
     'portada':  ('r08', None, 1.00, END, 0.00, (0.5, 0.5)),    # se aleja del frente hasta la camioneta entera bajo el cartel
     'llanta':   ('r10', 1.00, 1.00, 4.80, 0.03, (0.5, 0.5)),    # rueda delantera -> guardabarros y cartel (antes del reflejo del sol)
-    'insignia': ('r13', 0.00, 1.00, 0.84, 0.03, (0.5, 0.5)),    # 2.2 / 6 AUTO (limpio hasta 0.84 s)
+    'insignia': ('r13', 0.00, 1.00, 0.58, 0.03, (0.5, 0.5)),    # 2.2 / 6 AUTO (limpio hasta 0.58 s, despues refleja a alguien)
     'costado':  ('r12', 5.00, 1.00, 7.40, 0.02, (0.5, 0.5)),    # costado con el estribo, caminando hacia el frente
     'estribo':  ('r07', 0.00, 1.00, 2.25, 0.03, (0.5, 0.5)),    # estribo y umbral RANGER
     'volante':  ('r03', 1.20, 1.00, 7.40, 0.02, (0.5, 0.5)),    # logo Ford -> volante entero y tablero
@@ -34,15 +35,15 @@ SHOT = {
 }
 # sombras levantadas antes del grade, por toma (la pantalla r02 las necesitaba; quedo afuera, ver arriba)
 LIFT = {'pantalla': "curves=all='0/0 0.12/0.2 0.35/0.48 0.7/0.8 1/1',"}
-ORDER = ['portada', 'llanta', 'insignia', 'costado', 'estribo', 'volante', 'asientos', 'cola']
+ORDER = ['portada', 'llanta', 'insignia', 'estribo', 'volante', 'asientos', 'cola']
 # cancion: preview de Deezer (30 s), periodo de tiempo P y fase, primer corte c0 (golpe fuerte), tiempos por toma
 SONGS = {
     # AC/DC "Thunderstruck" (92720102): 133.4 BPM, acentos en 6.56 / 8.36 / 9.26; el primer corte cae en el acento de 6.56
-    'thunder': dict(f='thunder.mp3', P=0.44991, c0=6.56, beats=[8, 5, 3, 5, 4, 6, 6, 4], fade=0.8),
-    # The White Stripes "Seven Nation Army" (1153182282): 125.0 BPM; golpe grande a los 14.80 s = inicio del estribo
-    'seven': dict(f='seven.mp3', P=0.47983, c0=5.20, beats=[8, 4, 3, 5, 4, 6, 6, 4], fade=0.8),
+    'thunder': dict(f='thunder.mp3', P=0.44991, c0=6.56, beats=[8, 6, 2, 5, 7, 7, 4], fade=0.8),
+    # The White Stripes "Seven Nation Army" (1153182282): 125.0 BPM; golpe grande a los 14.80 s = inicio del volante
+    'seven': dict(f='seven.mp3', P=0.47983, c0=5.20, beats=[8, 6, 2, 4, 6, 6, 4], fade=0.8),
     # Hippie Sabotage "Devil Eyes" (3693115182): 150 BPM (medio tiempo 75); el bajo entra a los 9.72 s, sobre la primera toma
-    'devil': dict(f='devil.mp3', P=0.39989, c0=9.72, beats=[8, 6, 3, 5, 5, 7, 7, 4], fade=0.6),
+    'devil': dict(f='devil.mp3', P=0.39989, c0=9.72, beats=[8, 7, 2, 5, 7, 7, 4], fade=0.6),
 }
 def cut_frames(song):
     s = SONGS[song]; T0 = s['c0'] - LEAD / FPS; c, k = [], 0
