@@ -9,7 +9,7 @@ import numpy as np, soundfile as sf
 from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(HERE, '..', 'audi-q3-comparacion'))
 from fkit import (W, H, FPS, AUD, OUTRO, nfr, piece, grade, src, still, seg_words, schunk, draw_caption, glass_card, icon_pin, lufs, COH)
-from q3kit import hook_title
+from q3kit import hook_title, gold_text, white_line
 
 T = lambda d: (None, None, d, 1.0, False)                   # talking, in sync with its own audio
 B = lambda c, s, d, sp=1.0, rev=False: (c, s, d, sp, rev)    # b-roll
@@ -39,7 +39,7 @@ COH.update({('ford', 'focus'), ('102.000', 'km'), ('segunda', 'mano'), ('freno',
             ('climatizador', 'bizona'), ('velocidad', 'crucero'), ('2', 'litros'), ('170', 'caballos'), ('19', 'millones'), ('millones', 'y'),
             ('y', 'medio'), ('base', 'de'), ('de', 'volvo'), ('correa', 'de'), ('de', 'distribución'), ('terrible', 'nave'), ('a', 'cadena'), ('tapizado', 'de'), ('de', 'cuero'), ('un', 'auto')})
 # cover 2026-12-29 (Nahuel picked the exact moment): price take 163718 at 10.03 s, the body frame 747 ("de pesos")
-COVER = ('163718', 10.03, 'ARRANCÁ EL AÑO CON UNA', 'TERRIBLE NAVE', 'FORD FOCUS 2017', 330)
+COVER = ('163718', 10.03, ['AÑO NUEVO', 'AUTO NUEVO'], 'FORD FOCUS', 300)
 MUSIC = ('/root/focus/mus/innerbloom.wav', 62.90)       # RUFUS DU SOL Innerbloom (Nahuel's upload ea66fe5b), kick lands when the body starts
 
 def check():
@@ -111,9 +111,11 @@ def render():
     enc.stdin.close(); enc.wait(); dec.stdout.close(); dec.kill(); dec.wait(); print('total', round(total, 3), 'frames', n)
 
 def cover():
-    c, t, top, big, sub, y = COVER; y = int(os.environ.get('CY', y))
-    img = still(c, t).convert('RGBA')
-    lay, bot = hook_title(top, big, sub, y=y, big_size=int(os.environ.get('CS', 190)))
+    """2026-12-29 (Nahuel): "AÑO NUEVO / AUTO NUEVO" in two big gold lines, "FORD FOCUS" in white under them, over the frame he picked."""
+    c, t, lines, sub, y = COVER; y = int(os.environ.get('CY', y)); size = int(os.environ.get('CS', 148))
+    img = still(c, t).convert('RGBA'); lay = Image.new('RGBA', (W, H), (0, 0, 0, 0)); yy = y
+    for ln in lines: yy = gold_text(lay, ln, yy, size)[3] + 18
+    bot = white_line(lay, sub, yy + 8, 50, tr=14, font='SemiBold')
     img.alpha_composite(lay); img.convert('RGB').save('portada.png'); print('title bottom', bot)
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-loop', '1', '-i', 'portada.png', '-t', '0.5', '-r', str(FPS),
                     '-vf', 'scale=out_color_matrix=bt709,format=yuv420p', '-c:v', 'libx264', '-crf', '14', 'cover.mp4'], check=True)
