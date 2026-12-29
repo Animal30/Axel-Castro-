@@ -18,6 +18,8 @@ uso: DN=1 RAW=<clips> TX=<json scribe> WORK=<dir> python3 cor_v2.py cut | render
          La portada vieja era el mismo cuadro que la del showcase. Titulo al 88 %: entre el cartel y la cabeza de Nahuel)
      v4 (2026-12-29, asientos de cuero): V=4 ... piece 2 1 pieces/v02_1s.mp4, cut.mov con esa pieza en lugar de v02_1 + v02_2,
          V=4 ... render, ... mux SALIDA.mp4 (desde cero: V=4 ... cut, render y final como arriba)
+     v5 y v6 igual: V=6 ... piece 1 2 pieces/v6_01_2.mp4 (el panel central con la cámara quieta, necesita opencv), cut.mov con la lista
+         de piezas de la v5 cambiando v5_01_2 por v6_01_2, V=6 ... render, ... mux SALIDA.mp4
 """
 import os, sys, json, subprocess, numpy as np, soundfile as sf
 import cor_talk as C
@@ -60,8 +62,52 @@ NEW4 = [NEW[0], NEW[1], U(NEW[2]['aud'], [NEW[2]['vid'][0], ('k11S', 0.30, 77 / 
 NEW5 = [NEW[0], U(NEW[1]['aud'], [('k01F', 1.0, 79 / 30, 1.0, 0.02 * 79 / 104), ('k13B', 3.1, 29 / 30, 1.0, 0.02), ('k11I', 0.0, 70 / 30, 1.0, 0.02),
                                   NEW[1]['vid'][2]]),
         U(NEW[2]['aud'], [NEW[2]['vid'][0], ('k10S', 0.3, 77 / 30, 1.0, 0.02)] + NEW[2]['vid'][3:]), NEW[3]]
+# v6 (2026-12-29, Nahuel sobre la v5): la toma de "un interior cómodo" (k11I: volante, puerta y asiento) "es horrible"; pidió una que
+# enfoque más directo el panel delantero (o una de afuera), bien centrada, que la cámara no se mueva tanto y en HD. Ahora: k11 desde
+# 3.9 s, el panel central entre los dos asientos delanteros, ventana 1246x2215 debajo del parabrisas (por la calle pasan motos, un taxi y
+# gente casi todo el tiempo) que sigue el paneo de la toma cuadro a cuadro (phaseCorrelate del interior): el tablero queda quieto y solo
+# queda el empuje suave de siempre. Mismo largo (70 cuadros), mismos cortes y mismo audio que la v5.
+TRACK = {'k11T': ('k11', 1246, 1246 * 16 / 9, 792, 1600)}   # nombre: (toma, ancho, alto, x, y) en el primer cuadro; después la ventana sigue
+# a la toma (en 70 cuadros va 776 px a la izquierda y baja hasta 25 px: por eso 1246 de ancho y arriba en 1600, debajo de la calle)
+def track_path(clip, n0, nf, w, h, x, y):
+    """centro de la ventana en cada cuadro (4K, bordes de pixel), siguiendo el tablero y la consola: mediana del flujo óptico (Lucas-Kanade)
+    de sus esquinas, a media resolución. (Con phaseCorrelate de toda la ventana quedaba ~1 px/cuadro de deriva: mezcla el cuero de los
+    asientos, que está más cerca y se corre más, con el tablero.)"""
+    import cv2
+    raw = subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', f'{RAW}/{clip}.mp4', '-vf', f'select=between(n\\,{n0}\\,{n0 + nf - 1}),scale=1080:1920',
+                          '-fps_mode', 'passthrough', '-pix_fmt', 'gray', '-f', 'rawvideo', '-'], check=True, capture_output=True).stdout
+    fr = np.frombuffer(raw, np.uint8).reshape(-1, 1920, 1080); c = [np.array([(x + w / 2) / 2, (y + h / 2) / 2])]
+    for i in range(1, nf):
+        cx, cy = c[-1]; mask = np.zeros((1920, 1080), np.uint8)
+        mask[int(cy - h / 4):int(cy + h / 4 * 0.3), int(cx - w / 4 * 0.6):int(cx + w / 4 * 0.6)] = 255   # tablero + consola: 60 % central, 65 % de arriba
+        p0 = cv2.goodFeaturesToTrack(fr[i - 1], 400, 0.01, 8, mask=mask)
+        p1, st, _ = cv2.calcOpticalFlowPyrLK(fr[i - 1], fr[i], p0, None, winSize=(31, 31), maxLevel=3)
+        c.append(c[-1] + np.median((p1 - p0)[st[:, 0] == 1].reshape(-1, 2), axis=0))
+    return np.array([x + w / 2, y + h / 2]) + 2 * (np.array(c) - c[0])
+def piece_track(out, name, ss, d, speed=1.0, push=0.02):
+    """como piece_crop, pero la ventana sigue el paneo (cámara quieta) y el recorte es subpixel (cv2.warpAffine, Lanczos)"""
+    import cv2
+    clip, w, h, x, y = TRACK[name]; n0 = round(ss * FPS); nf = round(d * FPS); P = track_path(clip, n0, nf, w, h, x, y)
+    SW, SH = 2160, 3840
+    assert all(P[:, 0] - w / 2 >= 0) and all(P[:, 0] + w / 2 <= SW) and all(P[:, 1] - h / 2 >= 0) and all(P[:, 1] + h / 2 <= SH), 'ventana fuera del cuadro'
+    src = subprocess.Popen(['ffmpeg', '-loglevel', 'error', '-i', f'{RAW}/{clip}.mp4', '-vf', f'select=between(n\\,{n0}\\,{n0 + nf - 1})',
+                            '-fps_mode', 'passthrough', '-pix_fmt', 'yuv444p', '-f', 'rawvideo', '-'], stdout=subprocess.PIPE)
+    enc = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'yuv444p', '-s', '1080x1920', '-r', str(FPS), '-i', '-',
+                            '-vf', f'setparams=range=tv:color_primaries=bt709:color_trc=bt709:colorspace=bt709,{GRADE},format=yuv420p',
+                            '-frames:v', str(nf), '-c:v', 'libx264', '-crf', '12', '-preset', 'fast', '-r', str(FPS), out], stdin=subprocess.PIPE)
+    for i in range(nf):
+        f = np.frombuffer(src.stdout.read(SW * SH * 3), np.uint8).reshape(3, SH, SW)
+        k = w / (1 + push * min(i / nf, 1)) / 1080           # px de fuente por px de salida (empuje al centro, igual que piece_crop)
+        cx, cy = P[i]
+        M = np.float32([[k, 0, cx - 0.5 + (0.5 - 540) * k], [0, k, cy - 0.5 + (0.5 - 960) * k]])   # salida -> fuente
+        enc.stdin.write(b''.join(cv2.warpAffine(p, M, (1080, 1920), flags=cv2.INTER_LANCZOS4 | cv2.WARP_INVERSE_MAP,
+                                                borderMode=cv2.BORDER_REPLICATE).tobytes() for p in f))
+    src.stdout.close(); src.wait(); enc.stdin.close(); assert enc.wait() == 0
+C.piece = lambda out, clip, ss, d, speed=1.0, push=0.05: (piece_crop if clip in CROP else piece_track if clip in TRACK else _piece)(out, clip, ss, d, speed, push)
+NEW6 = [NEW5[0], U(NEW5[1]['aud'], NEW5[1]['vid'][:2] + [('k11T', 3.9, 70 / 30, 1.0, 0.02)] + NEW5[1]['vid'][3:]), NEW5[2], NEW5[3]]
 if os.environ.get('V') == '4': NEW = NEW4
 elif os.environ.get('V') == '5': NEW = NEW5
+elif os.environ.get('V') == '6': NEW = NEW6
 S = 17.39            # empalme viejo -> nuevo (s del video final): pausa entre "cuidado." y "Como"
 XF = 0.04            # cruce del empalme
 def run(cmd): subprocess.run(cmd, check=True)
