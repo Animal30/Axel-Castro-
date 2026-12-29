@@ -9,8 +9,11 @@ Clips: Drive 1z8SJvtNYIjgQe9Q7-Xlkt-Rgww51uh4K (ids en rg23_ids.txt), 2160x3840 
 necesitan camara lenta (insignia, cola) van con cuadros interpolados (minterpolate).
 Personas (detector cada 0.1 s + a ojo, 28/12): r12 tiene una moto con dos personas en el borde izquierdo (1.5-2.0 s), gente lejos en
 la vereda (3.2-4.3, 7.5-8.8 s) -> solo 0-1.35 y 5.0-7.4; r11 refleja al que filma en el portón hasta 2.1 s (no se usa); r13: desde 0.625 s la puerta
-refleja a una persona (cabeza y remera a rayas) -> solo 0-0.58; r09 refleja la mano y el celular en el cromado (no se usa); r05 tiene gente afuera
-(no se usa). r08 0-0.9 marca el reflejo del espejo en el guardabarros (no es una persona).
+refleja a una persona (cabeza y remera a rayas) -> solo 0-0.58, y antes el cromado refleja la mano y una pierna
+de quien filma -> se usa r13c (retocado con rg23_r13_clean.py); r09 refleja la mano y el celular en el cromado (no se usa); r05 tiene gente afuera
+(no se usa). r08 0-0.9 marca el reflejo del espejo en el guardabarros (no es una persona); desde 2.5 s, adentro del local,
+hay una persona parada detras de una caja blanca -> se usa r08c (retocado con rg23_r08_clean.py), tambien para la portada.
+r03 (volante): desde 3.3 s entra abajo a la derecha el jean de quien filma -> la toma termina en 3.25 s.
   RAW=<r01..r17.mp4> MUS=<thunder.mp3 seven.mp3 devil.mp3> WORK=<dir> python3 rg23_show.py <thunder|seven|devil> all|cover|cut|final|info [salida.mp4]
 """
 import os, sys, subprocess
@@ -23,12 +26,12 @@ END = float(os.environ.get('END', 4.75))   # segundo de r08 donde termina la pri
 CY = int(os.environ.get('CY', 1330))       # titulo abajo, sobre la vereda
 # nombre: (clip, inicio, zoom base, fin limpio, empuje, ancla)
 SHOT = {
-    'portada':  ('r08', None, 1.00, END, 0.00, (0.5, 0.5)),    # se aleja del frente hasta la camioneta entera bajo el cartel
+    'portada':  ('r08c', None, 1.00, END, 0.00, (0.5, 0.5)),   # se aleja del frente hasta la camioneta entera bajo el cartel (r08c: sin la persona del local)
     'llanta':   ('r10', 1.00, 1.00, 4.80, 0.03, (0.5, 0.5)),    # rueda delantera -> guardabarros y cartel (antes del reflejo del sol)
-    'insignia': ('r13', 0.00, 1.00, 0.58, 0.03, (0.5, 0.5)),    # 2.2 / 6 AUTO (limpio hasta 0.58 s, despues refleja a alguien)
+    'insignia': ('r13c', 0.00, 1.00, 0.58, 0.03, (0.5, 0.5)),   # 2.2 / 6 AUTO: r13 retocado (rg23_r13_clean.py), hasta 0.58 s
     'costado':  ('r12', 5.00, 1.00, 7.40, 0.02, (0.5, 0.5)),    # costado con el estribo, caminando hacia el frente
     'estribo':  ('r07', 0.00, 1.00, 2.25, 0.03, (0.5, 0.5)),    # estribo y umbral RANGER
-    'volante':  ('r03', 1.20, 1.00, 7.40, 0.02, (0.5, 0.5)),    # logo Ford -> volante entero y tablero
+    'volante':  ('r03', None, 1.00, 3.25, 0.02, (0.5, 0.5)),    # logo Ford -> volante entero (desde 3.3 s entra el jean de quien filma abajo a la derecha)
     'pantalla': ('r02', 2.20, 1.00, 4.45, 0.03, (0.5, 0.5)),    # tablero y pantalla
     'asientos': ('r06', 0.25, 1.00, 4.50, 0.03, (0.5, 0.5)),    # asientos traseros
     'cola':     ('r12', 0.00, 1.00, 1.35, 0.02, (0.5, 0.5)),    # 3/4 trasero con la optica: cierra el video
@@ -55,7 +58,7 @@ def plan(song):
     T0, fr = cut_frames(song); out = []
     for i, (name, (a, b)) in enumerate(zip(ORDER, fr)):
         clip, ss, base, end, push, anchor = SHOT[name]; nf = b - a; d = nf / FPS
-        if name == 'portada': sp = 1.0; ss = end - d
+        if ss is None: sp = 1.0; ss = end - d   # sin inicio fijo: la toma termina en su fin limpio
         else: sp = min(1.0, (end - ss) / d)
         assert ss >= 0 and sp >= 0.55, (name, ss, sp)
         out.append(dict(i=i, name=name, clip=clip, ss=round(ss, 4), nf=nf, d=d, speed=round(sp, 4), base=base, push=push,
@@ -77,7 +80,7 @@ def cover():
     from PIL import Image
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import car_show
     p = dict(anchor=(0.5, 0.5), base=1.0, push=0.0, d=1.0); t = END - 1 / FPS
-    raw = subprocess.check_output(['ffmpeg', '-loglevel', 'error', '-ss', f'{t - 0.002:.4f}', '-i', f'{RAW}/r08.mp4', '-map', '0:v:0',
+    raw = subprocess.check_output(['ffmpeg', '-loglevel', 'error', '-ss', f'{t - 0.002:.4f}', '-i', f'{RAW}/r08c.mp4', '-map', '0:v:0',
                                    '-vf', chain(p), '-frames:v', '1', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'])
     img = Image.frombytes('RGB', (W, H), raw).convert('RGBA'); img.convert('RGB').save(f'{WORK}/cover_clean.png')
     car_show.refined_title(img, 'FORD', 'RANGER', CY); img.convert('RGB').save(f'{WORK}/cover.png')
