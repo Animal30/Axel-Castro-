@@ -38,7 +38,8 @@ REPL = {'163254': [(['que', 'mejor'], ['Qué', 'mejor']), (['un', 'terrible'], [
 COH.update({('ford', 'focus'), ('102.000', 'km'), ('segunda', 'mano'), ('freno', 'a'), ('a', 'disco'), ('cuatro', 'ruedas'), ('faros', 'antiniebla'),
             ('climatizador', 'bizona'), ('velocidad', 'crucero'), ('2', 'litros'), ('170', 'caballos'), ('19', 'millones'), ('millones', 'y'),
             ('y', 'medio'), ('base', 'de'), ('de', 'volvo'), ('correa', 'de'), ('de', 'distribución'), ('terrible', 'nave'), ('a', 'cadena'), ('tapizado', 'de'), ('de', 'cuero'), ('un', 'auto')})
-COVER = ('f203200', 0, 'ARRANCÁ EL AÑO CON UNA', 'TERRIBLE NAVE', 'FORD FOCUS 2017', 330)
+# cover 2026-12-29 (Nahuel picked the exact moment): price take 163718 at 10.03 s, the body frame 747 ("de pesos")
+COVER = ('163718', 10.03, 'ARRANCÁ EL AÑO CON UNA', 'TERRIBLE NAVE', 'FORD FOCUS 2017', 330)
 MUSIC = ('/root/focus/mus/innerbloom.wav', 62.90)       # RUFUS DU SOL Innerbloom (Nahuel's upload ea66fe5b), kick lands when the body starts
 
 def check():
