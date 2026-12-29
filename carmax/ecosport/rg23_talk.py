@@ -2,7 +2,8 @@
 Clips: carpeta de Drive 1z8SJvtNYIjgQe9Q7-Xlkt-Rgww51uh4K ordenada por nombre = r01..r17 (ids en rg23_ids.txt), 2160x3840 a 24 fps
 (exportes del editor de DJI): el video sale a 24 fps, sin cuadros repetidos.
 - gancho r14: Nahuel parado en el estribo con la puerta abierta ("Tu amigo se compra una chata y la vive presumiendo? Bueno, mira,
-  con esta le podes competir"); la portada es un cuadro de esa misma toma (1.875 s) y el video arranca con ella (feedback-cover-first-shot).
+  con esta le podes competir"); la portada es un cuadro de esa misma toma (cuadro 53, 2.208 s, elegido por Nahuel) y el video arranca con ella
+  (feedback-cover-first-shot).
 - r15 caminando al lado: ano 2023, motor 2.2 turbo (insert: insignia 2.2 de r13) y automatica (insert: foto de la palanca P R N D S).
 - r16 sin el segundo "Esta Ranger": cuatro gomas nuevas (r10 rueda), estribo (r07), lona (foto de la caja con la lona: no hay video de
   la lona), y vuelve a Nahuel en "y solo 87.000 km".
@@ -120,7 +121,8 @@ def render():
         img = Image.frombytes('RGB', (W, H), raw).convert('RGBA'); draw_caption(img, groups, i / FPS)
         enc.stdin.write(img.convert('RGB').tobytes())
     enc.stdin.close(); enc.wait(); dec.stdout.close(); dec.kill(); dec.wait()
-CT = float(os.environ.get('CT', 45 / 24))    # cuadro de la portada (r14)
+CT = float(os.environ.get('CT', 53 / 24))    # cuadro de la portada (r14): el 53, que Nahuel eligio con una captura del video
+                                             # (29/12, el cuadro 40 del video final, en 0:01); antes era el 45
 CY = int(os.environ.get('CY', 1270))         # arriba del titulo: abajo, sobre el capot y la puerta (arriba esta el cartel)
 def cover():
     import car_show
