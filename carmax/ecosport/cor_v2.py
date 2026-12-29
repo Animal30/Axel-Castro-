@@ -39,18 +39,29 @@ C.FIX.update({'compras': 'comprás', 'sabes': 'sabés', 'Envíame': 'Enviame', '
 # la puerta (k08). "Cuando hablo de un lugar específico del auto, se tiene que mostrar esa parte": ahora va una sola toma de los
 # asientos de cuero, k11 recortado al asiento del conductor (ventana 864x1536 de la mitad de abajo del 4K: deja afuera el parabrisas,
 # por donde pasa gente), 77 cuadros = 42 + 35 de antes, así todo lo demás (tiempos, subtítulos, audio) queda igual. V=4 lo activa.
-CROP = {'k11S': ('k11', 864, 1536, 448, 2304)}     # nombre: (toma, ancho, alto, x, y) en la fuente 2160x3840
+CROP = {'k11S': ('k11', 864, 1536, 448, 2304),     # nombre: (toma, ancho, alto, x, y) en la fuente 2160x3840
+        'k10S': ('k10', 1400, 2490, 380, 1350),    # v5: asiento trasero sin la ventana (por la ventana se ve un motociclista y un conductor)
+        'k13B': ('k13', 960, 1707, 680, 1027),     # v5: logo DUAL VVT-i; desde 3.1 s (antes la puerta refleja las piernas de quien filmo)
+        'k11I': ('k11', 1260, 2240, 300, 1600)}    # v5: interior (volante, puerta, asiento) sin el parabrisas
 def piece_crop(out, name, ss, d, speed=1.0, push=0.02):
     clip, w, h, x, y = CROP[name]; nf = round(d * FPS); D = nf / FPS
     vf = (f"trim={ss}:{ss + d * speed + 0.3},setpts=(PTS-STARTPTS)/{speed},fps={FPS},crop={w}:{h}:{x}:{y},scale=1080:1920:flags=lanczos,"
-          f"unsharp=5:5:0.4:5:5:0,scale=w='trunc(1080*(1+{push}*min(t/{D},1))/2)*2':h=-2:eval=frame:flags=bicubic,crop=1080:1920,"
+          f"{'unsharp=5:5:0.4:5:5:0,' if w < 1080 else ''}scale=w='trunc(1080*(1+{push}*min(t/{D},1))/2)*2':h=-2:eval=frame:flags=bicubic,crop=1080:1920,"
           f"{GRADE},format=yuv420p")
     run(['ffmpeg', '-y', '-loglevel', 'error', '-i', f'{RAW}/{clip}.mp4', '-map', '0:v:0', '-vf', vf, '-an', '-frames:v', str(nf),
          '-c:v', 'libx264', '-crf', '12', '-preset', 'fast', '-r', str(FPS), out])
 _piece = C.piece
 C.piece = lambda out, clip, ss, d, speed=1.0, push=0.05: (piece_crop if clip in CROP else _piece)(out, clip, ss, d, speed, push)
 NEW4 = [NEW[0], NEW[1], U(NEW[2]['aud'], [NEW[2]['vid'][0], ('k11S', 0.30, 77 / 30, 1.0, 0.02)] + NEW[2]['vid'][3:]), NEW[3]]
+# v5 (2026-12-29, Nahuel sobre la v4): para "los asientos de cuero" quiere la toma de asientos del segundo 8 (k10, asiento trasero) y en
+# el segundo 8, donde dice "buena mecánica", otra parte del auto. Ahora: "buena mecánica," = logo DUAL VVT-i del motor (k13), "un interior
+# cómodo para ir con la familia" = interior k11 (volante, puerta y asiento), y k10 pasa a "los asientos de cuero". Cortes en el cuadro
+# en que cambia el subtitulo (medido en el video: 233 y 262, o sea 218 y 247 del cuerpo). k01 queda igual hasta su cuadro 79 (empuje escalado).
+NEW5 = [NEW[0], U(NEW[1]['aud'], [('k01F', 1.0, 79 / 30, 1.0, 0.02 * 79 / 104), ('k13B', 3.1, 29 / 30, 1.0, 0.02), ('k11I', 0.0, 70 / 30, 1.0, 0.02),
+                                  NEW[1]['vid'][2]]),
+        U(NEW[2]['aud'], [NEW[2]['vid'][0], ('k10S', 0.3, 77 / 30, 1.0, 0.02)] + NEW[2]['vid'][3:]), NEW[3]]
 if os.environ.get('V') == '4': NEW = NEW4
+elif os.environ.get('V') == '5': NEW = NEW5
 S = 17.39            # empalme viejo -> nuevo (s del video final): pausa entre "cuidado." y "Como"
 XF = 0.04            # cruce del empalme
 def run(cmd): subprocess.run(cmd, check=True)
