@@ -22,9 +22,13 @@ W, H, FPS = 1080, 1920, 24
 GRADE = 'eq=contrast=1.07:saturation=1.08:gamma=1.02,colorbalance=rs=0.012:bs=-0.012:rh=0.02:bh=-0.02,vignette=PI/9'
 OUTRO = '/mnt/project-files/carmax/outro-logo/carmax-logo-barrido-con-musica.mp4'
 UP = '/mnt/project-files/uploads/hearth/'
-SONGS = {   # nombre: (archivo, segundo de inicio)
+SONGS = {   # nombre: (archivo, segundo de inicio[, opciones: musl = LUFS de la musica, fade_out = s del fundido final])
     'unhinged': (UP + '2e563d51-384a-4b58-8a02-5573c5cde35f', 0.0),        # Masego "Unhinged" (Hilux SR presentando)
-    'backinblack': (os.environ.get('MUS', '.') + '/backinblack.mp3', 0.09),   # AC/DC "Back In Black", preview de Deezer 92720046
+    'backinblack': (os.environ.get('MUS', '.') + '/backinblack.mp3', 0.79,    # AC/DC "Back In Black", preview de Deezer 92720046
+                    dict(musl=-33, fade_out=0.15)),
+    # 29/12 Nahuel eligio Back In Black: musica mas baja (-33 LUFS en vez de -28) y que el "I'm back in black" del final no se corte.
+    # Desde 0.79 s del preview (antes 0.09) el "black" estirado (18.15-19.49 s del preview) termina justo cuando entra el logo;
+    # el "Yes, I'm back in black" siguiente arranca en 19.52, asi que no se puede correr mas sin cortar ese.
     'nightcall': (os.environ.get('MUS', '.') + '/nightcall.mp3', 0.07),       # Kavinsky "Nightcall", preview de Deezer 62496771
 }
 MUSL = float(os.environ.get('MUSL', -28))   # musica de fondo, nivel parejo (LUFS); la voz va a -14
@@ -136,13 +140,14 @@ def lufs(args):
     m = subprocess.run(['ffmpeg', '-hide_banner', '-nostats'] + args + ['-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True).stderr
     return float(m.split('Summary:')[1].split('I:')[1].split('LUFS')[0])
 def final(song, out):
-    path, s0 = SONGS[song]; _, total = starts(); body = 0.5 + total
+    path, s0, *rest = SONGS[song]; opt = rest[0] if rest else {}; _, total = starts(); body = 0.5 + total
+    musl = float(os.environ['MUSL']) if 'MUSL' in os.environ else opt.get('musl', MUSL); fo = opt.get('fade_out', 0.7)
     vg = -14 - lufs(['-i', 'cut.mov', '-map', '0:a'])
-    mg = MUSL - lufs(['-ss', f'{s0}', '-t', f'{body:.2f}', '-i', path, '-map', '0:a:0'])
+    mg = musl - lufs(['-ss', f'{s0}', '-t', f'{body:.2f}', '-i', path, '-map', '0:a:0'])
     fc = ('[0:v]setsar=1[c];[1:v]setsar=1[b];[3:v]setsar=1,fps=24,format=yuv420p[o];[c][b][o]concat=n=3:v=1:a=0[v];'
           '[0:a]aresample=48000,aformat=channel_layouts=stereo[ca];[2:a]aresample=48000,aformat=channel_layouts=stereo[ba];'
           f'[ca][ba]concat=n=2:v=0:a=1,volume={vg:.2f}dB,alimiter=limit=0.89:level=disabled,aresample=48000[vx];'
-          f'[4:a]aresample=48000,aformat=channel_layouts=stereo,volume={mg:.2f}dB,afade=t=in:d=0.3,afade=t=out:st={body - 0.7:.2f}:d=0.7,apad,atrim=0:{body:.4f}[m];'
+          f'[4:a]aresample=48000,aformat=channel_layouts=stereo,volume={mg:.2f}dB,afade=t=in:d=0.3,afade=t=out:st={body - fo:.3f}:d={fo},apad,atrim=0:{body:.4f}[m];'
           '[vx][m]amix=inputs=2:normalize=0:duration=first[mix];'
           '[3:a]aresample=48000,aformat=channel_layouts=stereo,loudnorm=I=-14:TP=-1.5,aresample=48000[oa];[mix][oa]concat=n=2:v=0:a=1[a]')
     run(['ffmpeg', '-y', '-loglevel', 'error', '-i', 'cover.mp4', '-i', 'body.mp4', '-i', 'cut.mov', '-i', OUTRO, '-ss', f'{s0}', '-t', f'{body + 1:.2f}', '-i', path,
