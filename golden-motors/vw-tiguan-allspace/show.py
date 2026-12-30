@@ -1,8 +1,10 @@
 """VW Tiguan (Allspace, 7 asientos) 2018 showcase (Golden Motors, 2026-12-29).
 Cover: 155206 at 3.0 s (whole front 3/4 in the showroom); the body opens on that same clip (the camera orbits to the side) over the
-song's intro, and the beat drops on the VW badge pull-back. Then the front (headlight), wheel, side pass, interior (wheel, climate
-panel + DSG lever, the three rows from the boot), the open boot, the TSI badge and, last, the photo of the whole car from the rear
-with the address card (no logo outro, no fade to black).
+song's intro, and the beat drops on the VW badge pull-back. Then the front 3/4, wheel -> side, interior (wheel, climate panel + DSG
+lever, the three rows from the boot), the open boot, the TSI badge and, last, the sharp photo of the whole car from the front with
+the headlights on and the address card (no logo outro, no fade to black). v2 2026-12-30 (Nahuel): the low front shot starts later
+(the car was cut at its start), ÚNICO DUEÑO moved off the wheel onto the whole car, climatizador and DSG are separate labels at
+separate moments, and the blurry rear photo f204304 at the end was replaced.
 Music: Surfaces "Sunday Best" (Deezer preview 2493802811, 112 BPM) from 0 s, in one pass: drop at 3.678 s, beats every 0.5358 s.
 Labels only for what Renzo says on camera (2018, 121.000 km, único dueño, crucero, climatizador, DSG de 6, 7 asientos, 1.4 turbo nafta).
 python3 show.py pieces|cover|render|mix|final out.mp4     (work folder gen_show/, footage: see tkit.py)"""
@@ -19,18 +21,20 @@ COVER_S = 0.5
 DROP, PER = 3.678, 0.5358
 def beat(k): return DROP + k * PER
 
-# clip, source start, beats (0 = until the drop), reversed, label lines (white, gold), label y, speed
+# clip, source start, beats (0 = until the drop), reversed, labels, label y, speed
+# labels: None, 'END', or a list of (lines, t0, t1) in seconds from the shot start (t1 None = to the end of the shot).
+# Nahuel 2026-12-30: two different features never stacked one under the other; each gets its own moment, one big white line.
 SHOTS = [
-    ('155206', 3.00, 0, False, None, 0, 1.0),                                   # the cover frame, then the orbit toward the side (song intro)
+    ('155206', 3.00, 0, False, [(['ÚNICO DUEÑO'], 1.05, None)], 330, 1.0),     # the cover frame, then the orbit toward the side (whole car)
     ('155304', 0.00, 5, False, None, 0, 1.0),                                   # DROP: VW badge, pull back to the whole front
-    ('155252', 1.40, 6, False, ['2018', '121.000 KM'], 330, 1.0),               # low pass: headlight -> grille
-    ('155334', 0.30, 6, False, ['ÚNICO DUEÑO'], 330, 1.0),                      # wheel -> the whole side (155426 has a man behind the glass)
-    ('155524', 0.00, 4, False, ['VELOCIDAD', 'CRUCERO'], 330, 0.9),             # steering wheel with the cruise buttons (2.4 s clip, a bit slowed)
-    ('155532', 0.00, 6, False, ['CLIMATIZADOR', 'CAJA DSG DE 6'], 330, 1.0),    # screen -> climate panel -> DSG lever
-    ('160128', 4.60, 5, False, ['7 ASIENTOS'], 330, 1.0),                       # the three rows seen from the boot
+    ('155252', 3.60, 6, False, [(['2018'], 0.0, 1.5), (['121.000 KM'], 1.6, None)], 330, 1.0),   # front 3/4 -> the whole front
+    ('155334', 0.30, 6, False, None, 0, 1.0),                                   # wheel -> the whole side (155426 has a man behind the glass)
+    ('155524', 0.00, 4, False, [(['VELOCIDAD', 'CRUCERO'], 0.0, None)], 330, 0.9),   # steering wheel with the cruise buttons (2.4 s clip, a bit slowed)
+    ('155532', 0.00, 6, False, [(['CLIMATIZADOR'], 0.0, 1.15), (['CAJA DSG DE 6'], 1.25, None)], 330, 0.8),  # climate panel -> DSG lever -> dash
+    ('160128', 4.60, 5, False, [(['7 ASIENTOS'], 0.0, None)], 330, 1.0),       # the three rows seen from the boot
     ('160224', 0.20, 5, False, None, 0, 1.0),                                   # open boot -> side
-    ('154744', 0.00, 5, False, ['MOTOR 1.4', 'TURBO NAFTA'], 330, 1.0),         # TSI badge, pull back to the rear (outside, sun)
-    ('f204304', 0, 7, False, 'END', 0, 1.0),                                    # photo: the whole car from the rear + address card
+    ('154744', 0.00, 5, False, [(['MOTOR 1.4', 'TURBO NAFTA'], 0.0, None)], 330, 1.0),   # TSI badge, pull back to the rear (outside, sun)
+    ('f204309', 0, 7, False, 'END', 0, 1.0),                                    # sharp photo: the whole car from the front, headlights on + address card
 ]
 FLASH_AT = {1, 5, 8}
 KB = []; k = 0
@@ -69,17 +73,20 @@ def text_layer(t):
         if lab == 'END':                                              # stays to the last frame (no fade to black), address only
             p = ease((t - t0 - 0.9) / 0.6); a = int(255 * p)
             if a <= 0: continue
-            ey = int(os.environ.get('EY', 1420))
+            ey = int(os.environ.get('EY', 1440))
             spaced(d, ey + int((1 - p) * 24), 'OCTAVIO PINTO 3181', BF('ExtraBold', 120), WHITE, 4, a, 4)
             spaced(d, ey + 155, 'CÓRDOBA', BF('SemiBold', 56), GOLD, 14, a, 2)
             continue
-        p = ease((t - t0 - 0.15) / 0.35); q = 1 - ease((t - (t1 - 0.3)) / 0.25); a = int(255 * p * q)
-        if a <= 0: continue
-        y = ly + int((1 - p) * 26)
-        for k, ln in enumerate(lab):
-            sz = 140 if k == 0 else 92; f = BF('ExtraBold', sz)
-            while sum(d.textlength(ch, font=f) for ch in ln) + 3 * (len(ln) - 1) > 940: sz -= 4; f = BF('ExtraBold', sz)
-            spaced(d, y, ln, f, WHITE if k == 0 else GOLD, 3, a, 3); y += int(sz * 1.08)
+        for lines, a0, a1 in lab:
+            u0 = t0 + a0; u1 = t1 if a1 is None else t0 + a1
+            if not (u0 <= t < u1): continue
+            p = ease((t - u0 - (0.15 if a0 == 0 else 0.0)) / 0.35); q = 1 - ease((t - (u1 - 0.3)) / 0.25); a = int(255 * p * q)
+            if a <= 0: continue
+            y = ly + int((1 - p) * 26)
+            for k, ln in enumerate(lines):
+                sz = 140 if k == 0 else 92; f = BF('ExtraBold', sz)
+                while sum(d.textlength(ch, font=f) for ch in ln) + 3 * (len(ln) - 1) > 940: sz -= 4; f = BF('ExtraBold', sz)
+                spaced(d, y, ln, f, WHITE if k == 0 else GOLD, 3, a, 3); y += int(sz * 1.08)
     sh = lay.filter(ImageFilter.GaussianBlur(12)); sa = np.array(sh)[..., 3].astype(np.float32) * 0.5
     return lay, sa
 
