@@ -74,7 +74,12 @@ KNEE_WHEEL = dict(close=[(1080, 1920), (0, 1920)], grow=0, feather=5, key=None, 
 FILL_SCREEN = [
     {18: (596, 761, 0, 0), 19: (596, 761, 6, 5), 20: (596, 761, 8, 7), 22: (598, 760, 10, 8), 24: (602, 758, 11, 11),
      30: (603, 758, 12, 13), 34: (604, 751, 13, 14), 40: (605, 746, 13, 14), 44: (606, 752, 13, 25), 48: (607, 754, 12, 28),
-     50: (606, 754, 12, 28)}]
+     50: (606, 754, 12, 28)},
+    # un auto azul pasa por la calle y por su ventanilla se ve la cabeza de quien maneja (cuadros 88-94 de t15, ~20 px en 4K):
+    # elipse sobre la cara y el pelo (toda la ventanilla oscura), a ojo en la salida de la pieza; en el cuadro 95 ya no se ve
+    {27: (628, 788, 0, 0), 28: (588, 783, 18, 12), 29: (560, 780, 22, 13), 30: (513, 768, 26, 13), 31: (477, 767, 26, 13),
+     32: (441, 762, 24, 13), 33: (405, 757, 20, 12), 34: (368, 752, 20, 12), 35: (332, 748, 19, 12), 36: (295, 744, 18, 12),
+     37: (258, 740, 0, 0)}]
 def U(aud, vid, groups): return dict(aud=aud, vid=vid, groups=groups)
 UNITS = [
   U(('t02', 46 / 24, 6.86),   # "Hay dos" va debajo de la portada (ver cover()); el video arranca en el cuadro 46
