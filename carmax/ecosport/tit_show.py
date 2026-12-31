@@ -11,7 +11,8 @@ guardabarros refleja a quien filma 1.6-3.8 s -> la rueda va de 0 a 1.5; t12 la m
 (y las letras FIAT y la chapa su silueta) hasta ~3 s -> la cola son los ultimos 34 cuadros (3.125-4.5 s); t09 y t17 (letras FIAT de la parrilla, insignia 4x4 de la caja) reflejan a quien filma: no van;
 t18 y t20 tienen ciclistas y motos por las ventanillas: no van; t15 (pantalla): por el parabrisas una persona lejana desde el cuadro 76
 y la cabeza de quien maneja un auto que pasa (88-94) -> la misma ventana y el mismo relleno de la presentacion (screen()); t14 (volante):
-las rodillas de quien filma desde el cuadro ~52 -> todo lo que queda debajo del aro va a negro (knee()).
+las rodillas de quien filma desde el cuadro ~52 -> todo lo que queda debajo del aro va a negro (knee()); t08 (faro): quien filma se
+refleja en el paragolpes debajo del faro toda la toma -> t08c (tit_t08_clean.py, limpia los cuadros 0-47; el faro usa 0-46).
   RAW=<clips> MUS=<previews> WORK=<dir> python3 tit_show.py <cancion> info|cover|cut|final [salida.mp4]
 """
 import os, sys, subprocess
@@ -25,7 +26,7 @@ CY = int(os.environ.get('CY', 1350))        # arriba del titulo de la portada: c
 # nombre: (clip, inicio s, velocidad, fin limpio s, caja (x, y, ancho) en 4K o None, zoom final, ancla, eq)
 SHOT = {
     'frente':   ('t10', CT, 1.0, 6.10, None, 1.04, (0.5, 0.5), None),               # frente entero bajo el cartel, girando despacio
-    'faro':     ('t08', 0.0, 2.0, 2.45, None, 1.03, (0.5, 0.5), None),              # faro -> frente 3/4 con el cartel
+    'faro':     ('t08c', 0.0, 2.0, 1.96, None, 1.03, (0.5, 0.5), None),             # faro -> frente 3/4 con el cartel (t08c: sin el reflejo, cuadros 0-47)
     'costado':  ('t13', 2.6, 2.0, 7.00, None, 1.03, (0.6, 0.5), None),              # de la cola 3/4 al costado (antes de la moto)
     'rueda':    ('t11', 0.0, 1.0, 1.50, None, 1.04, (0.5, 0.5), None),              # llanta trasera (antes del reflejo)
     'insignia': ('t07', 1.0, 1.0, 6.00, (72, 1692, 1080), 1.06, (0.5, 0.5), None),   # 4x4 y espejo cromado; sin aclarar: hay un rayon arriba del 4x4
