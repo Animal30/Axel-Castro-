@@ -1,9 +1,9 @@
 # Isa Franco "2026 -> 2027" (31/12, Nahuel): replica del reel de Bajaj Dominar (IG DhnV7B5tqOF, 12.08 s, 24 fps):
 # "2026" en letras de puntos inclinado, entra la moto, se va el 6, se prende la luz de dia y su forma completa "2027",
-# frase abajo, despues "FELIZ AÑO NUEVO", glitch y logo blanco sobre negro. Misma musica y mismos tiempos que el original.
+# frase abajo, despues "FELIZ AÑO NUEVO", glitch y logo a color sobre blanco. Misma musica y mismos tiempos que el original.
 # Moto: Keller Quasar 250 (clip DJI 0595 frente a la vidriera de Isa Franco): vista de costado, la optica (barra de luz
 # arriba + carcasa rayada a la derecha) forma un 7. Movimiento real START -> 5.5 s, despues queda quieta como el original.
-# Uso: python3 build.py SRC_DIR REF.mp4 LOGO_BLANCO.png OUT.mp4   (ONLY=n,n,... renderiza solo esos cuadros para revisar)
+# Uso: python3 build.py SRC_DIR REF.mp4 isafranco-logo-final-video.png OUT.mp4   (ONLY=n,n,... renderiza solo esos cuadros para revisar)
 #   SRC_DIR: cuadros de 0595 desde 3.42 s escalados a 1080x1920 (ffmpeg -ss 3.40 -t 2.25 -i 0595.mp4 -vf scale=1080:1920
 #            -vsync 0 s_%03d.png) y despues limpiar.py (borra un reflejo gris con forma de persona en la vidriera).
 #            s_k es el cuadro (81+k)/23.976 s; s_051 = 5.5055 s es el cuadro final.
@@ -118,8 +118,12 @@ def light(img, on):
 def ease(u): u = min(max(u, 0), 1); return u * u * (3 - 2 * u)
 def s_of(t): return START + (END - START) * ease((t - 0.5) / 1.5)
 FZG = grade(fz)
-lg = Image.open(LOGO).convert('RGBA'); lg = lg.crop(lg.getbbox()); LW = 600
-lg = lg.resize((LW, int(lg.height * LW / lg.width)), Image.LANCZOS); LA = np.asarray(lg).astype(np.float32)[..., 3] / 255
+# cierre: logo a color sobre fondo blanco (isafranco-logo-final-video.png), como todas las presentaciones de Isa Franco.
+# Nahuel (02/01/2027) no quiere el logo blanco armado de la web; a este le dice "el logo de Isa Franco que es blanco".
+lgf = np.asarray(Image.open(LOGO).convert('RGB')).astype(np.float32)
+BG = float(np.median(lgf[:100]))                                   # blanco del fondo del archivo (~254)
+ys_, xs_ = np.where(lgf.min(2) < 235); lgc = lgf[ys_.min() - 12:ys_.max() + 13, xs_.min() - 12:xs_.max() + 13]
+LW = 860; INK = cv2.resize(np.clip(BG - lgc, 0, 255), (LW, int(lgc.shape[0] * LW / lgc.shape[1])), interpolation=cv2.INTER_AREA)
 
 tmp = tempfile.mkdtemp(dir=os.environ.get('TMPDIR')); os.makedirs(f'{tmp}/f')
 ONLY = os.environ.get('ONLY')
@@ -160,15 +164,17 @@ for n in (range(NF) if not ONLY else [int(v) for v in ONLY.split(',')]):
                 y0 = int(r2.uniform(0, H - 60)); hh = int(r2.uniform(10, 90)); out[y0:y0 + hh] = np.roll(out[y0:y0 + hh], int(r2.uniform(-140, 140) * g), 1)
             img = out
     else:
-        img = np.zeros((H, W, 3), np.float32)
-        e = ease((t - 9.875) / 0.5); sx = 1 + 1.6 * (1 - e) ** 2; dx = int(45 * (1 - e))
-        lw = int(LW * sx); a = cv2.resize(LA, (lw, LA.shape[0]), interpolation=cv2.INTER_AREA)
+        # blanco con el logo: entra estirado, barrido y con los canales RGB corridos (como el original), se acomoda a los 10.4 s
+        # y despues hace un zoom muy suave hasta el final
+        e = ease((t - 9.875) / 0.5); sx = (1 + 1.6 * (1 - e) ** 2) * (1 + 0.03 * max(0.0, t - 10.375) / 1.7)
+        sy = 1 + 0.03 * max(0.0, t - 10.375) / 1.7; dx = int(45 * (1 - e))
+        lw, lh = int(LW * sx), int(INK.shape[0] * sy); a = cv2.resize(INK, (lw, lh), interpolation=cv2.INTER_AREA)
         if dx > 2: a = np.mean([np.roll(a, k, 1) for k in range(-dx, dx + 1, max(1, dx // 6))], axis=0)
-        x0 = (W - lw) // 2; y0 = (H - a.shape[0]) // 2
-        def paste(ch, off, A):
+        ink = np.zeros((H, W, 3), np.float32); x0 = (W - lw) // 2; y0 = (H - lh) // 2
+        for ch, off in ((0, dx), (1, 0), (2, -dx)):
             xs = x0 + off; X0 = max(0, xs); X1 = min(W, xs + lw)
-            img[y0:y0 + A.shape[0], X0:X1, ch] = np.maximum(img[y0:y0 + A.shape[0], X0:X1, ch], 255 * A[:, X0 - xs:X1 - xs])
-        paste(0, dx, a); paste(1, 0, a); paste(2, -dx, a)
+            ink[y0:y0 + lh, X0:X1, ch] = a[:, X0 - xs:X1 - xs, ch]
+        img = BG - ink
     Image.fromarray(np.clip(img, 0, 255).astype(np.uint8)).save(f'{tmp}/f/{n:04d}.png', compress_level=1)
 if ONLY: print(tmp); sys.exit()
 subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-framerate', str(FPS), '-i', f'{tmp}/f/%04d.png', '-i', REF, '-map', '0:v', '-map', '1:a',

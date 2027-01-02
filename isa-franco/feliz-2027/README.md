@@ -1,7 +1,7 @@
 # Isa Franco: "2026 → 2027" con la óptica de la Keller Quasar 250
 
 Réplica del reel de Bajaj Dominar (Instagram DhnV7B5tqOF): el "2026" en letras de puntos, se va el 6, se prende la luz
-de la moto y su forma completa el "2027", frase, "FELIZ AÑO NUEVO", glitch y logo blanco sobre negro. Mismos tiempos y
+de la moto y su forma completa el "2027", frase, "FELIZ AÑO NUEVO", glitch y logo a color sobre fondo blanco. Mismos tiempos y
 misma música que el original (12,08 s, 24 fps).
 
 - Toma: DJI 0595 (Drive de Navidad), Quasar 250 frente a la vidriera de Isa Franco. Vista de costado, la luz de día
@@ -14,5 +14,8 @@ misma música que el original (12,08 s, 24 fps).
 ```
 ffmpeg -ss 3.40 -t 2.25 -i 0595.mp4 -vf scale=1080:1920:flags=lanczos -vsync 0 src/s_%03d.png
 python3 limpiar.py src srcc lama_fp32.onnx
-python3 build.py srcc ref.mp4 isafranco-logo-blanco.png isafranco-feliz-2027-quasar.mp4
+python3 build.py srcc ref.mp4 isafranco-logo-final-video.png isafranco-feliz-2027-quasar-v2.mp4
 ```
+
+v2 (02/01/2027, Nahuel): el cierre pasa al logo a color sobre fondo blanco (isafranco-logo-final-video.png), el mismo de
+todas las presentaciones de Isa Franco. No usar el logo blanco de la web (isafranco-logo-blanco.png).
